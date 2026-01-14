@@ -1,0 +1,21 @@
+#----------------------------------------------------------------------------
+# See desk/help/hypstart.htm
+#----------------------------------------------------------------------------
+-target=arm
+-subArchitecture=arm_v8
+-maxCoreIndex=0
+
+#----------------------------------------------------------------------------
+# Reserved virtual address assignments that are BSP compile time constants.
+#----------------------------------------------------------------------------
+-memoryRegion="exceptions",0x00000000,0x40000000,0x1,userAccessNone,writeBack
+-memoryRegion="ABCHitMap",0x00004000,0x40004000,0x10,rw,writeBack
+-memoryRegion="testResults",0x00014000,0x40014000,0x4,rw,writeBack
+-memoryRegion="psio",0x00001000,0x40001000,0x1,userAccessNone,writeBack
+-memoryRegion="psioUser",0x00002000,0x40001000,0x1,r,writeBack
+-memoryRegion="CGAVideoMemory",${CGAVideoMemoryAddress},0x40018000,${CGAVideoMemoryLengthInPages},rw,writeBack
+# On ARM bootRAM must be userAccessNone.
+-memoryRegion="bootRAM",0x00019000,0x40019000,0x19,userAccessNone,writeBack
+
+#----------------------------------------------------------------------------
+#----------------------------------------------------------------------------

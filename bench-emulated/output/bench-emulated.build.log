@@ -1,0 +1,83 @@
+building: bench-emulated. Wed Jan 14 19:10:01 UTC 2026
+
+/bin/python3
+/desk/desk-environment.py
+make
+--warn-undefined-variables
+install
+make --directory output install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/bench-emulated/output'
+Creating HYPSTART_loadlist.txt
+mkdir -p /home/carl/OpenArbor/Avionics-Test-Bed/bench-emulated/output/vfile/
+//Making vfile/config.vfile.s from /desk/etc/cffs.vfile.xml /desk/etc/config.vfile.xml /desk/etc/kfs.vfile.xml /desk/etc/vfile-support.vfile.xml -- newer: /desk/etc/cffs.vfile.xml /desk/etc/config.vfile.xml /desk/etc/kfs.vfile.xml /desk/etc/vfile-support.vfile.xml
+vfileconfig --architecture arm -V -T validated-xml -v -f ./vfile/libvfile-usage.fp.xml -r validated-xml/config.vfile.s.cck -g vfile/config.vfile.s /desk/etc/cffs.vfile.xml /desk/etc/config.vfile.xml /desk/etc/kfs.vfile.xml /desk/etc/vfile-support.vfile.xml
+Database allocated, opened
+Extracted version information from validated-xml/cffs.vfile.xml
+Imported Member validated-xml/cffs.vfile.xml
+Extracted version information from validated-xml/config.vfile.xml
+Imported Member validated-xml/config.vfile.xml
+Extracted version information from validated-xml/kfs.vfile.xml
+Imported Member validated-xml/kfs.vfile.xml
+Extracted version information from validated-xml/vfile-support.vfile.xml
+Imported Member validated-xml/vfile-support.vfile.xml
+  Phase2 Rule 1 complete.
+  Phase2 Rule 2 complete.
+  Phase2 Rule 3 complete.
+  Phase2 Rule 4 complete.
+Generating vfile configuration file (vfile/config.vfile.s)
+Generating vfile usage FP file (./vfile/libvfile-usage.fp.xml)
+//Making vfile/config.vfile.bcfg from vfile/config.vfile.s -- newer: vfile/config.vfile.s
+makeconfig -inputFile=vfile/config.vfile.s -target=arm -outputFile=vfile/config.vfile.bcfg
+Building vfile/config.vfile.bcfg for arm!
+vfile/config.vfile.bcfg
+mkdir -p /home/carl/OpenArbor/Avionics-Test-Bed/bench-emulated/output/platreg-itfiles/
+//Making platreg.pi.xml from /desk/etc/boot-archive.pia.xml /desk/etc/deos-flash.pia.xml /desk/etc/deos-ram.pia.xml /desk/etc/deos-time.pia.xml /desk/etc/lwip.pia.xml /desk/etc/vfile.pia.xml /desk/etc/virtio-ethernet-shared-memory.pia.xml /desk/platform/qemu-arm/etc/basecon-resources.pia.xml /desk/platform/qemu-arm/etc/basecon.pia.xml /desk/platform/qemu-arm/etc/virtio-ethernet-controller.pia.xml ../project-config.mk -- newer: /desk/etc/boot-archive.pia.xml /desk/etc/deos-flash.pia.xml /desk/etc/deos-ram.pia.xml /desk/etc/deos-time.pia.xml /desk/etc/lwip.pia.xml /desk/etc/vfile.pia.xml /desk/etc/virtio-ethernet-shared-memory.pia.xml /desk/platform/qemu-arm/etc/basecon-resources.pia.xml /desk/platform/qemu-arm/etc/basecon.pia.xml /desk/platform/qemu-arm/etc/virtio-ethernet-controller.pia.xml ../project-config.mk
+pia -T validated-xml.platreg -g platreg.pi.xml -r validated-xml.platreg/platreg.pia.xml.cck /desk/etc/boot-archive.pia.xml /desk/etc/deos-flash.pia.xml /desk/etc/deos-ram.pia.xml /desk/etc/deos-time.pia.xml /desk/etc/lwip.pia.xml /desk/etc/vfile.pia.xml /desk/etc/virtio-ethernet-shared-memory.pia.xml /desk/platform/qemu-arm/etc/basecon-resources.pia.xml /desk/platform/qemu-arm/etc/basecon.pia.xml /desk/platform/qemu-arm/etc/virtio-ethernet-controller.pia.xml
+//Making platreg-itfiles/platreg-names.dat from platreg.pi.xml /desk/arm/etc/libansi.fp.xml /desk/arm/etc/libgcc-so.fp.xml /desk/arm/etc/libtime-release.fp.xml /desk/arm/etc/libvfile.fp.xml /desk/arm/etc/virtio-net.fp.xml /desk/etc/dbg/deos-kernel.fp.xml /desk/etc/gdb-server.pd.xml /desk/etc/kfs.fp.xml /desk/etc/lwip-network.pd.xml /desk/etc/memory-object-based-video-channel.fp.xml /desk/etc/standard-apps.fp.xml vfile/libvfile-usage.fp.xml ../project-config.mk -- newer: platreg.pi.xml /desk/arm/etc/libansi.fp.xml /desk/arm/etc/libgcc-so.fp.xml /desk/arm/etc/libtime-release.fp.xml /desk/arm/etc/libvfile.fp.xml /desk/arm/etc/virtio-net.fp.xml /desk/etc/dbg/deos-kernel.fp.xml /desk/etc/gdb-server.pd.xml /desk/etc/kfs.fp.xml /desk/etc/lwip-network.pd.xml /desk/etc/memory-object-based-video-channel.fp.xml /desk/etc/standard-apps.fp.xml vfile/libvfile-usage.fp.xml ../project-config.mk
+rm -f platreg-itfiles/*
+pi -k platreg-itfiles/platreg-kfsList.txt --forceFSOwnership -T platreg-itfiles -o platreg-itfiles/platreg.pi.xml -p platreg-itfiles/platreg-processExeMapping.txt -V -G platreg-itfiles/platreg-exeNames.txt -g platreg-itfiles/platreg.s -n platreg-itfiles/platreg-names.dat -r platreg-itfiles/platreg.cck $(echo platreg.pi.xml /desk/arm/etc/libansi.fp.xml /desk/arm/etc/libgcc-so.fp.xml /desk/arm/etc/libtime-release.fp.xml /desk/arm/etc/libvfile.fp.xml /desk/arm/etc/virtio-net.fp.xml /desk/etc/dbg/deos-kernel.fp.xml /desk/etc/gdb-server.pd.xml /desk/etc/kfs.fp.xml /desk/etc/lwip-network.pd.xml /desk/etc/memory-object-based-video-channel.fp.xml /desk/etc/standard-apps.fp.xml vfile/libvfile-usage.fp.xml $(sed -n '/^IT-INPUTS\./s/^.*=//p'  /dev/null) | xargs -n1 | sort -u | xargs) && makereg  -inputFile=platreg-itfiles/platreg.s -outputFile=platreg-itfiles/platreg.bin
+Building registry for arm!
+platreg-itfiles/platreg.bin
+cat  /dev/null >> platreg-itfiles/platreg-names.dat
+mkdir -p /home/carl/OpenArbor/Avionics-Test-Bed/bench-emulated/output/platregd-itfiles/
+//Making platregd.pi.xml from /desk/etc/boot-archive.pia.xml /desk/etc/deos-flash.pia.xml /desk/etc/deos-ram.pia.xml /desk/etc/deos-time.pia.xml /desk/etc/lwip.pia.xml /desk/etc/vfile.pia.xml /desk/etc/virtio-ethernet-shared-memory.pia.xml /desk/platform/qemu-arm/etc/basecon-resources.pia.xml /desk/platform/qemu-arm/etc/basecon.pia.xml /desk/platform/qemu-arm/etc/virtio-ethernet-controller.pia.xml ../project-config.mk -- newer: /desk/etc/boot-archive.pia.xml /desk/etc/deos-flash.pia.xml /desk/etc/deos-ram.pia.xml /desk/etc/deos-time.pia.xml /desk/etc/lwip.pia.xml /desk/etc/vfile.pia.xml /desk/etc/virtio-ethernet-shared-memory.pia.xml /desk/platform/qemu-arm/etc/basecon-resources.pia.xml /desk/platform/qemu-arm/etc/basecon.pia.xml /desk/platform/qemu-arm/etc/virtio-ethernet-controller.pia.xml ../project-config.mk
+pia -T validated-xml.platregd -g platregd.pi.xml -r validated-xml.platregd/platregd.pia.xml.cck /desk/etc/boot-archive.pia.xml /desk/etc/deos-flash.pia.xml /desk/etc/deos-ram.pia.xml /desk/etc/deos-time.pia.xml /desk/etc/lwip.pia.xml /desk/etc/vfile.pia.xml /desk/etc/virtio-ethernet-shared-memory.pia.xml /desk/platform/qemu-arm/etc/basecon-resources.pia.xml /desk/platform/qemu-arm/etc/basecon.pia.xml /desk/platform/qemu-arm/etc/virtio-ethernet-controller.pia.xml
+//Making platregd-itfiles/platregd-names.dat from platregd.pi.xml /desk/arm/etc/libansi.fp.xml /desk/arm/etc/libgcc-so.fp.xml /desk/arm/etc/libtime-release.fp.xml /desk/arm/etc/libvfile.fp.xml /desk/arm/etc/virtio-net.fp.xml /desk/etc/dbg/deos-kernel.fp.xml /desk/etc/deos-kernel-download-mode.fp.xml /desk/etc/kfs.fp.xml /desk/etc/lwip-network.pd.xml /desk/etc/memory-object-based-video-channel.fp.xml /desk/etc/standard-apps-download-mode.fp.xml /desk/etc/standard-apps.fp.xml vfile/libvfile-usage.fp.xml ../project-config.mk -- newer: platregd.pi.xml /desk/arm/etc/libansi.fp.xml /desk/arm/etc/libgcc-so.fp.xml /desk/arm/etc/libtime-release.fp.xml /desk/arm/etc/libvfile.fp.xml /desk/arm/etc/virtio-net.fp.xml /desk/etc/dbg/deos-kernel.fp.xml /desk/etc/deos-kernel-download-mode.fp.xml /desk/etc/kfs.fp.xml /desk/etc/lwip-network.pd.xml /desk/etc/memory-object-based-video-channel.fp.xml /desk/etc/standard-apps-download-mode.fp.xml /desk/etc/standard-apps.fp.xml vfile/libvfile-usage.fp.xml ../project-config.mk
+rm -f platregd-itfiles/*
+pi -k platregd-itfiles/platregd-kfsList.txt --forceFSOwnership -T platregd-itfiles -o platregd-itfiles/platregd.pi.xml -p platregd-itfiles/platregd-processExeMapping.txt -V -G platregd-itfiles/platregd-exeNames.txt -g platregd-itfiles/platregd.s -n platregd-itfiles/platregd-names.dat -r platregd-itfiles/platregd.cck $(echo platregd.pi.xml /desk/arm/etc/libansi.fp.xml /desk/arm/etc/libgcc-so.fp.xml /desk/arm/etc/libtime-release.fp.xml /desk/arm/etc/libvfile.fp.xml /desk/arm/etc/virtio-net.fp.xml /desk/etc/dbg/deos-kernel.fp.xml /desk/etc/deos-kernel-download-mode.fp.xml /desk/etc/kfs.fp.xml /desk/etc/lwip-network.pd.xml /desk/etc/memory-object-based-video-channel.fp.xml /desk/etc/standard-apps-download-mode.fp.xml /desk/etc/standard-apps.fp.xml vfile/libvfile-usage.fp.xml $(sed -n '/^IT-INPUTS\./s/^.*=//p'  /dev/null) | xargs -n1 | sort -u | xargs) && makereg  -inputFile=platregd-itfiles/platregd.s -outputFile=platregd-itfiles/platregd.bin
+pi: Warning #1: Caused by feature provider content to file (./platregd.pi.xml): debugServicesHonored is enabled, causing certain time and space partitioning restrictions to be relaxed in the kernel.  Refer to the Deos Kernel User Guide for additional information.
+Building registry for arm!
+platregd-itfiles/platregd.bin
+cat  /dev/null >> platregd-itfiles/platregd-names.dat
+sort -u platreg-itfiles/platreg-names.dat platregd-itfiles/platregd-names.dat < /dev/null > names.dat
+if [ -e external-loadlist-absolute-paths.txt ] ; then cp external-loadlist-absolute-paths.txt loadlist-absolute-paths.txt ; fi
+mkdir -p /home/carl/OpenArbor/Avionics-Test-Bed/bench-emulated/output/integration-checks/
+Creating integration-checks/registry-exe-files-not-on-loadlist
+Creating integration-checks/valid-architecture-ftpserv.exe.confirmed
+Creating integration-checks/valid-architecture-gdbserver.exe.confirmed
+Creating integration-checks/valid-architecture-libansi.so.confirmed
+Creating integration-checks/valid-architecture-libcffs.so.confirmed
+Creating integration-checks/valid-architecture-libdebuggerkernelsupport.so.confirmed
+Creating integration-checks/valid-architecture-libdeosname.so.confirmed
+Creating integration-checks/valid-architecture-libgcc-so.so.confirmed
+Creating integration-checks/valid-architecture-libkernel.so.confirmed
+Creating integration-checks/valid-architecture-libkfs.so.confirmed
+Creating integration-checks/valid-architecture-libpal-ext.so.confirmed
+Creating integration-checks/valid-architecture-libpal.so.confirmed
+Creating integration-checks/valid-architecture-libtime.so.confirmed
+Creating integration-checks/valid-architecture-libvfile-prl.so.confirmed
+Creating integration-checks/valid-architecture-libvfile-support.so.confirmed
+Creating integration-checks/valid-architecture-libvfile.so.confirmed
+Creating integration-checks/valid-architecture-libvirtio-net.so.confirmed
+Creating integration-checks/valid-architecture-lwip.exe.confirmed
+Creating integration-checks/valid-architecture-sm.exe.confirmed
+Creating integration-checks/valid-architecture-sysvstrm.exe.confirmed
+cp -d vfile/config.vfile.bcfg desk/platform/bench-emulated/etc/config.vfile.bcfg
+cp -d names.dat desk/platform/bench-emulated/etc/names.dat
+cp -d platreg-itfiles/platreg.bin desk/platform/bench-emulated/etc/platreg.bin
+cp -d platregd-itfiles/platregd.bin desk/platform/bench-emulated/etc/platregd.bin
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/bench-emulated/output'
+Command executed with no errors and 1 warning on Wednesday, January 14, 2026, 7:10:23 PM Coordinated Universal Time.
+----------------------------------------------------------------------------------------------------------------
+
+Finished building: bench-emulated. Wed Jan 14 19:10:23 UTC 2026

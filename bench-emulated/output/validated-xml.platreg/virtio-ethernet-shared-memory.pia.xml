@@ -1,0 +1,24 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<pia
+     name = "ANY"
+     validityKey = "-1399800586"
+     toolVersion = "3.65.4"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pia.xsd"
+   >
+   <resources>
+      <memoryMappedResources>
+         <memoryMappedResource
+              name = "Virtio Ethernet Shared Memory"
+              startAddress = "allocate(aligned=0x10000)"
+              lengthInBytes = "0x10000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+      </memoryMappedResources>
+   </resources>
+</pia>

@@ -1,0 +1,134 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<featureSet
+     name = "vfile"
+     versionNumber = "7.4.0"
+     validityKey = "595444323"
+     comment = "vfile features (including sizes)"
+     toolVersion = "3.65.4"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/fp.xsd"
+   >
+   <feature
+        name = "vfile"
+        description = ""
+      >
+      <featureParameter
+           name = "ProcessInstanceName"
+           description = "This is the name of the process instance that is going to use the library."
+      ></featureParameter>
+      <usedFeatureSetAction
+           featureSetName = "vfile-usage"
+           featureName = "oncePerUsingProcessTemplate"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = ""
+      ></usedFeatureSetAction>
+      <usedFeatureSetAction
+           featureSetName = "vfile-usage"
+           featureName = "vfile-usage"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "^usingProcessTemplate^"
+         >
+         <methodParameter
+              parameterName = "ProcessInstanceName"
+              value = "^ProcessInstanceName^"
+         ></methodParameter>
+      </usedFeatureSetAction>
+   </feature>
+   <feature
+        name = "oncePerUsingProcessTemplate"
+        description = "libvfile.so usage required by each Deos process"
+      >
+      <action
+           name = "pool"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "pagesNeeded"
+              value = "1"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "processTemplate = ^usingProcessTemplate^ and initialPool = ^yes^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "addlRamPagesForExecuteOutOfRam"
+              value = "7"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+<!-- START memory, and quotas for debug video (core and AIO) -->
+      <action
+           name = "pool"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "pagesNeeded"
+              value = "2"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "processTemplate = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "memoryObjectQuota"
+              value = "2"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "attachedMemoryObjectQuota"
+              value = "2"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+<!-- END memory, and quotas for debug video (core and AIO) -->
+      <action
+           name = "processTemplate"
+           method = "set"
+         >
+         <methodParameter
+              parameterName = "largestAMOSizeInPages"
+              value = "1"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^ and largestAMOSizeInPages &lt; 1"
+         ></methodParameter>
+      </action>
+      <usedFeatureSetAction
+           featureSetName = "libansi"
+           featureName = "oncePerUsingProcessTemplate"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "^usingProcessTemplate^"
+      ></usedFeatureSetAction>
+      <usedFeatureSetAction
+           featureSetName = "libgcc-so"
+           featureName = "oncePerUsingProcessTemplate"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "^usingProcessTemplate^"
+      ></usedFeatureSetAction>
+   </feature>
+</featureSet>

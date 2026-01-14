@@ -1,0 +1,25 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<pia
+     name = "ANY"
+     validityKey = "907482710"
+     toolVersion = "3.65.4"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pia.xsd"
+   >
+   <resources>
+      <memoryMappedResources>
+<!-- The following address is set up in the PAL and should NOT be relocated -->
+         <memoryMappedResource
+              name = "Virtio PCI Ethernet Controller"
+              startAddress = "0x11800000"
+              lengthInBytes = "0x40000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+      </memoryMappedResources>
+   </resources>
+</pia>

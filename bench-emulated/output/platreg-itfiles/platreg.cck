@@ -1,0 +1,225 @@
+Platform Integrator Validation Report (tool version 3.65.4)
+XML File Name Being Validated : ./platreg.pi.xml
+
+-------------------------------------------------------------------------------------------------------------
+| Normalized System Blocking Time                                                |              80 |   0.64 |
+| Interrupt Cache Invalidation Time (cacheBonusUsec)                             |              70 |   0.56 |
+| Kernel Mode Interrupt (KMI) Handler Time (kernelModeInterruptUsec)             |               0 |   0.00 |
+| CSPD (contextSwitchInUsec + timerOffTimeUsec + requiredPadUsec)                |              80 |   0.64 |
+| Longest non-window critical section (longestNonWindowSwitchCriticalUsec)       |               3 |   0.02 |
+| Window Overhead (window switch overhead + window interrupt bonus)              |             252 |   2.02 |
+| Window Switch Overhead (window latency + window switch handler time +          |              51 |   0.41 |
+|   contextSwitchInUsec + timerOffTimeUsec)                                      |                 |        |
+| Window Latency (longestNonWindowSwitchCriticalUsec + raiseWindowTimerTimeUsec) |               5 |   0.04 |
+| Window Switch Handler Time (windowSwitchHandlerTimeUsec)                       |               4 |   0.03 |
+| Window Interrupt Bonus (cspd + window switch overhead + cacheBonusUsec)        |             201 |   1.61 |
+-------------------------------------------------------------------------------------------------------------
+
+
+
+------------------------------------------------------------------------------------------
+|Auto-created process and the child processes created from each                          |
+------------------------------------------------------------------------------------------
++ Network (Process Template 'lwIP'), (uid: default, gid: default)
+
++ deosidle (Process Template 'deosidle'), (uid: default, gid: default)
+
++ gdbserver (Process Template 'gdbserver'), (uid: default, gid: default)
+
+
+
+------------------------------------------------------------------------------------------
+|CPU and RAM Utilization by auto-created processes                                       |
+|Each process template lists its thread template CPU utilization                         |
+------------------------------------------------------------------------------------------
++ Network: [CPU By Core: (0=4.08%) , Total RAM Pages:  722, POM Pages:   72, ProcessTemplate Name lwIP]
+  - ISR                               1.839%, scheduler default-core-0 on core 0
+  - mainThreadTemplate                0.64%, scheduler default-core-0 on core 0
+  - tcpip_thread                      0.64%, scheduler default-core-0 on core 0
+  - userServiceThread                 0.96%, scheduler default-core-0 on core 0
+
++ deosidle: [CPU By Core: (0=0.0%) , Total RAM Pages:    9, POM Pages:    0, ProcessTemplate Name deosidle]
+  - mainThreadTemplate                0.0%, scheduler default-core-0 on core 0
+
++ gdbserver: [CPU By Core: (0=0.08%) , Total RAM Pages:  812, POM Pages:    5, ProcessTemplate Name gdbserver]
+  - mainThreadTemplate                0.08%, scheduler default-core-0 on core 0
+
+
+
+------------------------------------------------------------------------------------------
+|All predefined processes and the platform resources owned by each                       |
+------------------------------------------------------------------------------------------
++ Network:
+   + Memory Mapped Resources:
+        NetworkBuffers                           [0x000000007fef0000-0x000000007ffeffff] User Access (rw)    Kernel Access (none)
+        TIME                                     [0x000000007feef000-0x000000007feeffff] User Access (r)     Kernel Access (none)
+        Virtio Ethernet Shared Memory            [0x000000007fff0000-0x000000007fffffff] User Access (rw)    Kernel Access (none)
+        Virtio PCI Ethernet Controller           [0x0000000011800000-0x000000001183ffff] User Access (rw)    Kernel Access (none)
+   + Unmapped Resources:
+        vfile-master                             User Access (none)  Kernel Access (rw)  
++ deosidle:
++ gdbserver:
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|Auto-created memory objects                                                                                                                  |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|Memory Object Name              |Owning Process                  |Initialized     |Access Rights   |Size In Pages   |Platform Memory Pool    |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|DEBUG_GROUP                     |gdbserver                       |yes             |rw              |1               |0                       |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------
+|Platform Interrupt Definition                                                                                                                   |
+--------------------------------------------------------------------------------------------------------------------------------------------------
+|Platform Interrupt Number             |     Type     | Scheduling Priority |Owning Process Instance Name|Assigned Schedulers                    |
+|--------------------------------------|--------------|---------------------|----------------------------|---------------------------------------|
+|0 :unused_0                           |unused        |0                    |                            |                                       |
+|1 :unused_1                           |unused        |0                    |                            |                                       |
+|2 :unused_2                           |unused        |0                    |                            |                                       |
+|3 :unused_3                           |unused        |0                    |                            |                                       |
+|4 :unused_4                           |unused        |0                    |                            |                                       |
+|5 :unused_5                           |unused        |0                    |                            |                                       |
+|6 :unused_6                           |unused        |0                    |                            |                                       |
+|7 :unused_7                           |unused        |0                    |                            |                                       |
+|8 :unused_8                           |unused        |0                    |                            |                                       |
+|9 :unused_9                           |unused        |0                    |                            |                                       |
+|10:unused_10                          |unused        |0                    |                            |                                       |
+|11:unused_11                          |unused        |0                    |                            |                                       |
+|12:unused_12                          |unused        |0                    |                            |                                       |
+|13:unused_13                          |unused        |0                    |                            |                                       |
+|14:unused_14                          |unused        |0                    |                            |                                       |
+|15:unused_15                          |unused        |0                    |                            |                                       |
+|16:unused_16                          |unused        |0                    |                            |                                       |
+|17:unused_17                          |unused        |0                    |                            |                                       |
+|18:unused_18                          |unused        |0                    |                            |                                       |
+|19:unused_19                          |unused        |0                    |                            |                                       |
+|20:unused_20                          |unused        |0                    |                            |                                       |
+|21:unused_21                          |unused        |0                    |                            |                                       |
+|22:unused_22                          |unused        |0                    |                            |                                       |
+|23:unused_23                          |unused        |0                    |                            |                                       |
+|24:unused_24                          |unused        |0                    |                            |                                       |
+|25:unused_25                          |unused        |0                    |                            |                                       |
+|26:unused_26                          |unused        |0                    |                            |                                       |
+|27:unused_27                          |unused        |0                    |                            |                                       |
+|28:unused_28                          |unused        |0                    |                            |                                       |
+|29:unused_29                          |unused        |0                    |                            |                                       |
+|30:ARMv7 Generic Timer Interrupt      |systemReserved|0                    |                            |                                       |
+|31:unused_31                          |unused        |0                    |                            |                                       |
+|32:unused_32                          |unused        |0                    |                            |                                       |
+|33:unused_33                          |unused        |0                    |                            |                                       |
+|34:unused_34                          |unused        |0                    |                            |                                       |
+|35:unused_35                          |unused        |0                    |                            |                                       |
+|36:unused_36                          |unused        |0                    |                            |                                       |
+|37:virtio ethernet                    |userOwnable   |0                    |Network                     |                                       |
+|--------------------------------------|--------------|---------------------|----------------------------|---------------------------------------|
+
+|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|Memory Mapped Resources                                                                                                                                     |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|Name                                                |Starting          |Size              |Offset In |Block Size|Gap Size  |Pages In  |Cache     |Owners    |
+|                                                    |Address           |                  |Pages     |In Pages  |In Pages  |Resource  |Mode      |          |
+|----------------------------------------------------|------------------|------------------|----------|----------|----------|----------|----------|----------|
+|extClockShift                                       |0x0000000000000000|0x0000000000000000|          |          |          |          |off       |0         |
+|Virtio PCI Ethernet Controller                      |0x0000000011800000|0x0000000000040000|          |          |          |          |off       |1         |
+|Exceptions                                          |0x0000000040000000|0x0000000000001000|          |          |          |          |writeBack |0         |
+|SCATHitmap                                          |0x0000000040004000|0x0000000000010000|          |          |          |          |writeBack |0         |
+|TestResults                                         |0x0000000040014000|0x0000000000004000|          |          |          |          |writeBack |0         |
+|VideoBuffer                                         |0x0000000040018000|0x0000000000001000|          |          |          |          |off       |0         |
+|bootRAM                                             |0x0000000040019000|0x0000000000019000|          |          |          |          |writeBack |0         |
+|BOOT_ARCHIVE                                        |0x0000000040032000|0x0000000010000000|          |          |          |          |writeBack |0         |
+|DEOS_FLASH                                          |0x0000000050040000|0x0000000002000000|          |          |          |          |writeBack |0         |
+|DEOS_RAM_p0r0                                       |0x0000000052040000|0x0000000000080000|          |          |          |          |writeBack |0         |
+|DEOS_RAM                                            |0x00000000520c0000|0x000000002de2f000|          |          |          |          |writeBack |0         |
+|UNALLOCATED_RAM                                     |0x000000007feef000|0x0000000000000000|          |          |          |          |writeBack |0         |
+|TIME                                                |0x000000007feef000|0x0000000000001000|          |          |          |          |writeBack |1         |
+|TIME_CONTROL                                        |0x000000007feef000|0x0000000000001000|          |          |          |          |writeBack |0         |
+|NetworkBuffers                                      |0x000000007fef0000|0x0000000000100000|          |          |          |          |off       |1         |
+|Virtio Ethernet Shared Memory                       |0x000000007fff0000|0x0000000000010000|          |          |          |          |off       |1         |
+|----------------------------------------------------|------------------|------------------|----------|----------|----------|----------|----------|----------|
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|Schedule-Before Relationships                                                                                                                                                                       |
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Period (uSec)|Scheduler                       |Before Process Name                     |Before Thread Name              |After Process Name                      |After Thread Name               |
+|---------------|--------------------------------|----------------------------------------|--------------------------------|----------------------------------------|--------------------------------|
+
+
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|Platform Memory Pools                                                                                                                                                          |
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|Pool ID   |Pool Alias                         |Starting          |Ending            |Offset In |Block Size|Gap Size  |Pages     |Pages     |Using Process Template             |
+|          |                                   |Address           |Address           |Pages     |In Pages  |In Pages  |In Pool   |Used      |                                   |
+|----------|-----------------------------------|------------------|------------------|----------|----------|----------|----------|----------|-----------------------------------|
+|    0     |system-memory-pool                 |0x0000000052040000|0x00000000520bffff|0x00000000|0x00000001|0x00000000|0x0002deaf|0x00000607|gdbserver                          |
+|          |                                   |0x00000000520c0000|0x000000007feeefff|0x00000000|0x00000001|0x00000000|          |          |lwIP                               |
+|          |                                   |                  |                  |          |          |          |          |          |deosidle                           |
+|----------|-----------------------------------|------------------|------------------|----------|----------|----------|----------|----------|-----------------------------------|
+
+
+---------------------------------------------------------------------------------------------------------------------
+|Process Template Logical Memory Pool To Platform Memory Pool Mapping                                               |
+---------------------------------------------------------------------------------------------------------------------
+|Process Template                   |Logical   |Logical                            |Pages     |Pages With|Platform  |
+|                                   |Pool ID   |Pool Name                          |Needed    |Children  |Pool ID   |
+|-----------------------------------|----------|-----------------------------------|----------|----------|----------|
+|deosidle                           |0         |                                   |9         |9         |0         |
+|-----------------------------------|----------|-----------------------------------|----------|----------|----------|
+|gdbserver                          |0         |                                   |812       |812       |0         |
+|-----------------------------------|----------|-----------------------------------|----------|----------|----------|
+|lwIP                               |0         |                                   |722       |722       |0         |
+|-----------------------------------|----------|-----------------------------------|----------|----------|----------|
+
+================================================================================================================================================
+|File Accessibility                                                                                                                            |
+================================================================================================================================================
+|File Name                                                      |username                 |access  |groupname                |access  |other   |
+================================================================================================================================================
+|all other files (default)                                      |nobody                   |rx      |nogroup                  |rx      |rx      |
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+[*] usernames/groupnames marked with this symbol indicate the username/groupname of the setuid/setgid.
+
+------------------------------------------------------------------
+|Platform Resource Library (PRL) load order                      |
+------------------------------------------------------------------
+|libpal.so                                                       |
+|libvfile-prl.so                                                 |
+------------------------------------------------------------------
+
+Window Activation Table          : default-wat
+Table length in uSec             : 100000 
+Number of windows                : 8 
+XML Window Pattern Length uSecs  : 12500 
+Scheduler overheads
+  default-core-0                       : Scheduler overhead [80  uSec], Per window overhead [252 uSec]
+
+Note: This table is visually truncated to the XML defined windows.  The actual table may
+      repeat the pattern shown below throughout the duration of the WAT.
+Note: Scheduler budget is reduced by overheads above (values above must be summed appropriately).
+Note: Scheduler overhead = system blocking time + the scheduler.requiredPadPoolPerTickUsec + kernelAttributes.WATStartOverheadUsec + platformAttributes.kernelModeInterruptUsec
+      The kernelAttributes.WATStartOverheadUsec is only applied if a scheduler is assigned to the last window in a WAT
+Note: The scheduler budget shown below is that schedulers' shortest amount of time in any of the schedulers' fastest-period in any WAT.
+
+-----------------------------------------------------------------
+| Window Number                                         | 0     |
+| Start Time In Usec                                    | 0     |
+| Duration In Usec                                      | 12500 |
+| CPU %                                                 | 100.00|
+| MayStartEarly                                         | False |
+| MayFinishEarly                                        | False |
+| MayUseSlack                                           | False |
+|                                                       |       |
+| Schedulers                                            |       |
+| ------------------------------------------------------|       |
+| Core|Scheduler Name                    |Budget |Util  |       |
+| ------------------------------------------------------|       |
+|    0|default-core-0                    |97.34  |4.16  | x     |
+-----------------------------------------------------------------
+Summary:
+  Errors          : 0
+  Warnings        : 0

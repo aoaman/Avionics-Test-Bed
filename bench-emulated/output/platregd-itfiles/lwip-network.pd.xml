@@ -1,0 +1,188 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<!--
+  Notes:
+
+    lwIP's Deos porting layer uses semaphores and events to provide thread safety 
+    as well as implement timeout triggered waits.  An analysis on the 
+    exact number needed has not been done, thus the quotas below are 
+    set conservatively.
+
+-->
+<processTemplate
+     name = "lwIP"
+     pomSizeInPages = "automatic"
+     mailboxQuota = "10"
+     systemMemoryObjectQuota = "10"
+     validityKey = "-458158348"
+     breakAtStartup = "no"
+     mutexQuota = "0"
+     semaphoreQuota = "64"
+     envelopeQuota = "40"
+     memoryObjectQuota = "10"
+     crcAtProcessCreation = "no"
+     largestAMOSizeInPages = "20"
+     processAliasQuota = "5"
+     toolVersion = "3.65.4"
+     inDebugSet = "no"
+     attachedMemoryObjectQuota = "10"
+     eventQuota = "64"
+     executeFromRAM = "no"
+     threadQuota = "16"
+     comment = "This comment block is the one place in the file that users can add comments to the file."
+     addlRamPagesForExecuteOutOfRam = "84"
+     executableName = "lwip.exe"
+     attachedResourceQuota = "10"
+     threadStackVASGap = "yes"
+     tlsSpaceInBytes = "0"
+     addTLSToStack = "no"
+     argumentQuota = "50"
+     mountQuota = "0"
+     pipc_consumeHandlePrefix = "deprecated"
+     pipc_produceHandlePrefix = "deprecated"
+     pipc_declareConsumeFail = "deprecated"
+     pipc_declareProduceFail = "deprecated"
+     pipc_includeFileFail = "deprecated"
+     pipc_initializeConsumeHandles = "no"
+     pipc_codeStyle = "C"
+     capabilities = "interprocessInterrogationServices"
+     exceptionHandlerProtocolVersion = "1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pd.xsd"
+   >
+   <logicalMemoryPools>
+      <pool
+           platformMemoryPool = "0"
+           id = "0"
+           name = ""
+           pagesNeeded = "601"
+           initialPool = "yes"
+           singleMappingRequired = "no"
+      ></pool>
+   </logicalMemoryPools>
+   <usedFeatureSets>
+      <usedFeatureSet
+           name = "libansi"
+           versionRequirement = "major"
+           versionNumber = "4.6.0"
+           featureSetUndefinedAction = "error"
+         >
+      </usedFeatureSet>
+      <usedFeatureSet
+           name = "lwip-uart-diag"
+           versionRequirement = "none"
+           versionNumber = "none"
+           featureSetUndefinedAction = "ignore"
+         >
+         <usedFeature
+              name = "lwip-uart-diag"
+            >
+            <usedFeatureParameter
+                 name = "ProcessInstanceName"
+                 value = "Network"
+            ></usedFeatureParameter>
+            <usedFeatureParameter
+                 name = "ProcessTemplateName"
+                 value = "lwIP"
+            ></usedFeatureParameter>
+         </usedFeature>
+      </usedFeatureSet>
+      <usedFeatureSet
+           name = "vfile"
+           versionRequirement = "none"
+           versionNumber = "none"
+           featureSetUndefinedAction = "warning"
+         >
+         <usedFeature
+              name = "vfile"
+            >
+            <usedFeatureParameter
+                 name = "ProcessInstanceName"
+                 value = "Network"
+            ></usedFeatureParameter>
+         </usedFeature>
+      </usedFeatureSet>
+   </usedFeatureSets>
+   <processInstances>
+      <processInstance
+           name = "Network"
+           dataParameter = "0"
+           autoCreated = "yes"
+           username = "default"
+           groupname = "default"
+           reservedProcessNames = ""
+           reservedMemoryObjectNames = ""
+           argvCommandLineParameters = "--alias=lwip"
+           envpCommandLineParameters = ""
+           fileSystemSearchPath = "/"
+         >
+         <ownedMemoryMappedResources>
+            <ownedMemoryMappedResource
+                 name = "NetworkBuffers"
+                 accessRights = "rw"
+                 useResourceConstraints = "no"
+                 minimumSizeInBytes = "0x0"
+                 maximumSizeInBytes = "0x0"
+            ></ownedMemoryMappedResource>
+         </ownedMemoryMappedResources>
+      </processInstance>
+   </processInstances>
+   <threadTemplates>
+      <threadTemplate
+           name = "ISR"
+           budget = "minimum"
+           instanceCount = "1"
+           slackEnabled = "yes"
+           stackSizeInPages = "2"
+           period = "schedulerFastest"
+           namesOfMutexesLocked = ""
+           usedToCreateISRThread = "yes"
+           schedulerName = "default-core-0"
+           configWord0 = "0"
+      ></threadTemplate>
+      <threadTemplate
+           name = "mainThreadTemplate"
+           budget = "minimum"
+           instanceCount = "1"
+           slackEnabled = "yes"
+           stackSizeInPages = "2"
+           period = "schedulerFastest"
+           namesOfMutexesLocked = ""
+           usedToCreateISRThread = "no"
+           schedulerName = "default-core-0"
+           configWord0 = "0"
+      ></threadTemplate>
+<!-- The original lwIP port called this 'lwipHelper'. -->
+      <threadTemplate
+           name = "tcpip_thread"
+           budget = "minimum"
+           instanceCount = "1"
+           slackEnabled = "yes"
+           stackSizeInPages = "2"
+           period = "schedulerFastest"
+           namesOfMutexesLocked = ""
+           usedToCreateISRThread = "no"
+           schedulerName = "default-core-0"
+           configWord0 = "0"
+      ></threadTemplate>
+      <threadTemplate
+           name = "userServiceThread"
+           budget = "minimum"
+           instanceCount = "12"
+           slackEnabled = "yes"
+           stackSizeInPages = "2"
+           period = "schedulerSlowest"
+           namesOfMutexesLocked = ""
+           usedToCreateISRThread = "no"
+           schedulerName = "default-core-0"
+           configWord0 = "0"
+      ></threadTemplate>
+   </threadTemplates>
+   <threadNames>
+      <threadName
+           name = "lwip_main"
+           isMainThread = "yes"
+           period = "schedulerFastest"
+           schedulerName = "default-core-0"
+      ></threadName>
+   </threadNames>
+</processTemplate>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns="http://www.ddci.com/DEOS_PLATFORM_COREoptions" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ddci.com/DEOS_PLATFORM_COREoptions ddci:/xsd/DEOS_PLATFORM_CORE.xsd">
+  <selectedVariant component="lwip">diagnostic</selectedVariant>
+  <depend>standard-apps</depend>
+  <depend>pal-ext-stub</depend>
+  <targetArch>arm</targetArch>
+  <itPiaFile>basecon.pia.xml</itPiaFile>
+  <selectedVariant component="kernel">diagnostic</selectedVariant>
+  <version>31</version>
+  <itPiaFile>basecon-resources.pia.xml</itPiaFile>
+  <parentPlatformName>qemu-arm</parentPlatformName>
+  <depend>bsp-common</depend>
+  <itPiaFile>virtio-ethernet-controller.pia.xml</itPiaFile>
+  <makebootProtocol>2</makebootProtocol>
+  <platformName>bench-emulated</platformName>
+  <deos653Part>1</deos653Part>
+  <registry>platreg</registry>
+  <registry>platregd</registry>
+</project>

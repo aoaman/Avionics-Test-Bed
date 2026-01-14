@@ -1,0 +1,359 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<platform
+     name = "qemu-arm"
+     validityKey = "1168435120"
+     comment = ""
+     toolVersion = "3.65.4"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pi.xsd"
+   >
+   <platformAttributes
+        systemTickUsec = "12500"
+        debugServicesPassword = "DEOS"
+        coldstartThresholdMs = "200"
+        forceAllExeRAM = "no"
+        debugServicesHonored = "no"
+        pageSizeBytes = "4096"
+        kernelModeInterruptUsec = "0"
+        architecture = "arm"
+        fpuConfiguration = ""
+        numberOfCores = "1"
+        defaultWindowActivationTableName = "default-wat"
+   ></platformAttributes>
+   <kernelAttributes
+        timerOffTimeUsec = "10"
+        stackTagIntervalInBytes = "40"
+        kernelStackTagIntervalInBytes = "0"
+        processLogBytes = "480"
+        schedulingLogBytes = "96000"
+        exceptionLogBytes = "160"
+        contextSwitchInUsec = "32"
+        cacheBonusUsec = "70"
+        requiredPadUsec = "38"
+        executeFromRAM = "no"
+        downloadModeRegistry = "no"
+        regConfigWord0 = "40"
+        regConfigWord1 = "0"
+        longestNonWindowSwitchCriticalUsec = "3"
+        raiseWindowTimerTimeUsec = "2"
+        windowSwitchHandlerTimeUsec = "4"
+        WATStartOverheadUsec = "0"
+   ></kernelAttributes>
+   <platformMemoryPools>
+      <platformMemoryPool
+           id = "0"
+           aliases = "system-memory-pool"
+         >
+         <platformMemoryPoolRange
+              startingPhysicalAddress = "0x52040000"
+              sizeInPages = "0x80"
+              blockSizeInPages = "0x1"
+              gapSizeInPages = "0x0"
+              offsetSizeInPages = "0x0"
+              range0 = "yes"
+         ></platformMemoryPoolRange>
+         <platformMemoryPoolRange
+              startingPhysicalAddress = "0x520C0000"
+              sizeInPages = "0x2DE2F"
+              blockSizeInPages = "0x1"
+              gapSizeInPages = "0x0"
+              offsetSizeInPages = "0x0"
+              range0 = "no"
+         ></platformMemoryPoolRange>
+      </platformMemoryPool>
+   </platformMemoryPools>
+   <resources>
+      <interrupts>
+         <interrupt
+              name = "ARMv7 Generic Timer Interrupt"
+              interruptType = "systemReserved"
+              schedulingPriority = "0"
+              platformInterruptNumber = "30"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "virtio ethernet"
+              interruptType = "userOwnable"
+              schedulingPriority = "0"
+              platformInterruptNumber = "37"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+      </interrupts>
+      <memoryMappedResources>
+<!-- NOTE: Per hypstart.htm, the alignment must be to flashEraseBlockNumPages, 
+              which defaults to 32 pages. This can be modified per the platform. 
+              The priority must be first to meet the BSP restriction BOOT_ARCHIVE_PRIORITY_1 -->
+         <memoryMappedResource
+              name = "extClockShift"
+              startAddress = "0x0"
+              lengthInBytes = "0x0"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+            <memoryMappedResourceDriverAccess
+                 driverLibraryName = "libpal.so"
+                 registrationFunctionName = "registrationFunctionExtClockSync"
+                 driverData = "0x0"
+                 accessRights = "rw"
+            ></memoryMappedResourceDriverAccess>
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "Virtio PCI Ethernet Controller"
+              startAddress = "0x11800000"
+              lengthInBytes = "0x40000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "Exceptions"
+              startAddress = "0x40000000"
+              lengthInBytes = "0x1000"
+              accessRights = "none"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "SCATHitmap"
+              startAddress = "0x40004000"
+              lengthInBytes = "0x10000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "TestResults"
+              startAddress = "0x40014000"
+              lengthInBytes = "0x4000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "VideoBuffer"
+              startAddress = "0x40018000"
+              lengthInBytes = "0x1000"
+              accessRights = "r"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "bootRAM"
+              startAddress = "0x40019000"
+              lengthInBytes = "0x19000"
+              accessRights = "none"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "BOOT_ARCHIVE"
+              startAddress = "0x40032000"
+              lengthInBytes = "0x10000000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "no"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "DEOS_FLASH"
+              startAddress = "0x50040000"
+              lengthInBytes = "0x2000000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "DEOS_RAM_p0r0"
+              startAddress = "0x52040000"
+              lengthInBytes = "0x80000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "DEOS_RAM"
+              startAddress = "0x520C0000"
+              lengthInBytes = "0x2DE2F000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "UNALLOCATED_RAM"
+              startAddress = "0x7FEEF000"
+              lengthInBytes = "0x0"
+              accessRights = "none"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "TIME"
+              startAddress = "0x7FEEF000"
+              lengthInBytes = "0x1000"
+              accessRights = "r"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = "TIME_CONTROL"
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "TIME_CONTROL"
+              startAddress = "0x7FEEF000"
+              lengthInBytes = "0x1000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = "TIME"
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "NetworkBuffers"
+              startAddress = "0x7FEF0000"
+              lengthInBytes = "0x100000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "Virtio Ethernet Shared Memory"
+              startAddress = "0x7FFF0000"
+              lengthInBytes = "0x10000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+      </memoryMappedResources>
+      <unmappedResources>
+         <unmappedResource
+              name = "vfile-master"
+              startAddress = "0x0"
+              length = "0x0"
+              driverLibraryName = "libvfile-prl.so"
+              registrationFunctionName = "vfileMasterRegistrationFunction"
+              driverData = "0x0"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+         ></unmappedResource>
+      </unmappedResources>
+   </resources>
+   <periods>
+      <period
+           periodInSystemTicks = "1"
+      ></period>
+      <period
+           periodInSystemTicks = "2"
+      ></period>
+      <period
+           periodInSystemTicks = "4"
+      ></period>
+      <period
+           periodInSystemTicks = "8"
+      ></period>
+   </periods>
+   <schedulers>
+      <scheduler
+           name = "default-core-0"
+           schedulerType = "RMA"
+           core = "0"
+           requiredPadPoolPerTickUsec = "0"
+           fastestPeriodUsec = "systemFastest"
+           slowestPeriodUsec = "systemSlowest"
+      ></scheduler>
+   </schedulers>
+   <windowActivationTables>
+      <windowActivationTable
+           name = "default-wat"
+           watLengthUsec = "systemSlowest"
+         >
+         <window
+              durationUsec = "12500"
+              mayStartEarly = "no"
+              mayFinishEarly = "no"
+              mayUseSlack = "no"
+              userDefinedData = "0"
+              repeatWindowAtUsec = "systemFastest"
+            >
+            <windowScheduler
+                 schedulerName = "default-core-0"
+            ></windowScheduler>
+         </window>
+      </windowActivationTable>
+   </windowActivationTables>
+   <usernames>
+      <username
+           name = "default"
+           supplementalGroupNames = ""
+      ></username>
+   </usernames>
+   <groupnames>
+      <groupname
+           name = "default"
+      ></groupname>
+   </groupnames>
+   <files>
+      <fileAttributes
+           name = "default"
+           username = ""
+           groupname = ""
+           otherAccess = "read, execute"
+         >
+         <userACL>
+            <userAccess
+                 name = "nobody"
+                 access = "read, execute"
+            ></userAccess>
+         </userACL>
+         <groupACL>
+            <groupAccess
+                 name = "nogroup"
+                 access = "read, execute"
+            ></groupAccess>
+         </groupACL>
+      </fileAttributes>
+   </files>
+</platform>

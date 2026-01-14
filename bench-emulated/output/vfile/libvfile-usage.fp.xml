@@ -1,0 +1,77 @@
+<?xml version = "1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE featureSet SYSTEM "featureSet.dtd">
+<featureSet
+     name = "vfile-usage"
+     versionNumber = "1.4.0"
+     validityKey = "0"
+     comment = "Additions for vfileconfig usage"
+     toolVersion = "3.57.0"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "fp.xsd"
+   >
+   <feature
+        name = "oncePerUsingProcessTemplate"
+        description = "vfile usage required by each Deos process"
+      >
+      <!-- Add pages of RAM to cover configured items -->
+      <action
+           name = "pool"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "pagesNeeded"
+              value = "32"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "processTemplate = ^usingProcessTemplate^ and initialPool = ^yes^"
+         ></methodParameter>
+      </action>
+      <!-- Add attachment quota for vfile-master -->
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "attachedResourceQuota"
+              value = "1"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+      <!-- Own vfile-master -->
+      <action
+           name = "ownedUnmappedResource"
+           method = "add"
+         >
+         <methodParameter
+              parameterName = "name"
+              value = "^vfile-master^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "processTemplate"
+              value = "^usingProcessTemplate^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "processInstance"
+              value = "^ProcessInstanceName^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "accessRights"
+              value = "^rw^"
+         ></methodParameter>
+      </action>
+   </feature>
+   <feature
+        name = "vfile-usage"
+        description = "vfile usage required by each Deos process"
+      >
+      <featureParameter
+           name = "ProcessInstanceName"
+           description = "This is the name of the process instance that is going to use the library."
+      ></featureParameter>
+      <!-- No actions yet. -->
+   </feature>
+</featureSet>

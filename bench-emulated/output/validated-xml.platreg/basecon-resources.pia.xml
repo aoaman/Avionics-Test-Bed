@@ -1,0 +1,116 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<pia
+     name = "ANY"
+     validityKey = "511112186"
+     toolVersion = "3.65.4"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pia.xsd"
+   >
+   <resources>
+      <interrupts>
+         <interrupt
+              name = "ARMv7 Generic Timer Interrupt"
+              interruptType = "systemReserved"
+              schedulingPriority = "0"
+              platformInterruptNumber = "30"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "virtio ethernet"
+              interruptType = "userOwnable"
+              schedulingPriority = "0"
+              platformInterruptNumber = "37"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+      </interrupts>
+<!-- The following memory mapped resource addresses are hard coded in the boot code and
+           basecon.hyp and cannot be changed without rebuilding the BSP from source. -->
+      <memoryMappedResources>
+         <memoryMappedResource
+              name = "extClockShift"
+              startAddress = "0x0"
+              lengthInBytes = "0x0"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+            <memoryMappedResourceDriverAccess
+                 driverLibraryName = "libpal.so"
+                 registrationFunctionName = "registrationFunctionExtClockSync"
+                 driverData = "0"
+                 accessRights = "rw"
+            ></memoryMappedResourceDriverAccess>
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "Exceptions"
+              startAddress = "0x40000000"
+              lengthInBytes = "0x1000"
+              accessRights = "none"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "SCATHitmap"
+              startAddress = "0x40004000"
+              lengthInBytes = "0x10000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "TestResults"
+              startAddress = "0x40014000"
+              lengthInBytes = "0x4000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "VideoBuffer"
+              startAddress = "0x40018000"
+              lengthInBytes = "0x1000"
+              accessRights = "r"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "bootRAM"
+              startAddress = "0x40019000"
+              lengthInBytes = "0x19000"
+              accessRights = "none"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "UNALLOCATED_RAM"
+              startAddress = "0x40032000"
+              lengthInBytes = "0x3ffce000"
+              accessRights = "none"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+      </memoryMappedResources>
+   </resources>
+</pia>

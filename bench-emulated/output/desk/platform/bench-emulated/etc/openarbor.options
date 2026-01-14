@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<componentDescriptor xmlns="http://www.ddci.com/options" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ddci.com/options ddci:/xsd/componentDescriptor.xsd">
+  <selectedVariant component="lwip">diagnostic</selectedVariant>
+  <depend>standard-apps</depend>
+  <registry>platregd</registry>
+  <selectedVariant component="kernel">diagnostic</selectedVariant>
+  <version>31</version>
+  <platformName>bench-emulated</platformName>
+  <deos653Part>1</deos653Part>
+  <registry>platreg</registry>
+  <parentPlatformName>qemu-arm</parentPlatformName>
+</componentDescriptor>

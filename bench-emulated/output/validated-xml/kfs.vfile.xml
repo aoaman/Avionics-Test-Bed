@@ -1,0 +1,24 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<vfileConfig
+     validityKey = "-440516008"
+     toolVersion = "1.12.0"
+     comment = ""
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/vfileconfig-1.12.xsd"
+   >
+   <quotas
+        fileDescriptors = "0"
+        characterDeviceDrivers = "1"
+        characterDevices = "1"
+   ></quotas>
+   <alias
+        name = "kfs"
+        library = "libkfs.so"
+   ></alias>
+   <inode
+        pathName = "/dev/kfs"
+   ></inode>
+   <inode
+        pathName = "/kfs"
+   ></inode>
+</vfileConfig>
