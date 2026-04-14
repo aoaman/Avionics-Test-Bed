@@ -1,0 +1,59 @@
+building: unit3. Mon Apr 13 21:32:16 UTC 2026
+
+/bin/python3
+/desk/desk-environment.py
+make
+--warn-undefined-variables
+install
+make --directory output install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/unit3/output'
+Creating HYPSTART_loadlist.txt
+if [ -e external-loadlist-absolute-paths.txt ] ; then cp external-loadlist-absolute-paths.txt loadlist-absolute-paths.txt ; fi
+Creating integration-checks/registry-exe-files-not-on-loadlist
+Creating integration-checks/valid-architecture-data-send.exe.confirmed
+hypstart @/desk/platform/zcu102-aarch64/etc/basecon.hyp @pia-content.hyp @HYPSTART_loadlist.txt -hypFile=hypstart.dkfs  > hypstart.dkfs.cck
+Warning: Memory region "ABCHitMap" will be mapped read/write by all processes.
+Warning: Memory region "testResults" will be mapped read/write by all processes.
+Warning: Memory region "CGAVideoMemory" will be mapped read/write by all processes.
+//Making composite.darc from hypstart.dkfs -- newer: hypstart.dkfs
+/desk/bin/mkarchive -type=composite -label="composite" -target=aarch64 -output=composite.darc hypstart.dkfs
+rm -rf bifdump/deosBoot/
+mkdir -p bifdump/deosBoot/
+bifdump -biFile=composite.darc -target=aarch64 -dest=bifdump/deosBoot/
+Saving: bifdump/deosBoot/section_0/files/config.vfile.bcfg (4482)
+Saving: bifdump/deosBoot/section_0/files/data-send.exe (15016)
+Saving: bifdump/deosBoot/section_0/files/ftpserv.exe (54900)
+Saving: bifdump/deosBoot/section_0/files/gdbserver.exe (299732)
+Saving: bifdump/deosBoot/section_0/files/libansi-core.so (13540)
+Saving: bifdump/deosBoot/section_0/files/libansi.so (36311)
+Saving: bifdump/deosBoot/section_0/files/libcffs.so (16719)
+Saving: bifdump/deosBoot/section_0/files/libdebuggerkernelsupport.so (11016)
+Saving: bifdump/deosBoot/section_0/files/libdeosname.so (8643)
+Saving: bifdump/deosBoot/section_0/files/libgcc-so.so (15294)
+Saving: bifdump/deosBoot/section_0/files/libkernel.so (292791)
+Saving: bifdump/deosBoot/section_0/files/libkfs.so (35710)
+Saving: bifdump/deosBoot/section_0/files/libmtl.so (27843)
+Saving: bifdump/deosBoot/section_0/files/libpal-ext.so (3158)
+Saving: bifdump/deosBoot/section_0/files/libpal.so (14208)
+Saving: bifdump/deosBoot/section_0/files/libsal.so (23508)
+Saving: bifdump/deosBoot/section_0/files/libtime.so (17435)
+Saving: bifdump/deosBoot/section_0/files/libvfile-prl.so (6543)
+Saving: bifdump/deosBoot/section_0/files/libvfile-support.so (12351)
+Saving: bifdump/deosBoot/section_0/files/libvfile.so (45671)
+Saving: bifdump/deosBoot/section_0/files/libxilinx-gem.so (29932)
+Saving: bifdump/deosBoot/section_0/files/lwip.config (147)
+Saving: bifdump/deosBoot/section_0/files/lwip.exe (327229)
+Saving: bifdump/deosBoot/section_0/files/mailbox-transport.config (1377)
+Saving: bifdump/deosBoot/section_0/files/names.dat (2210)
+Saving: bifdump/deosBoot/section_0/files/platreg.bin (24044)
+Saving: bifdump/deosBoot/section_0/files/platregd.bin (21876)
+Saving: bifdump/deosBoot/section_0/files/sm.exe (105401)
+Saving: bifdump/deosBoot/section_0/files/standard-apps.config (177)
+Saving: bifdump/deosBoot/section_0/files/sysvstrm.config (675)
+Saving: bifdump/deosBoot/section_0/files/sysvstrm.exe (50021)
+Saving: bifdump/deosBoot/section_0/composite (2056192)
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/unit3/output'
+Command executed successfully on Monday, April 13, 2026, 9:32:18 PM Coordinated Universal Time.
+----------------------------------------------------------------------------------------------------------------
+
+Finished building: unit3. Mon Apr 13 21:32:18 UTC 2026

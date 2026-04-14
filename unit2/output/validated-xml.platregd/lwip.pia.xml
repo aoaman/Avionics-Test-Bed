@@ -1,0 +1,25 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<pia
+     name = "ANY"
+     validityKey = "1949341857"
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pia.xsd"
+   >
+   <resources>
+      <memoryMappedResources>
+<!-- "NetworkBuffers" is an lwip compile time constant. -->
+         <memoryMappedResource
+              name = "NetworkBuffers"
+              startAddress = "allocate()"
+              lengthInBytes = "0x00100000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+      </memoryMappedResources>
+   </resources>
+</pia>

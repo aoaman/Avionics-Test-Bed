@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns="http://www.ddci.com/DEOS_PLATFORM_COREoptions" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ddci.com/DEOS_PLATFORM_COREoptions ddci:/xsd/DEOS_PLATFORM_CORE.xsd">
+  <version>31</version>
+  <targetArch>aarch64</targetArch>
+  <platformName>kria-kv260-aarch64</platformName>
+  <parentPlatformName>zcu102-aarch64</parentPlatformName>
+  <makebootProtocol>2</makebootProtocol>
+  <depend>standard-apps</depend>
+  <selectedVariant component="kernel">diagnostic</selectedVariant>
+</project>

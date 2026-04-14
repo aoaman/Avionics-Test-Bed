@@ -1,0 +1,120 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<pia
+     name = "ANY"
+     validityKey = "700896052"
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pia.xsd"
+   >
+   <resources>
+      <interrupts>
+<!-- TODO find window timer and thread timer and mark them as sytem reserved -->
+         <interrupt
+              name = "THREAD_TIMER"
+              interruptType = "systemReserved"
+              schedulingPriority = "0"
+              platformInterruptNumber = "27"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "WINDOW_TIMER"
+              interruptType = "systemReserved"
+              schedulingPriority = "0"
+              platformInterruptNumber = "30"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+      </interrupts>
+      <memoryMappedResources>
+         <memoryMappedResource
+              name = "extClockShift"
+              startAddress = "0x0"
+              lengthInBytes = "0x0"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+            <memoryMappedResourceDriverAccess
+                 driverLibraryName = "libpal.so"
+                 registrationFunctionName = "registrationFunctionExtClockSync"
+                 driverData = "0"
+                 accessRights = "rw"
+            ></memoryMappedResourceDriverAccess>
+         </memoryMappedResource>
+<!-- The following address is set up in the basecon.hyp and should NOT be relocated -->
+         <memoryMappedResource
+              name = "Exceptions"
+              startAddress = "0x00000000"
+              lengthInBytes = "0x1000"
+              accessRights = "none"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+<!-- The following address is set up in the basecon.hyp and should NOT be relocated -->
+         <memoryMappedResource
+              name = "SCATHitmap"
+              startAddress = "0x00004000"
+              lengthInBytes = "0x10000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+<!-- The following address is set up in the basecon.hyp and should NOT be relocated -->
+         <memoryMappedResource
+              name = "TestResults"
+              startAddress = "0x00014000"
+              lengthInBytes = "0x4000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+<!-- The following address is set up in the basecon.hyp and should NOT be relocated -->
+         <memoryMappedResource
+              name = "VideoBuffer"
+              startAddress = "0x00018000"
+              lengthInBytes = "0x1000"
+              accessRights = "r"
+              allowMultipleOwners = "yes"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+<!-- The following address is set up in the basecon.hyp and should NOT be relocated -->
+         <memoryMappedResource
+              name = "bootRAM"
+              startAddress = "0x0001b000"
+              lengthInBytes = "0x10000"
+              accessRights = "none"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "UNALLOCATED_RAM"
+              startAddress = "0x0002b000"
+              lengthInBytes = "0x7ffd5000"
+              accessRights = "none"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+      </memoryMappedResources>
+   </resources>
+</pia>

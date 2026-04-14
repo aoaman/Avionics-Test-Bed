@@ -1,0 +1,27 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<pia
+     name = "ANY"
+     validityKey = "494989583"
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pia.xsd"
+   >
+   <resources>
+      <memoryMappedResources>
+<!-- NOTE: Per hypstart.htm, the alignment must be to flashEraseBlockNumPages, 
+              which defaults to 32 pages. This can be modified per the platform. 
+              The priority must be first to meet the BSP restriction BOOT_ARCHIVE_PRIORITY_1 -->
+         <memoryMappedResource
+              name = "BOOT_ARCHIVE"
+              startAddress = "allocate(direction=start, priority=first)"
+              lengthInBytes = "0x010000000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "no"
+            >
+         </memoryMappedResource>
+      </memoryMappedResources>
+   </resources>
+</pia>

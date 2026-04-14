@@ -1,0 +1,112 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<featureSet
+     name = "xilinx-gem3"
+     versionNumber = "1.1.0"
+     validityKey = "-322756606"
+     comment = "This feature provider should be referenced by the registry component of a platform using the xilinx-gem network driver"
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/fp.xsd"
+   >
+   <feature
+        name = "oncePerPlatform"
+        description = "Adds ownership of a resource to the network process template"
+      >
+      <action
+           name = "ownedMemoryMappedResource"
+           method = "add"
+         >
+         <methodParameter
+              parameterName = "processTemplate"
+              value = "^lwIP^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "processInstance"
+              value = "^Network^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "name"
+              value = "^GigabitEthDescriptorMemory3^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "accessRights"
+              value = "^rw^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "useResourceConstraints"
+              value = "^no^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "minimumSizeInBytes"
+              value = "0"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "maximumSizeInBytes"
+              value = "0"
+         ></methodParameter>
+      </action>
+      <action
+           name = "ownedMemoryMappedResource"
+           method = "add"
+         >
+         <methodParameter
+              parameterName = "processTemplate"
+              value = "^lwIP^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "processInstance"
+              value = "^Network^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "name"
+              value = "^GigabitEthDevice3^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "accessRights"
+              value = "^rw^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "useResourceConstraints"
+              value = "^no^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "minimumSizeInBytes"
+              value = "0"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "maximumSizeInBytes"
+              value = "0"
+         ></methodParameter>
+      </action>
+      <action
+           name = "pool"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "pagesNeeded"
+              value = "6"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "processTemplate = ^Network^ and initialPool = ^yes^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "ownedInterrupt"
+           method = "add"
+         >
+         <methodParameter
+              parameterName = "processTemplate"
+              value = "^lwIP^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "processInstance"
+              value = "^Network^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "name"
+              value = "^GigabitEth3^"
+         ></methodParameter>
+      </action>
+   </feature>
+</featureSet>

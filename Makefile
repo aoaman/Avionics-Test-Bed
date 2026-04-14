@@ -5,11 +5,38 @@
 WORKSPACE_DIR ?= .
 -include $(WORKSPACE_DIR)/user-workspace-config.mk
 
-.PHONY: all bench-emulated
-all:        bench-emulated
+.PHONY: all data-recv data-send mbox-rcv mbox-send rtems-cpu-usage zlib-compress zlib-uncompress unit1 unit2 unit3
+all:        data-recv data-send mbox-rcv mbox-send rtems-cpu-usage zlib-compress zlib-uncompress unit1 unit2 unit3
 
-bench-emulated: 
-	+make -C bench-emulated $(MAKECMDGOALS)
+data-recv: 
+	+make -C data-recv $(MAKECMDGOALS)
+
+data-send: 
+	+make -C data-send $(MAKECMDGOALS)
+
+mbox-rcv: 
+	+make -C mbox-rcv $(MAKECMDGOALS)
+
+mbox-send: 
+	+make -C mbox-send $(MAKECMDGOALS)
+
+rtems-cpu-usage: 
+	+make -C rtems-cpu-usage $(MAKECMDGOALS)
+
+zlib-compress: 
+	+make -C zlib-compress $(MAKECMDGOALS)
+
+zlib-uncompress: 
+	+make -C zlib-uncompress $(MAKECMDGOALS)
+
+unit1: zlib-compress zlib-uncompress
+	+make -C unit1 $(MAKECMDGOALS)
+
+unit2: zlib-compress zlib-uncompress
+	+make -C unit2 $(MAKECMDGOALS)
+
+unit3: zlib-compress zlib-uncompress
+	+make -C unit3 $(MAKECMDGOALS)
 
 # propagate these targets through
 .PHONY: install clean reallyclean

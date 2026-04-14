@@ -1,0 +1,61 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<featureSet
+     name = "libgcc-so"
+     versionNumber = "1.5.3"
+     validityKey = "-809935848"
+     comment = "libgcc-so features (including sizes)"
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/fp.xsd"
+   >
+   <feature
+        name = "oncePerUsingProcessTemplate"
+        description = "libgcc-so usage required by each Deos process"
+      >
+      <action
+           name = "pool"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "pagesNeeded"
+              value = "1"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "processTemplate = ^usingProcessTemplate^ and initialPool = ^yes^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "addlRamPagesForExecuteOutOfRam"
+              value = "3"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "tlsSpaceInBytes"
+              value = "sizeof(size_t)"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+      <usedFeatureSetAction
+           featureSetName = "libansi"
+           featureName = "oncePerUsingProcessTemplate"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = ""
+      ></usedFeatureSetAction>
+   </feature>
+</featureSet>

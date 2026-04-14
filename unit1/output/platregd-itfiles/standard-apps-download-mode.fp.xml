@@ -1,0 +1,44 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<featureSet
+     name = "standard-apps-download-mode"
+     versionNumber = "1.0.0"
+     validityKey = "-594451625"
+     comment = "Give lwIP additional RAM so FTP can save large files."
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/fp.xsd"
+   >
+   <feature
+        name = "oncePerPlatform"
+        description = ""
+      >
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "addlRamPagesForExecuteOutOfRam"
+              value = "0x420"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^lwIP^"
+         ></methodParameter>
+      </action>
+      <usedFeatureSetAction
+           featureSetName = "libkfs"
+           featureName = "init"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "lwIP"
+         >
+         <methodParameter
+              parameterName = "_processInstance"
+              value = "Network"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "_accessRights"
+              value = "rw"
+         ></methodParameter>
+      </usedFeatureSetAction>
+   </feature>
+</featureSet>

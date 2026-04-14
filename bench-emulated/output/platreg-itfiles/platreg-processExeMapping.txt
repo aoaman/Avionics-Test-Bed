@@ -1,1 +1,0 @@
-{"deosidle": "deosidle.exe", "gdbserver": "gdbserver.exe", "Network": "lwip.exe"}

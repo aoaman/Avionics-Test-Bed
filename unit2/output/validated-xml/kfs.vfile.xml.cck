@@ -1,0 +1,10 @@
+vfile Validation Report (tool version 1.13.0)
+XML File Name Being Validated : KFS.VFILE.XML
+
+
+Inodes:
+[kfs.vfile.xml] /kfs
+
+Summary:
+  Errors          : 0
+  Warnings        : 0

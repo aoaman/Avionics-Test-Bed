@@ -1,0 +1,642 @@
+Archive member included to satisfy reference by file (symbol)
+
+/desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+                              data-recv.o (ViewPort::Cursor::newline())
+/desk/ppc/lib/gcc/libvideo.a(videobuf_c.o)
+                              /desk/ppc/lib/gcc/libvideo.a(videobuf.o) (viewPortClear_EOL)
+/desk/ppc/lib/gcc/libgcc.a(gcc.o)
+                              /desk/ppc/lib/gcc/crtbegin.o (gcc_invoke_dtors)
+/desk/ppc/lib/gcc/libgcc.a(gcc2.o)
+                              /desk/ppc/lib/gcc/crtbegin.o (gcc_invoke_fini_array)
+/desk/ppc/lib/gcc/libgcc.a(gcc-exe.o)
+                              /desk/ppc/lib/gcc/dcrt0.o (gcc_start)
+
+Discarded input sections
+
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0x8 data-recv.o
+ .group         0x0000000000000000        0x8 data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0x8 data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD /desk/ppc/lib/gcc/dcrt0.o
+LOAD /desk/ppc/lib/gcc/crtbegin.o
+LOAD /desk/ppc/lib/libkernel.so
+Address of section .text-segment set to 0x4000000
+LOAD data-recv.o
+LOAD /desk/ppc/lib/libkernel.so
+LOAD /desk/ppc/lib/gcc/libvideo.a
+LOAD /desk/ppc/appbin/libsal.so
+LOAD /desk/ppc/appbin/libmtl.so
+LOAD /desk/ppc/appbin/libansi.so
+LOAD /desk/ppc/lib/gcc/libgcc.a
+LOAD /desk/ppc/lib/gcc/crtend.o
+                0x0000000004000094                . = (SEGMENT_START ("text-segment", 0x0) + SIZEOF_HEADERS)
+
+.note.gnu.build-id
+ *(.note.gnu.build-id)
+
+.hash           0x0000000004000094      0x1a0
+ *(.hash)
+ .hash          0x0000000004000094      0x1a0 /desk/ppc/lib/gcc/dcrt0.o
+
+.gnu.hash
+ *(.gnu.hash)
+
+.dynsym         0x0000000004000234      0x410
+ *(.dynsym)
+ .dynsym        0x0000000004000234      0x410 /desk/ppc/lib/gcc/dcrt0.o
+
+.dynstr         0x0000000004000644      0x4d5
+ *(.dynstr)
+ .dynstr        0x0000000004000644      0x4d5 /desk/ppc/lib/gcc/dcrt0.o
+
+.gnu.version    0x0000000004000b1a        0x0
+ *(.gnu.version)
+ .gnu.version   0x0000000004000b1a        0x0 /desk/ppc/lib/gcc/dcrt0.o
+
+.gnu.version_d  0x0000000004000b1c        0x0
+ *(.gnu.version_d)
+ .gnu.version_d
+                0x0000000004000b1c        0x0 /desk/ppc/lib/gcc/dcrt0.o
+
+.gnu.version_r  0x0000000004000b1c        0x0
+ *(.gnu.version_r)
+ .gnu.version_r
+                0x0000000004000b1c        0x0 /desk/ppc/lib/gcc/dcrt0.o
+
+.rela.dyn       0x0000000004000b1c      0x1bc
+ *(.rela.init)
+ *(.rela.text .rela.text.* .rela.gnu.linkonce.t.*)
+ *(.rela.fini)
+ *(.rela.rodata .rela.rodata.* .rela.gnu.linkonce.r.*)
+ *(.rela.data .rela.data.* .rela.gnu.linkonce.d.*)
+ *(.rela.tdata .rela.tdata.* .rela.gnu.linkonce.td.*)
+ *(.rela.tbss .rela.tbss.* .rela.gnu.linkonce.tb.*)
+ *(.rela.ctors)
+ *(.rela.dtors)
+ *(.rela.got)
+ .rela.got      0x0000000004000b1c        0x0 /desk/ppc/lib/gcc/dcrt0.o
+ *(.rela.branch_lt)
+ .rela.branch_lt
+                0x0000000004000b1c        0x0 /desk/ppc/lib/gcc/dcrt0.o
+ *(.rela.sdata .rela.sdata.* .rela.gnu.linkonce.s.*)
+ .rela.sdata    0x0000000004000b1c        0xc /desk/ppc/lib/gcc/dcrt0.o
+ *(.rela.sbss .rela.sbss.* .rela.gnu.linkonce.sb.*)
+ *(.rela.sdata2 .rela.sdata2.* .rela.gnu.linkonce.s2.*)
+ *(.rela.sbss2 .rela.sbss2.* .rela.gnu.linkonce.sb2.*)
+ *(.rela.bss .rela.bss.* .rela.gnu.linkonce.b.*)
+ *(.rela.iplt)
+ .rela.iplt     0x0000000004000b28        0x0 /desk/ppc/lib/gcc/dcrt0.o
+ .rela.got2     0x0000000004000b28      0x1a4 /desk/ppc/lib/gcc/dcrt0.o
+ .rela.fixup    0x0000000004000ccc        0xc /desk/ppc/lib/gcc/dcrt0.o
+
+.rela.plt       0x0000000004000cd8      0x210
+ *(.rela.plt)
+ .rela.plt      0x0000000004000cd8      0x210 /desk/ppc/lib/gcc/dcrt0.o
+
+.init           0x0000000004000ee8       0x60
+ *(SORT_NONE(.init))
+ .init          0x0000000004000ee8       0x60 /desk/ppc/lib/gcc/crtend.o
+                0x0000000004000eec                _init
+
+.text           0x0000000004000f48     0x1894
+ *(.text.unlikely .text.*_unlikely .text.unlikely.*)
+ *(.text.exit .text.exit.*)
+ *(.text.startup .text.startup.*)
+ *(.text.hot .text.hot.*)
+ *(SORT_BY_NAME(.text.sorted.*))
+ *(.text .stub .text.* .gnu.linkonce.t.*)
+ .text          0x0000000004000f48       0x50 /desk/ppc/lib/gcc/dcrt0.o
+                0x0000000004000f4c                _start
+                0x0000000004000f94                _exit
+ .text          0x0000000004000f98        0x0 /desk/ppc/lib/gcc/crtbegin.o
+ .text          0x0000000004000f98      0x6cc data-recv.o
+                0x0000000004000f98                goToSleep()
+                0x0000000004000fb8                setupTransport(handleStructure*&, char*)
+                0x0000000004001290                TCPserver(unsigned int)
+                0x0000000004001568                main
+ .text._ZN8ViewPortC2EjjjjjPvj
+                0x0000000004001664       0x74 data-recv.o
+                0x0000000004001664                ViewPort::ViewPort(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void*, unsigned int)
+                0x0000000004001664                ViewPort::ViewPort(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void*, unsigned int)
+ .text._ZN8ViewPortD2Ev
+                0x00000000040016d8       0x24 data-recv.o
+                0x00000000040016d8                ViewPort::~ViewPort()
+                0x00000000040016d8                ViewPort::~ViewPort()
+ .text._ZN8ViewPort6cursorEv
+                0x00000000040016fc       0x2c data-recv.o
+                0x00000000040016fc                ViewPort::cursor()
+ .text._ZN11VideoStream4putsEPKc
+                0x0000000004001728       0x48 data-recv.o
+                0x0000000004001728                VideoStream::puts(char const*)
+ .text._ZN11VideoStream7newlineEv
+                0x0000000004001770       0x4c data-recv.o
+                0x0000000004001770                VideoStream::newline()
+ .text._ZN11VideoStreamlsEPFRS_S0_E
+                0x00000000040017bc       0x4c data-recv.o
+                0x00000000040017bc                VideoStream::operator<<(VideoStream& (*)(VideoStream&))
+ .text._ZN11VideoStreamlsEPKc
+                0x0000000004001808       0x48 data-recv.o
+                0x0000000004001808                VideoStream::operator<<(char const*)
+ .text._ZN11VideoStreamlsEi
+                0x0000000004001850       0x4c data-recv.o
+                0x0000000004001850                VideoStream::operator<<(int)
+ .text._ZN11VideoStreamlsEj
+                0x000000000400189c       0x48 data-recv.o
+                0x000000000400189c                VideoStream::operator<<(unsigned int)
+ .text._ZN11VideoStreamC2EjjjjjPvj
+                0x00000000040018e4       0x80 data-recv.o
+                0x00000000040018e4                VideoStream::VideoStream(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void*, unsigned int)
+                0x00000000040018e4                VideoStream::VideoStream(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void*, unsigned int)
+ .text._Z4endlR11VideoStream
+                0x0000000004001964       0x40 data-recv.o
+                0x0000000004001964                endl(VideoStream&)
+ .text._ZN11VideoStreamD2Ev
+                0x00000000040019a4       0x40 data-recv.o
+                0x00000000040019a4                VideoStream::~VideoStream()
+                0x00000000040019a4                VideoStream::~VideoStream()
+ .text          0x00000000040019e4      0x428 /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+                0x0000000004001c20                ViewPort::Cursor::down()
+                0x0000000004001c64                ViewPort::Cursor::newline()
+                0x0000000004001c6c                ViewPort::clear_EOL()
+                0x0000000004001c70                VideoStream::putNum(unsigned long)
+                0x0000000004001cc8                VideoStream::putNum(unsigned long long)
+                0x0000000004001d48                VideoStream::puti(int, int)
+                0x0000000004001d8c                VideoStream::puti(long long, int)
+ .text          0x0000000004001e0c      0x6b8 /desk/ppc/lib/gcc/libvideo.a(videobuf_c.o)
+                0x0000000004001e74                registerViewPortFrameBufferDriver
+                0x0000000004001eb8                viewPortSetAttrib
+                0x0000000004001ec0                viewPortClear_EOL
+                0x0000000004001f84                viewPortScroll
+                0x0000000004002074                viewPortNewline
+                0x0000000004002130                viewPortPutCh
+                0x00000000040021f0                viewPortClear
+                0x0000000004002280                viewPortPutStr
+                0x00000000040022d4                viewPortSetXY
+                0x00000000040022f8                viewPortInitialize
+                0x00000000040023d0                viewPortSetOptions
+                0x00000000040023d8                initializeVideoMemory
+ .text          0x00000000040024c4       0xb0 /desk/ppc/lib/gcc/libgcc.a(gcc.o)
+                0x00000000040024c4                gcc_invoke_ctors
+                0x000000000400251c                gcc_invoke_dtors
+ .text          0x0000000004002574      0x178 /desk/ppc/lib/gcc/libgcc.a(gcc2.o)
+                0x0000000004002574                gcc_invoke_init_array
+                0x0000000004002630                gcc_invoke_fini_array
+ .text          0x00000000040026ec       0xf0 /desk/ppc/lib/gcc/libgcc.a(gcc-exe.o)
+                0x00000000040026ec                gcc_start
+                0x00000000040027bc                gcc_exit
+ .text          0x00000000040027dc        0x0 /desk/ppc/lib/gcc/crtend.o
+ *(.gnu.warning)
+ *(.glink)
+ .glink         0x00000000040027dc        0x0 /desk/ppc/lib/gcc/dcrt0.o
+
+.fini           0x00000000040027dc       0x60
+ *(SORT_NONE(.fini))
+ .fini          0x00000000040027dc       0x60 /desk/ppc/lib/gcc/crtbegin.o
+                0x00000000040027e0                _fini
+                [!provide]                        PROVIDE (__etext = .)
+                [!provide]                        PROVIDE (_etext = .)
+                [!provide]                        PROVIDE (etext = .)
+
+.rodata         0x0000000004002840      0x24d
+ *(.rodata .rodata.* .gnu.linkonce.r.*)
+ .rodata        0x0000000004002840      0x1d8 data-recv.o
+ .rodata.str1.4
+                0x0000000004002a18       0x3a /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+ *fill*         0x0000000004002a52        0x2 
+ .rodata        0x0000000004002a54       0x39 /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+
+.rodata1
+ *(.rodata1)
+
+.eh_frame_hdr
+ *(.eh_frame_hdr)
+ *(.eh_frame_entry .eh_frame_entry.*)
+
+.eh_frame       0x0000000004002a90      0x630
+ *(.eh_frame)
+ .eh_frame      0x0000000004002a90       0x50 /desk/ppc/lib/gcc/dcrt0.o
+ .eh_frame      0x0000000004002ae0        0x0 /desk/ppc/lib/gcc/dcrt0.o
+ .eh_frame      0x0000000004002ae0       0x28 /desk/ppc/lib/gcc/crtbegin.o
+                                         0x3c (size before relaxing)
+ .eh_frame      0x0000000004002b08      0x26c data-recv.o
+                                        0x280 (size before relaxing)
+ .eh_frame      0x0000000004002d74      0x234 /desk/ppc/lib/gcc/libvideo.a(videobuf_c.o)
+                                        0x248 (size before relaxing)
+ .eh_frame      0x0000000004002fa8       0x48 /desk/ppc/lib/gcc/libgcc.a(gcc.o)
+                                         0x5c (size before relaxing)
+ .eh_frame      0x0000000004002ff0       0x58 /desk/ppc/lib/gcc/libgcc.a(gcc2.o)
+                                         0x6c (size before relaxing)
+ .eh_frame      0x0000000004003048       0x50 /desk/ppc/lib/gcc/libgcc.a(gcc-exe.o)
+                                         0x64 (size before relaxing)
+ .eh_frame      0x0000000004003098       0x28 /desk/ppc/lib/gcc/crtend.o
+                                         0x3c (size before relaxing)
+ *(.eh_frame.*)
+
+.gcc_except_table
+ *(.gcc_except_table .gcc_except_table.*)
+
+.gnu_extab
+ *(.gnu_extab*)
+
+.exception_ranges
+ *(.exception_ranges*)
+                0x00000000040040c0                . = DATA_SEGMENT_ALIGN (CONSTANT (MAXPAGESIZE), CONSTANT (COMMONPAGESIZE))
+
+.eh_frame
+ *(.eh_frame)
+ *(.eh_frame.*)
+
+.gnu_extab
+ *(.gnu_extab)
+
+.gcc_except_table
+ *(.gcc_except_table .gcc_except_table.*)
+
+.exception_ranges
+ *(.exception_ranges*)
+
+.tdata
+ *(.tdata .tdata.* .gnu.linkonce.td.*)
+
+.tbss
+ *(.tbss .tbss.* .gnu.linkonce.tb.*)
+ *(.tcommon)
+
+.preinit_array
+ *(.preinit_array)
+
+.init_array     0x00000000040040c0        0x8
+ *(SORT_BY_INIT_PRIORITY(.init_array.*) SORT_BY_INIT_PRIORITY(.ctors.*))
+ .init_array.   0x00000000040040c0        0x4 /desk/ppc/lib/gcc/crtbegin.o
+                0x00000000040040c0                __init_array_start
+ *(.init_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .ctors)
+ .init_array    0x00000000040040c4        0x4 /desk/ppc/lib/gcc/crtend.o
+                0x00000000040040c4                __init_array_end
+
+.fini_array     0x00000000040040c8        0x8
+ *(SORT_BY_INIT_PRIORITY(.fini_array.*) SORT_BY_INIT_PRIORITY(.dtors.*))
+ .fini_array.   0x00000000040040c8        0x4 /desk/ppc/lib/gcc/crtbegin.o
+                0x00000000040040c8                __fini_array_start
+ *(.fini_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .dtors)
+ .fini_array    0x00000000040040cc        0x4 /desk/ppc/lib/gcc/crtend.o
+                0x00000000040040cc                __fini_array_end
+
+.ctors          0x00000000040040d0        0x8
+ *crtbegin.o(.ctors)
+ .ctors         0x00000000040040d0        0x4 /desk/ppc/lib/gcc/crtbegin.o
+ *crtbegin?.o(.ctors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .ctors)
+ *(SORT_BY_NAME(.ctors.*))
+ *(.ctors)
+ .ctors         0x00000000040040d4        0x4 /desk/ppc/lib/gcc/crtend.o
+
+.dtors          0x00000000040040d8        0x8
+ *crtbegin.o(.dtors)
+ .dtors         0x00000000040040d8        0x4 /desk/ppc/lib/gcc/crtbegin.o
+ *crtbegin?.o(.dtors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .dtors)
+ *(SORT_BY_NAME(.dtors.*))
+ *(.dtors)
+ .dtors         0x00000000040040dc        0x4 /desk/ppc/lib/gcc/crtend.o
+
+.jcr
+ *(.jcr)
+
+.data.rel.ro    0x00000000040040e0        0x0
+ *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
+ *(.data.rel.ro .data.rel.ro.* .gnu.linkonce.d.rel.ro.*)
+ .data.rel.ro   0x00000000040040e0        0x0 /desk/ppc/lib/gcc/dcrt0.o
+
+.fixup          0x00000000040040e0        0x4
+ *(.fixup)
+ .fixup         0x00000000040040e0        0x4 /desk/ppc/lib/gcc/crtbegin.o
+
+.got1
+ *(.got1)
+
+.got2           0x00000000040040e4       0x8c
+ *(.got2)
+ .got2          0x00000000040040e4       0x10 /desk/ppc/lib/gcc/dcrt0.o
+ .got2          0x00000000040040f4        0xc /desk/ppc/lib/gcc/crtbegin.o
+ .got2          0x0000000004004100       0x58 data-recv.o
+ .got2          0x0000000004004158        0xc /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+ .got2          0x0000000004004164        0xc /desk/ppc/lib/gcc/crtend.o
+
+.dynamic        0x0000000004004170       0xe0
+ *(.dynamic)
+ .dynamic       0x0000000004004170       0xe0 /desk/ppc/lib/gcc/dcrt0.o
+                0x0000000004004170                _DYNAMIC
+
+.branch_lt      0x0000000004004250        0x0
+ *(.branch_lt)
+ .branch_lt     0x0000000004004250        0x0 /desk/ppc/lib/gcc/dcrt0.o
+
+.got
+ *(.got)
+                0x0000000004004250                . = DATA_SEGMENT_RELRO_END (., 0x0)
+
+.plt
+ *(.plt)
+
+.data           0x0000000004004250        0x0
+ *(.data .data.* .gnu.linkonce.d.*)
+ .data          0x0000000004004250        0x0 /desk/ppc/lib/gcc/dcrt0.o
+ .data          0x0000000004004250        0x0 /desk/ppc/lib/gcc/crtbegin.o
+ .data          0x0000000004004250        0x0 data-recv.o
+ .data          0x0000000004004250        0x0 /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+ .data          0x0000000004004250        0x0 /desk/ppc/lib/gcc/libvideo.a(videobuf_c.o)
+ .data          0x0000000004004250        0x0 /desk/ppc/lib/gcc/libgcc.a(gcc.o)
+ .data          0x0000000004004250        0x0 /desk/ppc/lib/gcc/libgcc.a(gcc2.o)
+ .data          0x0000000004004250        0x0 /desk/ppc/lib/gcc/libgcc.a(gcc-exe.o)
+ .data          0x0000000004004250        0x0 /desk/ppc/lib/gcc/crtend.o
+
+.data1
+ *(.data1)
+
+.got            0x0000000004004250       0x10
+ *(.got)
+ .got           0x0000000004004250       0x10 /desk/ppc/lib/gcc/dcrt0.o
+                0x0000000004004254                _SDA_BASE_
+                0x0000000004004254                _GLOBAL_OFFSET_TABLE_
+
+.sdata          0x0000000004004260        0x4
+ *(.sdata2 .sdata2.* .gnu.linkonce.s2.*)
+ .sdata2        0x0000000004004260        0x0 /desk/ppc/lib/gcc/dcrt0.o
+                0x000000000400c260                _SDA2_BASE_
+ *(.sdata .sdata.* .gnu.linkonce.s.*)
+ .sdata         0x0000000004004260        0x0 /desk/ppc/lib/gcc/dcrt0.o
+ .sdata         0x0000000004004260        0x4 /desk/ppc/lib/gcc/crtbegin.o
+                0x0000000004004260                __dso_handle
+                [!provide]                        PROVIDE (_edata = .)
+                [!provide]                        PROVIDE (edata = .)
+                0x0000000004004264                . = .
+                [!provide]                        PROVIDE (__bss_start = .)
+
+.sbss           0x0000000004004264        0x0
+ *(.sbss2 .sbss2.* .gnu.linkonce.sb2.*)
+ *(.dynsbss)
+ .dynsbss       0x0000000004004264        0x0 /desk/ppc/lib/gcc/dcrt0.o
+ *(.sbss .sbss.* .gnu.linkonce.sb.*)
+ *(.scommon)
+
+.plt            0x0000000004004264      0x258
+ *(.plt)
+ .plt           0x0000000004004264      0x258 /desk/ppc/lib/gcc/dcrt0.o
+
+.iplt           0x00000000040044c0        0x0
+ *(.iplt)
+ .iplt          0x00000000040044c0        0x0 /desk/ppc/lib/gcc/dcrt0.o
+
+.bss            0x00000000040044c0    0x10208
+ *(.dynbss)
+ .dynbss        0x00000000040044c0        0x0 /desk/ppc/lib/gcc/dcrt0.o
+ *(.bss .bss.* .gnu.linkonce.b.*)
+ .bss           0x00000000040044c0        0x0 /desk/ppc/lib/gcc/dcrt0.o
+ .bss           0x00000000040044c0        0x0 /desk/ppc/lib/gcc/crtbegin.o
+ .bss           0x00000000040044c0    0x10207 data-recv.o
+                0x00000000040044c0                dataBuffer
+                0x00000000040046c0                dIdx
+                0x00000000040046c4                dIdxW
+                0x00000000040046c8                receiveBuffer
+ .bss           0x00000000040146c7        0x0 /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+ .bss           0x00000000040146c7        0x0 /desk/ppc/lib/gcc/libvideo.a(videobuf_c.o)
+ .bss           0x00000000040146c7        0x0 /desk/ppc/lib/gcc/libgcc.a(gcc.o)
+ .bss           0x00000000040146c7        0x0 /desk/ppc/lib/gcc/libgcc.a(gcc2.o)
+ .bss           0x00000000040146c7        0x0 /desk/ppc/lib/gcc/libgcc.a(gcc-exe.o)
+ .bss           0x00000000040146c7        0x0 /desk/ppc/lib/gcc/crtend.o
+ *(COMMON)
+                0x00000000040146c8                . = ALIGN ((. != 0x0)?0x4:0x1)
+ *fill*         0x00000000040146c7        0x1 
+                0x00000000040146c8                . = ALIGN (0x4)
+                0x00000000040146c8                . = SEGMENT_START ("ldata-segment", .)
+                0x00000000040146c8                . = ALIGN (0x4)
+                [!provide]                        PROVIDE (__end = .)
+                [!provide]                        PROVIDE (_end = .)
+                [!provide]                        PROVIDE (end = .)
+                0x00000000040146c8                . = DATA_SEGMENT_END (.)
+
+.stab
+ *(.stab)
+
+.stabstr
+ *(.stabstr)
+
+.stab.excl
+ *(.stab.excl)
+
+.stab.exclstr
+ *(.stab.exclstr)
+
+.stab.index
+ *(.stab.index)
+
+.stab.indexstr
+ *(.stab.indexstr)
+
+.comment        0x0000000000000000       0x38
+ *(.comment)
+ .comment       0x0000000000000000       0x1c /desk/ppc/lib/gcc/dcrt0.o
+                                         0x1d (size before relaxing)
+ .comment       0x000000000000001c       0x1d /desk/ppc/lib/gcc/crtbegin.o
+ .comment       0x000000000000001c       0x1c data-recv.o
+                                         0x1d (size before relaxing)
+ .comment       0x0000000000000038       0x1d /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+ .comment       0x0000000000000038       0x1d /desk/ppc/lib/gcc/libvideo.a(videobuf_c.o)
+ .comment       0x0000000000000038       0x1d /desk/ppc/lib/gcc/libgcc.a(gcc.o)
+ .comment       0x0000000000000038       0x1d /desk/ppc/lib/gcc/libgcc.a(gcc2.o)
+ .comment       0x0000000000000038       0x1d /desk/ppc/lib/gcc/libgcc.a(gcc-exe.o)
+ .comment       0x0000000000000038       0x1d /desk/ppc/lib/gcc/crtend.o
+
+.gnu.build.attributes
+ *(.gnu.build.attributes .gnu.build.attributes.*)
+
+.debug
+ *(.debug)
+
+.line
+ *(.line)
+
+.debug_srcinfo
+ *(.debug_srcinfo)
+
+.debug_sfnames
+ *(.debug_sfnames)
+
+.debug_aranges  0x0000000000000000      0x180
+ *(.debug_aranges)
+ .debug_aranges
+                0x0000000000000000       0x20 /desk/ppc/lib/gcc/dcrt0.o
+ .debug_aranges
+                0x0000000000000020       0x20 /desk/ppc/lib/gcc/crtbegin.o
+ .debug_aranges
+                0x0000000000000040       0x80 data-recv.o
+ .debug_aranges
+                0x00000000000000c0       0x20 /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+ .debug_aranges
+                0x00000000000000e0       0x20 /desk/ppc/lib/gcc/libvideo.a(videobuf_c.o)
+ .debug_aranges
+                0x0000000000000100       0x20 /desk/ppc/lib/gcc/libgcc.a(gcc.o)
+ .debug_aranges
+                0x0000000000000120       0x20 /desk/ppc/lib/gcc/libgcc.a(gcc2.o)
+ .debug_aranges
+                0x0000000000000140       0x20 /desk/ppc/lib/gcc/libgcc.a(gcc-exe.o)
+ .debug_aranges
+                0x0000000000000160       0x20 /desk/ppc/lib/gcc/crtend.o
+
+.debug_pubnames
+ *(.debug_pubnames)
+
+.debug_info     0x0000000000000000     0x45fa
+ *(.debug_info .gnu.linkonce.wi.*)
+ .debug_info    0x0000000000000000      0x16b /desk/ppc/lib/gcc/dcrt0.o
+ .debug_info    0x000000000000016b      0x195 /desk/ppc/lib/gcc/crtbegin.o
+ .debug_info    0x0000000000000300     0x1e06 data-recv.o
+ .debug_info    0x0000000000002106     0x12e7 /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+ .debug_info    0x00000000000033ed      0xa8f /desk/ppc/lib/gcc/libvideo.a(videobuf_c.o)
+ .debug_info    0x0000000000003e7c       0xd8 /desk/ppc/lib/gcc/libgcc.a(gcc.o)
+ .debug_info    0x0000000000003f54      0x121 /desk/ppc/lib/gcc/libgcc.a(gcc2.o)
+ .debug_info    0x0000000000004075      0x422 /desk/ppc/lib/gcc/libgcc.a(gcc-exe.o)
+ .debug_info    0x0000000000004497      0x163 /desk/ppc/lib/gcc/crtend.o
+
+.debug_abbrev   0x0000000000000000     0x1360
+ *(.debug_abbrev)
+ .debug_abbrev  0x0000000000000000      0x12b /desk/ppc/lib/gcc/dcrt0.o
+ .debug_abbrev  0x000000000000012b      0x135 /desk/ppc/lib/gcc/crtbegin.o
+ .debug_abbrev  0x0000000000000260      0x4b4 data-recv.o
+ .debug_abbrev  0x0000000000000714      0x49b /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+ .debug_abbrev  0x0000000000000baf      0x3b0 /desk/ppc/lib/gcc/libvideo.a(videobuf_c.o)
+ .debug_abbrev  0x0000000000000f5f       0xa7 /desk/ppc/lib/gcc/libgcc.a(gcc.o)
+ .debug_abbrev  0x0000000000001006       0x9b /desk/ppc/lib/gcc/libgcc.a(gcc2.o)
+ .debug_abbrev  0x00000000000010a1      0x1a4 /desk/ppc/lib/gcc/libgcc.a(gcc-exe.o)
+ .debug_abbrev  0x0000000000001245      0x11b /desk/ppc/lib/gcc/crtend.o
+
+.debug_line     0x0000000000000000     0x12e0
+ *(.debug_line .debug_line.* .debug_line_end)
+ .debug_line    0x0000000000000000       0x7d /desk/ppc/lib/gcc/dcrt0.o
+ .debug_line    0x000000000000007d       0x8b /desk/ppc/lib/gcc/crtbegin.o
+ .debug_line    0x0000000000000108      0x39d data-recv.o
+ .debug_line    0x00000000000004a5      0x43f /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+ .debug_line    0x00000000000008e4      0x646 /desk/ppc/lib/gcc/libvideo.a(videobuf_c.o)
+ .debug_line    0x0000000000000f2a       0xc8 /desk/ppc/lib/gcc/libgcc.a(gcc.o)
+ .debug_line    0x0000000000000ff2      0x15b /desk/ppc/lib/gcc/libgcc.a(gcc2.o)
+ .debug_line    0x000000000000114d      0x10c /desk/ppc/lib/gcc/libgcc.a(gcc-exe.o)
+ .debug_line    0x0000000000001259       0x87 /desk/ppc/lib/gcc/crtend.o
+
+.debug_frame    0x0000000000000000      0x140
+ *(.debug_frame)
+ .debug_frame   0x0000000000000000      0x140 /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+
+.debug_str      0x0000000000000000     0x2bf0
+ *(.debug_str)
+ .debug_str     0x0000000000000000      0x189 /desk/ppc/lib/gcc/dcrt0.o
+                                        0x19b (size before relaxing)
+ .debug_str     0x0000000000000189       0xa0 /desk/ppc/lib/gcc/crtbegin.o
+                                        0x1ef (size before relaxing)
+ .debug_str     0x0000000000000229     0x22ae data-recv.o
+                                       0x2416 (size before relaxing)
+ .debug_str     0x00000000000024d7      0x295 /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+                                        0xdff (size before relaxing)
+ .debug_str     0x000000000000276c      0x2b0 /desk/ppc/lib/gcc/libvideo.a(videobuf_c.o)
+                                        0x4fe (size before relaxing)
+ .debug_str     0x0000000000002a1c       0x4a /desk/ppc/lib/gcc/libgcc.a(gcc.o)
+                                        0x197 (size before relaxing)
+ .debug_str     0x0000000000002a66       0x75 /desk/ppc/lib/gcc/libgcc.a(gcc2.o)
+                                        0x1c7 (size before relaxing)
+ .debug_str     0x0000000000002adb       0xd3 /desk/ppc/lib/gcc/libgcc.a(gcc-exe.o)
+                                        0x8a4 (size before relaxing)
+ .debug_str     0x0000000000002bae       0x42 /desk/ppc/lib/gcc/crtend.o
+                                        0x1dc (size before relaxing)
+
+.debug_loc      0x0000000000000000      0x92d
+ *(.debug_loc)
+ .debug_loc     0x0000000000000000       0x51 /desk/ppc/lib/gcc/dcrt0.o
+ .debug_loc     0x0000000000000051       0x2c /desk/ppc/lib/gcc/crtbegin.o
+ .debug_loc     0x000000000000007d      0x416 data-recv.o
+ .debug_loc     0x0000000000000493      0x100 /desk/ppc/lib/gcc/libgcc.a(gcc.o)
+ .debug_loc     0x0000000000000593      0x1e5 /desk/ppc/lib/gcc/libgcc.a(gcc2.o)
+ .debug_loc     0x0000000000000778      0x189 /desk/ppc/lib/gcc/libgcc.a(gcc-exe.o)
+ .debug_loc     0x0000000000000901       0x2c /desk/ppc/lib/gcc/crtend.o
+
+.debug_macinfo
+ *(.debug_macinfo)
+
+.debug_weaknames
+ *(.debug_weaknames)
+
+.debug_funcnames
+ *(.debug_funcnames)
+
+.debug_typenames
+ *(.debug_typenames)
+
+.debug_varnames
+ *(.debug_varnames)
+
+.debug_pubtypes
+ *(.debug_pubtypes)
+
+.debug_ranges   0x0000000000000000       0xf0
+ *(.debug_ranges)
+ .debug_ranges  0x0000000000000000       0x10 /desk/ppc/lib/gcc/crtbegin.o
+ .debug_ranges  0x0000000000000010       0x70 data-recv.o
+ .debug_ranges  0x0000000000000080       0x60 /desk/ppc/lib/gcc/libgcc.a(gcc2.o)
+ .debug_ranges  0x00000000000000e0       0x10 /desk/ppc/lib/gcc/crtend.o
+
+.debug_addr
+ *(.debug_addr)
+
+.debug_line_str
+ *(.debug_line_str)
+
+.debug_loclists
+                0x0000000000000000      0xa71
+ *(.debug_loclists)
+ .debug_loclists
+                0x0000000000000000      0x4e9 /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+ .debug_loclists
+                0x00000000000004e9      0x588 /desk/ppc/lib/gcc/libvideo.a(videobuf_c.o)
+
+.debug_macro
+ *(.debug_macro)
+
+.debug_names
+ *(.debug_names)
+
+.debug_rnglists
+                0x0000000000000000       0xc8
+ *(.debug_rnglists)
+ .debug_rnglists
+                0x0000000000000000       0x58 /desk/ppc/lib/gcc/libvideo.a(videobuf.o)
+ .debug_rnglists
+                0x0000000000000058       0x70 /desk/ppc/lib/gcc/libvideo.a(videobuf_c.o)
+
+.debug_str_offsets
+ *(.debug_str_offsets)
+
+.debug_sup
+ *(.debug_sup)
+
+.gnu.attributes
+ *(.gnu.attributes)
+
+/DISCARD/
+ *(.note.GNU-stack)
+ *(.gnu_debuglink)
+ *(.gnu.lto_*)
+OUTPUT(data-recv.exe elf32-powerpc)

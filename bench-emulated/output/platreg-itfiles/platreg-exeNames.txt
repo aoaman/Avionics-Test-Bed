@@ -1,3 +1,0 @@
-lwip.exe
-deosidle.exe
-gdbserver.exe

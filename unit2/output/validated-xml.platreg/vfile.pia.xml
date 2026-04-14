@@ -1,0 +1,23 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<pia
+     name = "ANY"
+     validityKey = "660105904"
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pia.xsd"
+   >
+   <resources>
+      <unmappedResources>
+         <unmappedResource
+              name = "vfile-master"
+              startAddress = "0"
+              length = "0x0"
+              driverLibraryName = "libvfile-prl.so"
+              registrationFunctionName = "vfileMasterRegistrationFunction"
+              driverData = "0"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+         ></unmappedResource>
+      </unmappedResources>
+   </resources>
+</pia>

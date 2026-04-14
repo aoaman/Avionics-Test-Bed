@@ -1,0 +1,70 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<pia
+     name = "ANY"
+     validityKey = "-1346884326"
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pia.xsd"
+   >
+   <platformMemoryPools>
+      <platformMemoryPool
+           id = "0"
+           aliases = "system-memory-pool"
+         >
+<!-- The size and alignment of DEOS_RAM_p0r0 must be consistent with the range0
+             block+gap. -->
+         <platformMemoryPoolRange
+              startingPhysicalAddress = "startAddress(DEOS_RAM)"
+              sizeInPages = "lengthInPages(DEOS_RAM)"
+              blockSizeInPages = "0x1"
+              gapSizeInPages = "0x0"
+              offsetSizeInPages = "0x0"
+              range0 = "no"
+         ></platformMemoryPoolRange>
+         <platformMemoryPoolRange
+              startingPhysicalAddress = "startAddress(DEOS_RAM_p0r0)"
+              sizeInPages = "lengthInPages(DEOS_RAM_p0r0)"
+              blockSizeInPages = "0x1"
+              gapSizeInPages = "0x0"
+              offsetSizeInPages = "0x0"
+              range0 = "yes"
+         ></platformMemoryPoolRange>
+      </platformMemoryPool>
+   </platformMemoryPools>
+   <resources>
+      <memoryMappedResources>
+<!-- Allocate RAM for a small pool 0 range 0 (0x80 pages is .5MiB).  Since any change
+             to pool 0 range 0 requires a re-hyperstart, this allocation specifies direction=start 
+             and priority=first+11 to minimize how often a re-hyperstart is
+             required.  The re-hyperstart issue is only a concern during development.  For a
+             verified BSP, the p0r0 definition will likely be overridden to accomodate the
+             platform cache partitioning strategy.
+
+             NOTE: Any process that has access to the DEOS_RAM resources is able to violate
+             space partitioning.  Generally this means no process should have access. 
+             Per the hypstart.htm, the alignment must be memory segment aligned. -->
+         <memoryMappedResource
+              name = "DEOS_RAM"
+              startAddress = "allocate()"
+              lengthInBytes = "remaining()"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "DEOS_RAM_p0r0"
+              startAddress = "allocate(direction=start, priority=first+11, aligned=0x1000)"
+              lengthInBytes = "0x80000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+      </memoryMappedResources>
+   </resources>
+</pia>

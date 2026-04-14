@@ -1,0 +1,47 @@
+building: data-recv. Mon Apr 13 21:51:27 UTC 2026
+
+/bin/python3
+/desk/desk-environment.py
+make
+--warn-undefined-variables
+install
+make --directory output/powerpc-motorola-elf/diagnostic install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-recv/output/powerpc-motorola-elf/diagnostic'
+powerpc-motorola-elf-gcc  -MP -MMD -gdwarf-2  -fPIC -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-use-cxa-atexit  -fno-builtin -O0 -G0 -nostdinc -I/desk/ppc/include -I/desk/include -DDIAGNOSTIC  -c -o data-recv.o ../../../code/data-recv.cpp
+//Making data-recv.exe from data-recv.o -- newer: data-recv.o
+/desk/bin/link_deos /usr/local/cross-compilers/gcc-11.2.0 ppc exe  -rpath-link /desk/ppc/appbin -nostdlib -Map ./data-recv.map -shared -Ttext-segment=0x04000000   -o data-recv.exe  data-recv.o     -L/desk/ppc/appbin -l kernel -l video -l sal -l mtl -l ansi
+elfchk  data-recv.exe && touch data-recv.elfchk
+rsync -l data-recv.exe ../../../output/desk/ppc/appbin/dbg/data-recv.exe
+rsync -l data-recv.exe.dbg ../../../output/desk/ppc/appbin/dbg/data-recv.exe.dbg
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-recv/output/powerpc-motorola-elf/diagnostic'
+make --directory output/aarch64-elf/diagnostic install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-recv/output/aarch64-elf/diagnostic'
+aarch64-elf-gcc  -MP -MMD -gdwarf-2  -fPIC -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-use-cxa-atexit  -fno-builtin  -mabi=lp64 -march=armv8-a -mstrict-align -mtls-dialect=trad -mfix-cortex-a53-835769 -mfix-cortex-a53-843419 -moutline-atomics -O0 -nostdinc -I/desk/aarch64/include -I/desk/include -DDIAGNOSTIC  -c -o data-recv.o ../../../code/data-recv.cpp
+//Making data-recv.exe from data-recv.o -- newer: data-recv.o
+/desk/bin/link_deos /usr/local/cross-compilers/gcc-11.2.0 aarch64 exe  -rpath-link /desk/aarch64/appbin -nostdlib -Map ./data-recv.map -shared -Ttext-segment=0x0000000000   -o data-recv.exe  data-recv.o     -L/desk/aarch64/appbin -l kernel -l video -l sal -l mtl -l ansi
+elfchk  data-recv.exe && touch data-recv.elfchk
+rsync -l data-recv.exe ../../../output/desk/aarch64/appbin/dbg/data-recv.exe
+rsync -l data-recv.exe.dbg ../../../output/desk/aarch64/appbin/dbg/data-recv.exe.dbg
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-recv/output/aarch64-elf/diagnostic'
+make --directory output/x86_64-elf/diagnostic install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-recv/output/x86_64-elf/diagnostic'
+x86_64-elf-gcc  -MP -MMD -gdwarf-2  -fPIC -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-use-cxa-atexit  -fno-builtin  -march=x86-64 -mhard-float -mno-red-zone -mcmodel=small -fno-stack-protector -O0 -nostdinc -I/desk/x86_64/include -I/desk/include -DDIAGNOSTIC  -c -o data-recv.o ../../../code/data-recv.cpp
+//Making data-recv.exe from data-recv.o -- newer: data-recv.o
+/desk/bin/link_deos /usr/local/cross-compilers/gcc-11.2.0 x86_64 exe  -rpath-link /desk/x86_64/appbin -nostdlib -Map ./data-recv.map -shared -Ttext-segment=0x0000000000   -o data-recv.exe  data-recv.o     -L/desk/x86_64/appbin -l kernel -l video -l sal -l mtl -l ansi
+elfchk  data-recv.exe && touch data-recv.elfchk
+rsync -l data-recv.exe ../../../output/desk/x86_64/appbin/dbg/data-recv.exe
+rsync -l data-recv.exe.dbg ../../../output/desk/x86_64/appbin/dbg/data-recv.exe.dbg
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-recv/output/x86_64-elf/diagnostic'
+make --directory output/arm-eabi/diagnostic install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-recv/output/arm-eabi/diagnostic'
+arm-eabi-gcc  -MP -MMD -gdwarf-2  -mrestrict-it -mno-unaligned-access  -fPIC -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-use-cxa-atexit  -fno-builtin -Wno-psabi  -mabi=aapcs-linux -march=armv7ve -mfloat-abi=hard -mfpu=vfpv3 -O0 -nostdinc -I/desk/arm/include -I/desk/include -DDIAGNOSTIC  -c -o data-recv.o ../../../code/data-recv.cpp
+//Making data-recv.exe from data-recv.o -- newer: data-recv.o
+/desk/bin/link_deos /usr/local/cross-compilers/gcc-11.2.0 arm exe  -rpath-link /desk/arm/appbin -nostdlib -Map ./data-recv.map -shared -Ttext-segment=0x04000000   -o data-recv.exe  data-recv.o     -L/desk/arm/appbin -l kernel -l video -l sal -l mtl -l ansi
+elfchk  data-recv.exe && touch data-recv.elfchk
+rsync -l data-recv.exe ../../../output/desk/arm/appbin/dbg/data-recv.exe
+rsync -l data-recv.exe.dbg ../../../output/desk/arm/appbin/dbg/data-recv.exe.dbg
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-recv/output/arm-eabi/diagnostic'
+Command executed successfully on Monday, April 13, 2026, 9:51:29 PM Coordinated Universal Time.
+----------------------------------------------------------------------------------------------------------------
+
+Finished building: data-recv. Mon Apr 13 21:51:29 UTC 2026

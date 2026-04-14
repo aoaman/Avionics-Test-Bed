@@ -1,0 +1,12 @@
+#
+# This file defines the Deos Load List for this project.
+# The syntax of each line is:
+#     <kernelFileName>,<sourcePath>
+# where <kernelFileName> is the destination name of the file
+# and <sourcePath> is the path to the source. Relative paths are resolved
+# in the project. Some macro references can be used such as ${DESKHOME}.
+# If this project has a Makefile, macros from the Makefile can be used such as $(BINARY).
+#
+
+$(PROJECT_NAME).exe,$(BINARY)
+mailbox-transport.config,config/mailbox-transport.config

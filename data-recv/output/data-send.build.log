@@ -1,0 +1,63 @@
+building: data-send. Mon Apr 13 17:48:46 UTC 2026
+
+/bin/python3
+/desk/desk-environment.py
+make
+--warn-undefined-variables
+install
+make --directory output/powerpc-motorola-elf/diagnostic install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-send/output/powerpc-motorola-elf/diagnostic'
+powerpc-motorola-elf-gcc  -MP -MMD -gdwarf-2  -fPIC -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-use-cxa-atexit  -fno-builtin -O0 -G0 -nostdinc -I/desk/ppc/include -I/desk/include -DDIAGNOSTIC  -c -o data-send.o ../../../code/data-send.cpp
+//Making data-send.exe from data-send.o -- newer: data-send.o
+/desk/bin/link_deos /usr/local/cross-compilers/gcc-11.2.0 ppc exe  -rpath-link /desk/ppc/appbin -nostdlib -Map ./data-send.map -shared -Ttext-segment=0x04000000   -o data-send.exe  data-send.o     -L/desk/ppc/appbin -l kernel -l video -l sal -l mtl -l ansi
+elfchk  data-send.exe && touch data-send.elfchk
+if ! cmp ./validated-xml/data-send.pd.xml ../../../config/data-send.pd.xml; then  cp -a ./validated-xml/data-send.pd.xml ../../../config/data-send.pd.xml; touch -mcd @$(stat -c %Y ./validated-xml/data-send.pd.xml)  ./validated-xml/data-send.pd.xml.cck ./validated-xml/data-send.pd.xml ../../../config/data-send.pd.xml ; fi; touch ./validated-xml/data-send.pd.xml.timestamp
+./validated-xml/data-send.pd.xml ../../../config/data-send.pd.xml differ: char 213, line 7
+rsync -l data-send.exe ../../../output/desk/ppc/appbin/dbg/data-send.exe
+rsync -l data-send.exe.dbg ../../../output/desk/ppc/appbin/dbg/data-send.exe.dbg
+rsync -l ../../../output/data-send.cd.xml ../../../output/desk/etc/data-send.cd.xml
+rsync -l ../../../config/data-send.pd.xml ../../../output/desk/etc/data-send.pd.xml
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-send/output/powerpc-motorola-elf/diagnostic'
+make --directory output/aarch64-elf/diagnostic install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-send/output/aarch64-elf/diagnostic'
+//Making validated-xml/data-send.pd.xml.cck from ../../../config/data-send.pd.xml -- newer: ../../../config/data-send.pd.xml
+pd -o validated-xml/data-send.pd.xml  -r validated-xml/data-send.pd.xml.cck ../../../config/data-send.pd.xml
+aarch64-elf-gcc  -MP -MMD -gdwarf-2  -fPIC -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-use-cxa-atexit  -fno-builtin  -mabi=lp64 -march=armv8-a -mstrict-align -mtls-dialect=trad -mfix-cortex-a53-835769 -mfix-cortex-a53-843419 -moutline-atomics -O0 -nostdinc -I/desk/aarch64/include -I/desk/include -DDIAGNOSTIC  -c -o data-send.o ../../../code/data-send.cpp
+//Making data-send.exe from data-send.o -- newer: data-send.o
+/desk/bin/link_deos /usr/local/cross-compilers/gcc-11.2.0 aarch64 exe  -rpath-link /desk/aarch64/appbin -nostdlib -Map ./data-send.map -shared -Ttext-segment=0x0000000000   -o data-send.exe  data-send.o     -L/desk/aarch64/appbin -l kernel -l video -l sal -l mtl -l ansi
+elfchk  data-send.exe && touch data-send.elfchk
+if ! cmp ./validated-xml/data-send.pd.xml ../../../config/data-send.pd.xml; then  cp -a ./validated-xml/data-send.pd.xml ../../../config/data-send.pd.xml; touch -mcd @$(stat -c %Y ./validated-xml/data-send.pd.xml)  ./validated-xml/data-send.pd.xml.cck ./validated-xml/data-send.pd.xml ../../../config/data-send.pd.xml ; fi; touch ./validated-xml/data-send.pd.xml.timestamp
+rsync -l data-send.exe ../../../output/desk/aarch64/appbin/dbg/data-send.exe
+rsync -l data-send.exe.dbg ../../../output/desk/aarch64/appbin/dbg/data-send.exe.dbg
+rsync -l ../../../output/data-send.cd.xml ../../../output/desk/etc/data-send.cd.xml
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-send/output/aarch64-elf/diagnostic'
+make --directory output/x86_64-elf/diagnostic install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-send/output/x86_64-elf/diagnostic'
+//Making validated-xml/data-send.pd.xml.cck from ../../../config/data-send.pd.xml -- newer: ../../../config/data-send.pd.xml
+pd -o validated-xml/data-send.pd.xml  -r validated-xml/data-send.pd.xml.cck ../../../config/data-send.pd.xml
+x86_64-elf-gcc  -MP -MMD -gdwarf-2  -fPIC -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-use-cxa-atexit  -fno-builtin  -march=x86-64 -mhard-float -mno-red-zone -mcmodel=small -fno-stack-protector -O0 -nostdinc -I/desk/x86_64/include -I/desk/include -DDIAGNOSTIC  -c -o data-send.o ../../../code/data-send.cpp
+//Making data-send.exe from data-send.o -- newer: data-send.o
+/desk/bin/link_deos /usr/local/cross-compilers/gcc-11.2.0 x86_64 exe  -rpath-link /desk/x86_64/appbin -nostdlib -Map ./data-send.map -shared -Ttext-segment=0x0000000000   -o data-send.exe  data-send.o     -L/desk/x86_64/appbin -l kernel -l video -l sal -l mtl -l ansi
+elfchk  data-send.exe && touch data-send.elfchk
+if ! cmp ./validated-xml/data-send.pd.xml ../../../config/data-send.pd.xml; then  cp -a ./validated-xml/data-send.pd.xml ../../../config/data-send.pd.xml; touch -mcd @$(stat -c %Y ./validated-xml/data-send.pd.xml)  ./validated-xml/data-send.pd.xml.cck ./validated-xml/data-send.pd.xml ../../../config/data-send.pd.xml ; fi; touch ./validated-xml/data-send.pd.xml.timestamp
+rsync -l data-send.exe ../../../output/desk/x86_64/appbin/dbg/data-send.exe
+rsync -l data-send.exe.dbg ../../../output/desk/x86_64/appbin/dbg/data-send.exe.dbg
+rsync -l ../../../output/data-send.cd.xml ../../../output/desk/etc/data-send.cd.xml
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-send/output/x86_64-elf/diagnostic'
+make --directory output/arm-eabi/diagnostic install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-send/output/arm-eabi/diagnostic'
+//Making validated-xml/data-send.pd.xml.cck from ../../../config/data-send.pd.xml -- newer: ../../../config/data-send.pd.xml
+pd -o validated-xml/data-send.pd.xml  -r validated-xml/data-send.pd.xml.cck ../../../config/data-send.pd.xml
+arm-eabi-gcc  -MP -MMD -gdwarf-2  -mrestrict-it -mno-unaligned-access  -fPIC -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-use-cxa-atexit  -fno-builtin -Wno-psabi  -mabi=aapcs-linux -march=armv7ve -mfloat-abi=hard -mfpu=vfpv3 -O0 -nostdinc -I/desk/arm/include -I/desk/include -DDIAGNOSTIC  -c -o data-send.o ../../../code/data-send.cpp
+//Making data-send.exe from data-send.o -- newer: data-send.o
+/desk/bin/link_deos /usr/local/cross-compilers/gcc-11.2.0 arm exe  -rpath-link /desk/arm/appbin -nostdlib -Map ./data-send.map -shared -Ttext-segment=0x04000000   -o data-send.exe  data-send.o     -L/desk/arm/appbin -l kernel -l video -l sal -l mtl -l ansi
+elfchk  data-send.exe && touch data-send.elfchk
+if ! cmp ./validated-xml/data-send.pd.xml ../../../config/data-send.pd.xml; then  cp -a ./validated-xml/data-send.pd.xml ../../../config/data-send.pd.xml; touch -mcd @$(stat -c %Y ./validated-xml/data-send.pd.xml)  ./validated-xml/data-send.pd.xml.cck ./validated-xml/data-send.pd.xml ../../../config/data-send.pd.xml ; fi; touch ./validated-xml/data-send.pd.xml.timestamp
+rsync -l data-send.exe ../../../output/desk/arm/appbin/dbg/data-send.exe
+rsync -l data-send.exe.dbg ../../../output/desk/arm/appbin/dbg/data-send.exe.dbg
+rsync -l ../../../output/data-send.cd.xml ../../../output/desk/etc/data-send.cd.xml
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/data-send/output/arm-eabi/diagnostic'
+Command executed successfully on Monday, April 13, 2026, 5:48:56 PM Coordinated Universal Time.
+----------------------------------------------------------------------------------------------------------------
+
+Finished building: data-send. Mon Apr 13 17:48:56 UTC 2026

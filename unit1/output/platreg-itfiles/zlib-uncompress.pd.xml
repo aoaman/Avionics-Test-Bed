@@ -1,0 +1,107 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<processTemplate
+     name = "zlib-uncompress"
+     pomSizeInPages = "automatic"
+     mailboxQuota = "0"
+     systemMemoryObjectQuota = "0"
+     validityKey = "278298867"
+     breakAtStartup = "no"
+     mutexQuota = "0"
+     semaphoreQuota = "0"
+     envelopeQuota = "5"
+     memoryObjectQuota = "0"
+     crcAtProcessCreation = "yes"
+     largestAMOSizeInPages = "1"
+     processAliasQuota = "0"
+     toolVersion = "3.66.1"
+     inDebugSet = "no"
+     attachedMemoryObjectQuota = "1"
+     eventQuota = "0"
+     executeFromRAM = "no"
+     threadQuota = "1"
+     comment = "This comment block is the one place in the file that users can add comments to the file."
+     addlRamPagesForExecuteOutOfRam = "0"
+     executableName = "zlib-uncompress.exe"
+     attachedResourceQuota = "0"
+     threadStackVASGap = "no"
+     tlsSpaceInBytes = "0"
+     addTLSToStack = "no"
+     argumentQuota = "4096"
+     mountQuota = "0"
+     pipc_consumeHandlePrefix = "h"
+     pipc_produceHandlePrefix = "h"
+     pipc_declareConsumeFail = ""
+     pipc_declareProduceFail = ""
+     pipc_includeFileFail = ""
+     pipc_initializeConsumeHandles = "no"
+     pipc_codeStyle = "C"
+     capabilities = "interprocessInterrogationServices"
+     exceptionHandlerProtocolVersion = "1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pd.xsd"
+   >
+   <logicalMemoryPools>
+      <pool
+           platformMemoryPool = "0"
+           id = "0"
+           name = ""
+           pagesNeeded = "800"
+           initialPool = "yes"
+           singleMappingRequired = "no"
+      ></pool>
+   </logicalMemoryPools>
+   <usedFeatureSets>
+      <usedFeatureSet
+           name = "deos-zlib"
+           versionRequirement = "none"
+           versionNumber = "none"
+           featureSetUndefinedAction = "error"
+         >
+         <usedFeature
+              name = "deos-zlib"
+            >
+            <usedFeatureParameter
+                 name = "ProcessInstanceName"
+                 value = "zlib-uncompress"
+            ></usedFeatureParameter>
+         </usedFeature>
+      </usedFeatureSet>
+   </usedFeatureSets>
+   <processInstances>
+      <processInstance
+           name = "zlib-uncompress"
+           dataParameter = "0"
+           autoCreated = "yes"
+           username = "default"
+           groupname = "default"
+           reservedProcessNames = ""
+           reservedMemoryObjectNames = ""
+           argvCommandLineParameters = ""
+           envpCommandLineParameters = ""
+           fileSystemSearchPath = "/"
+         >
+      </processInstance>
+   </processInstances>
+   <threadTemplates>
+      <threadTemplate
+           name = "mainThreadTemplate"
+           budget = "870"
+           instanceCount = "1"
+           slackEnabled = "no"
+           stackSizeInPages = "8"
+           period = "schedulerFastest"
+           namesOfMutexesLocked = ""
+           usedToCreateISRThread = "no"
+           schedulerName = "default-core-0"
+           configWord0 = "0"
+      ></threadTemplate>
+   </threadTemplates>
+   <threadNames>
+      <threadName
+           name = "PrimaryThread"
+           isMainThread = "yes"
+           period = "schedulerFastest"
+           schedulerName = "default-core-0"
+      ></threadName>
+   </threadNames>
+</processTemplate>

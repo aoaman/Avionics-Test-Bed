@@ -1,0 +1,143 @@
+building: unit1. Mon Apr 13 22:19:42 UTC 2026
+
+/bin/python3
+/desk/desk-environment.py
+make
+--warn-undefined-variables
+install
+make --directory output install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/unit1/output'
+mkdir -p /home/carl/OpenArbor/Avionics-Test-Bed/unit1/output/vfile/
+mkdir -p /home/carl/OpenArbor/Avionics-Test-Bed/unit1/output/validated-xml/
+//Making vfile/config.vfile.s from /desk/etc/cffs.vfile.xml /desk/etc/config.vfile.xml /desk/etc/kfs.vfile.xml /desk/etc/vfile-support.vfile.xml -- newer: /desk/etc/cffs.vfile.xml /desk/etc/config.vfile.xml /desk/etc/kfs.vfile.xml /desk/etc/vfile-support.vfile.xml
+vfileconfig --architecture aarch64 -V -T validated-xml -v -f vfile/libvfile-usage.fp.xml -r validated-xml/config.vfile.xml.cck -g vfile/config.vfile.s /desk/etc/cffs.vfile.xml /desk/etc/config.vfile.xml /desk/etc/kfs.vfile.xml /desk/etc/vfile-support.vfile.xml
+Database allocated, opened
+Extracted version information from validated-xml/cffs.vfile.xml
+Imported Member validated-xml/cffs.vfile.xml
+Extracted version information from /desk/etc/config.vfile.xml
+Imported Member /desk/etc/config.vfile.xml
+Extracted version information from validated-xml/kfs.vfile.xml
+Imported Member validated-xml/kfs.vfile.xml
+Extracted version information from validated-xml/vfile-support.vfile.xml
+Imported Member validated-xml/vfile-support.vfile.xml
+  Phase2 Rule 1 complete.
+  Phase2 Rule 2 complete.
+  Phase2 Rule 3 complete.
+  Phase2 Rule 4 complete.
+Generating vfile configuration file (vfile/config.vfile.s)
+Generating vfile usage FP file (vfile/libvfile-usage.fp.xml)
+//Making vfile/config.vfile.bcfg from vfile/config.vfile.s -- newer: vfile/config.vfile.s
+makeconfig -inputFile=vfile/config.vfile.s -target=aarch64 -outputFile=vfile/config.vfile.bcfg
+Building vfile/config.vfile.bcfg for aarch64!
+vfile/config.vfile.bcfg
+//Making platreg.pi.xml from /desk/etc/boot-archive.pia.xml /desk/etc/deos-flash.pia.xml /desk/etc/deos-ram.pia.xml /desk/etc/deos-time.pia.xml /desk/etc/lwip.pia.xml /desk/etc/vfile.pia.xml /desk/platform/zcu102-aarch64/etc/basecon-resources.pia.xml /desk/platform/zcu102-aarch64/etc/basecon.pia.xml /desk/platform/zus/etc/xilinx-gem.pia.xml ../project-config.mk -- newer: /desk/etc/boot-archive.pia.xml /desk/etc/deos-flash.pia.xml /desk/etc/deos-ram.pia.xml /desk/etc/deos-time.pia.xml /desk/etc/lwip.pia.xml /desk/etc/vfile.pia.xml /desk/platform/zcu102-aarch64/etc/basecon-resources.pia.xml /desk/platform/zcu102-aarch64/etc/basecon.pia.xml /desk/platform/zus/etc/xilinx-gem.pia.xml ../project-config.mk
+pia -T validated-xml.platreg -g platreg.pi.xml -r validated-xml.platreg/platreg.pia.xml.cck /desk/etc/boot-archive.pia.xml /desk/etc/deos-flash.pia.xml /desk/etc/deos-ram.pia.xml /desk/etc/deos-time.pia.xml /desk/etc/lwip.pia.xml /desk/etc/vfile.pia.xml /desk/platform/zcu102-aarch64/etc/basecon-resources.pia.xml /desk/platform/zcu102-aarch64/etc/basecon.pia.xml /desk/platform/zus/etc/xilinx-gem.pia.xml
+mkdir -p /home/carl/OpenArbor/Avionics-Test-Bed/unit1/output/platreg-itfiles/
+//Making platreg-itfiles/platreg-names.dat from platreg.pi.xml /desk/aarch64/etc/libansi.fp.xml /desk/aarch64/etc/libgcc-so.fp.xml /desk/aarch64/etc/libtime-release.fp.xml /desk/aarch64/etc/libvfile.fp.xml /desk/etc/dbg/deos-kernel.fp.xml /desk/etc/gdb-server.pd.xml /desk/etc/kfs.fp.xml /desk/etc/libdeos-zlib.fp.xml /desk/etc/lwip-network.pd.xml /desk/etc/memory-object-based-video-channel.fp.xml /desk/etc/standard-apps.fp.xml /desk/platform/zus/etc/xilinx-gem3.fp.xml /home/carl/OpenArbor/Avionics-Test-Bed/zlib-compress/output/desk/etc/zlib-compress.pd.xml /home/carl/OpenArbor/Avionics-Test-Bed/zlib-uncompress/output/desk/etc/zlib-uncompress.pd.xml vfile/libvfile-usage.fp.xml ../project-config.mk -- newer: platreg.pi.xml /desk/aarch64/etc/libansi.fp.xml /desk/aarch64/etc/libgcc-so.fp.xml /desk/aarch64/etc/libtime-release.fp.xml /desk/aarch64/etc/libvfile.fp.xml /desk/etc/dbg/deos-kernel.fp.xml /desk/etc/gdb-server.pd.xml /desk/etc/kfs.fp.xml /desk/etc/libdeos-zlib.fp.xml /desk/etc/lwip-network.pd.xml /desk/etc/memory-object-based-video-channel.fp.xml /desk/etc/standard-apps.fp.xml /desk/platform/zus/etc/xilinx-gem3.fp.xml /home/carl/OpenArbor/Avionics-Test-Bed/zlib-compress/output/desk/etc/zlib-compress.pd.xml /home/carl/OpenArbor/Avionics-Test-Bed/zlib-uncompress/output/desk/etc/zlib-uncompress.pd.xml vfile/libvfile-usage.fp.xml ../project-config.mk
+rm -f platreg-itfiles/*
+pi --forceFSOwnership -T platreg-itfiles -o platreg-itfiles/platreg.pi.xml -p platreg-itfiles/platreg-processExeMapping.txt -V -G platreg-itfiles/platreg-exeNames.txt -g platreg-itfiles/platreg.s -n platreg-itfiles/platreg-names.dat -r platreg-itfiles/platreg.cck $(echo platreg.pi.xml /desk/aarch64/etc/libansi.fp.xml /desk/aarch64/etc/libgcc-so.fp.xml /desk/aarch64/etc/libtime-release.fp.xml /desk/aarch64/etc/libvfile.fp.xml /desk/etc/dbg/deos-kernel.fp.xml /desk/etc/gdb-server.pd.xml /desk/etc/kfs.fp.xml /desk/etc/libdeos-zlib.fp.xml /desk/etc/lwip-network.pd.xml /desk/etc/memory-object-based-video-channel.fp.xml /desk/etc/standard-apps.fp.xml /desk/platform/zus/etc/xilinx-gem3.fp.xml /home/carl/OpenArbor/Avionics-Test-Bed/zlib-compress/output/desk/etc/zlib-compress.pd.xml /home/carl/OpenArbor/Avionics-Test-Bed/zlib-uncompress/output/desk/etc/zlib-uncompress.pd.xml vfile/libvfile-usage.fp.xml | xargs -n1 | sort -u | xargs) && makereg  -inputFile=platreg-itfiles/platreg.s -outputFile=platreg-itfiles/platreg.bin
+Building registry for aarch64!
+platreg-itfiles/platreg.bin
+//Making platregd.pi.xml from /desk/etc/boot-archive.pia.xml /desk/etc/deos-flash.pia.xml /desk/etc/deos-ram.pia.xml /desk/etc/deos-time.pia.xml /desk/etc/lwip.pia.xml /desk/etc/vfile.pia.xml /desk/platform/zcu102-aarch64/etc/basecon-resources.pia.xml /desk/platform/zcu102-aarch64/etc/basecon.pia.xml /desk/platform/zus/etc/xilinx-gem.pia.xml ../project-config.mk -- newer: /desk/etc/boot-archive.pia.xml /desk/etc/deos-flash.pia.xml /desk/etc/deos-ram.pia.xml /desk/etc/deos-time.pia.xml /desk/etc/lwip.pia.xml /desk/etc/vfile.pia.xml /desk/platform/zcu102-aarch64/etc/basecon-resources.pia.xml /desk/platform/zcu102-aarch64/etc/basecon.pia.xml /desk/platform/zus/etc/xilinx-gem.pia.xml ../project-config.mk
+pia -T validated-xml.platregd -g platregd.pi.xml -r validated-xml.platregd/platregd.pia.xml.cck /desk/etc/boot-archive.pia.xml /desk/etc/deos-flash.pia.xml /desk/etc/deos-ram.pia.xml /desk/etc/deos-time.pia.xml /desk/etc/lwip.pia.xml /desk/etc/vfile.pia.xml /desk/platform/zcu102-aarch64/etc/basecon-resources.pia.xml /desk/platform/zcu102-aarch64/etc/basecon.pia.xml /desk/platform/zus/etc/xilinx-gem.pia.xml
+mkdir -p /home/carl/OpenArbor/Avionics-Test-Bed/unit1/output/platregd-itfiles/
+//Making platregd-itfiles/platregd-names.dat from platregd.pi.xml /desk/aarch64/etc/libansi.fp.xml /desk/aarch64/etc/libgcc-so.fp.xml /desk/aarch64/etc/libtime-release.fp.xml /desk/aarch64/etc/libvfile.fp.xml /desk/etc/dbg/deos-kernel.fp.xml /desk/etc/deos-kernel-download-mode.fp.xml /desk/etc/kfs.fp.xml /desk/etc/lwip-network.pd.xml /desk/etc/memory-object-based-video-channel.fp.xml /desk/etc/standard-apps-download-mode.fp.xml /desk/etc/standard-apps.fp.xml /desk/platform/zus/etc/xilinx-gem3.fp.xml vfile/libvfile-usage.fp.xml ../project-config.mk -- newer: platregd.pi.xml /desk/aarch64/etc/libansi.fp.xml /desk/aarch64/etc/libgcc-so.fp.xml /desk/aarch64/etc/libtime-release.fp.xml /desk/aarch64/etc/libvfile.fp.xml /desk/etc/dbg/deos-kernel.fp.xml /desk/etc/deos-kernel-download-mode.fp.xml /desk/etc/kfs.fp.xml /desk/etc/lwip-network.pd.xml /desk/etc/memory-object-based-video-channel.fp.xml /desk/etc/standard-apps-download-mode.fp.xml /desk/etc/standard-apps.fp.xml /desk/platform/zus/etc/xilinx-gem3.fp.xml vfile/libvfile-usage.fp.xml ../project-config.mk
+rm -f platregd-itfiles/*
+pi --forceFSOwnership -T platregd-itfiles -o platregd-itfiles/platregd.pi.xml -p platregd-itfiles/platregd-processExeMapping.txt -V -G platregd-itfiles/platregd-exeNames.txt -g platregd-itfiles/platregd.s -n platregd-itfiles/platregd-names.dat -r platregd-itfiles/platregd.cck $(echo platregd.pi.xml /desk/aarch64/etc/libansi.fp.xml /desk/aarch64/etc/libgcc-so.fp.xml /desk/aarch64/etc/libtime-release.fp.xml /desk/aarch64/etc/libvfile.fp.xml /desk/etc/dbg/deos-kernel.fp.xml /desk/etc/deos-kernel-download-mode.fp.xml /desk/etc/kfs.fp.xml /desk/etc/lwip-network.pd.xml /desk/etc/memory-object-based-video-channel.fp.xml /desk/etc/standard-apps-download-mode.fp.xml /desk/etc/standard-apps.fp.xml /desk/platform/zus/etc/xilinx-gem3.fp.xml vfile/libvfile-usage.fp.xml | xargs -n1 | sort -u | xargs) && makereg  -inputFile=platregd-itfiles/platregd.s -outputFile=platregd-itfiles/platregd.bin
+pi: Warning #1: Caused by feature provider content to file (./platregd.pi.xml): debugServicesHonored is enabled, causing certain time and space partitioning restrictions to be relaxed in the kernel.  Refer to the Deos Kernel User Guide for additional information.
+Building registry for aarch64!
+platregd-itfiles/platregd.bin
+sort -u platreg-itfiles/platreg-names.dat platregd-itfiles/platregd-names.dat < /dev/null > names.dat
+Creating HYPSTART_loadlist.txt
+if [ -e external-loadlist-absolute-paths.txt ] ; then cp external-loadlist-absolute-paths.txt loadlist-absolute-paths.txt ; fi
+mkdir -p /home/carl/OpenArbor/Avionics-Test-Bed/unit1/output/integration-checks/
+Creating integration-checks/registry-exe-files-not-on-loadlist
+Creating integration-checks/valid-architecture-ftpserv.exe.confirmed
+Creating integration-checks/valid-architecture-gdbserver.exe.confirmed
+Creating integration-checks/valid-architecture-libansi-core.so.confirmed
+Creating integration-checks/valid-architecture-libansi.so.confirmed
+Creating integration-checks/valid-architecture-libcffs.so.confirmed
+Creating integration-checks/valid-architecture-libdebuggerkernelsupport.so.confirmed
+Creating integration-checks/valid-architecture-libdeos-zlib.so.confirmed
+Creating integration-checks/valid-architecture-libdeosname.so.confirmed
+Creating integration-checks/valid-architecture-libgcc-so.so.confirmed
+Creating integration-checks/valid-architecture-libkernel.so.confirmed
+Creating integration-checks/valid-architecture-libkfs.so.confirmed
+Creating integration-checks/valid-architecture-libpal-ext.so.confirmed
+Creating integration-checks/valid-architecture-libpal.so.confirmed
+Creating integration-checks/valid-architecture-libtime.so.confirmed
+Creating integration-checks/valid-architecture-libvfile-prl.so.confirmed
+Creating integration-checks/valid-architecture-libvfile-support.so.confirmed
+Creating integration-checks/valid-architecture-libvfile.so.confirmed
+Creating integration-checks/valid-architecture-libxilinx-gem.so.confirmed
+Creating integration-checks/valid-architecture-lwip.exe.confirmed
+Creating integration-checks/valid-architecture-sm.exe.confirmed
+Creating integration-checks/valid-architecture-sysvstrm.exe.confirmed
+Creating integration-checks/valid-architecture-zlib-compress.exe.confirmed
+Creating integration-checks/valid-architecture-zlib-uncompress.exe.confirmed
+//Making platreg-content.hyp from platreg.pi.xml -- newer: platreg.pi.xml
+pi2hyp platreg.pi.xml > platreg-content.hyp
+//Making platregd-content.hyp from platregd.pi.xml -- newer: platregd.pi.xml
+pi2hyp platregd.pi.xml > platregd-content.hyp
+//Ensure that all registries have consistent hyperstart content.
+cp platreg-content.hyp pia-content.hyp
+hypstart @/desk/platform/zcu102-aarch64/etc/basecon.hyp @pia-content.hyp @HYPSTART_loadlist.txt -hypFile=hypstart.dkfs  > hypstart.dkfs.cck
+Warning: Memory region "ABCHitMap" will be mapped read/write by all processes.
+Warning: Memory region "testResults" will be mapped read/write by all processes.
+Warning: Memory region "CGAVideoMemory" will be mapped read/write by all processes.
+//Making composite.darc from hypstart.dkfs -- newer: hypstart.dkfs
+/desk/bin/mkarchive -type=composite -label="composite" -target=aarch64 -output=composite.darc hypstart.dkfs
+rm -rf bifdump/deosBoot/
+mkdir -p bifdump/deosBoot/
+bifdump -biFile=composite.darc -target=aarch64 -dest=bifdump/deosBoot/
+Saving: bifdump/deosBoot/section_0/files/1.can (97879)
+Saving: bifdump/deosBoot/section_0/files/1.in (304430)
+Saving: bifdump/deosBoot/section_0/files/2.can (1460)
+Saving: bifdump/deosBoot/section_0/files/2.in (3602)
+Saving: bifdump/deosBoot/section_0/files/3.can (18498)
+Saving: bifdump/deosBoot/section_0/files/3.in (76720)
+Saving: bifdump/deosBoot/section_0/files/4.can (1051)
+Saving: bifdump/deosBoot/section_0/files/4.in (1048576)
+Saving: bifdump/deosBoot/section_0/files/config.vfile.bcfg (4482)
+Saving: bifdump/deosBoot/section_0/files/ftpserv.exe (54900)
+Saving: bifdump/deosBoot/section_0/files/gdbserver.exe (299732)
+Saving: bifdump/deosBoot/section_0/files/libansi-core.so (13540)
+Saving: bifdump/deosBoot/section_0/files/libansi.so (36311)
+Saving: bifdump/deosBoot/section_0/files/libcffs.so (16719)
+Saving: bifdump/deosBoot/section_0/files/libdebuggerkernelsupport.so (11016)
+Saving: bifdump/deosBoot/section_0/files/libdeos-zlib.so (45067)
+Saving: bifdump/deosBoot/section_0/files/libdeosname.so (8643)
+Saving: bifdump/deosBoot/section_0/files/libgcc-so.so (15294)
+Saving: bifdump/deosBoot/section_0/files/libkernel.so (292791)
+Saving: bifdump/deosBoot/section_0/files/libkfs.so (35710)
+Saving: bifdump/deosBoot/section_0/files/libpal-ext.so (3158)
+Saving: bifdump/deosBoot/section_0/files/libpal.so (14208)
+Saving: bifdump/deosBoot/section_0/files/libtime.so (17435)
+Saving: bifdump/deosBoot/section_0/files/libvfile-prl.so (6543)
+Saving: bifdump/deosBoot/section_0/files/libvfile-support.so (12351)
+Saving: bifdump/deosBoot/section_0/files/libvfile.so (45671)
+Saving: bifdump/deosBoot/section_0/files/libxilinx-gem.so (29932)
+Saving: bifdump/deosBoot/section_0/files/lwip.config (147)
+Saving: bifdump/deosBoot/section_0/files/lwip.exe (327229)
+Saving: bifdump/deosBoot/section_0/files/names.dat (2148)
+Saving: bifdump/deosBoot/section_0/files/platreg.bin (23764)
+Saving: bifdump/deosBoot/section_0/files/platregd.bin (21876)
+Saving: bifdump/deosBoot/section_0/files/sm.exe (105401)
+Saving: bifdump/deosBoot/section_0/files/standard-apps.config (177)
+Saving: bifdump/deosBoot/section_0/files/sysvstrm.config (675)
+Saving: bifdump/deosBoot/section_0/files/sysvstrm.exe (50021)
+Saving: bifdump/deosBoot/section_0/files/zlib-compress.exe (13528)
+Saving: bifdump/deosBoot/section_0/files/zlib-uncompress.exe (13304)
+Saving: bifdump/deosBoot/section_0/composite (3715072)
+mkdir -p /home/carl/OpenArbor/Avionics-Test-Bed/unit1/output/desk/platform/unit1/etc/
+rsync -l names.dat desk/platform/unit1/etc/names.dat
+rsync -l platreg-itfiles/platreg.bin desk/platform/unit1/etc/platreg.bin
+rsync -l platregd-itfiles/platregd.bin desk/platform/unit1/etc/platregd.bin
+rsync -l vfile/config.vfile.bcfg desk/platform/unit1/etc/config.vfile.bcfg
+rsync -l ../config/lwip.config desk/platform/unit1/etc/lwip.config
+rsync -l unit1.cd.xml desk/platform/unit1/etc/unit1.cd.xml
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/unit1/output'
+Command executed with no errors and 1 warning on Monday, April 13, 2026, 10:20:07 PM Coordinated Universal Time.
+----------------------------------------------------------------------------------------------------------------
+
+Finished building: unit1. Mon Apr 13 22:20:07 UTC 2026

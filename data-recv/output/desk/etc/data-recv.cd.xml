@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<componentDescriptor xmlns="http://www.ddci.com/options" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ddci.com/options ddci:/xsd/componentDescriptor.xsd">
+  <depend>ansi</depend>
+  <depend>kernel</depend>
+  <depend>mtl</depend>
+  <depend>sal</depend>
+  <depend>video</depend>
+  <itFile>data-recv.pd.xml</itFile>
+  <kernelFile>data-recv.exe</kernelFile>
+  <kernelFile>mailbox-transport.config</kernelFile>
+  <targetArch>aarch64</targetArch>
+  <targetArch>arm</targetArch>
+  <targetArch>ppc</targetArch>
+  <targetArch>x86_64</targetArch>
+  <variant>diagnostic</variant>
+  <version>31</version>
+</componentDescriptor>

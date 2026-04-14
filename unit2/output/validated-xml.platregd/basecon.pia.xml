@@ -1,0 +1,42 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<pia
+     name = "zcu102-aarch64"
+     validityKey = "1588881249"
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pia.xsd"
+   >
+   <platformAttributes
+        systemTickUsec = "12500"
+        debugServicesPassword = "DEOS"
+        coldstartThresholdMs = "200"
+        forceAllExeRAM = "no"
+        debugServicesHonored = "no"
+        pageSizeBytes = "4096"
+        kernelModeInterruptUsec = "0"
+        architecture = "aarch64"
+        fpuConfiguration = ""
+        numberOfCores = "4"
+        defaultWindowActivationTableName = "default-wat"
+        additionalKernelStackBytes = "0"
+   ></platformAttributes>
+   <kernelAttributes
+        timerOffTimeUsec = "10"
+        stackTagIntervalInBytes = "40"
+        kernelStackTagIntervalInBytes = "0"
+        processLogBytes = "480"
+        schedulingLogBytes = "96000"
+        exceptionLogBytes = "160"
+        contextSwitchInUsec = "32"
+        cacheBonusUsec = "70"
+        requiredPadUsec = "38"
+        executeFromRAM = "no"
+        downloadModeRegistry = "no"
+        regConfigWord0 = "40"
+        regConfigWord1 = "0"
+        longestNonWindowSwitchCriticalUsec = "3"
+        raiseWindowTimerTimeUsec = "2"
+        windowSwitchHandlerTimeUsec = "4"
+        WATStartOverheadUsec = "0"
+   ></kernelAttributes>
+</pia>

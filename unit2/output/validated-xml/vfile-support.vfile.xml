@@ -1,0 +1,52 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<vfileConfig
+     validityKey = "-1971498411"
+     toolVersion = "1.13.0"
+     comment = ""
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/vfileconfig-1.13.xsd"
+   >
+   <quotas
+        fileDescriptors = "0"
+        characterDeviceDrivers = "2"
+        characterDevices = "2"
+   ></quotas>
+   <alias
+        name = "crittbl"
+        library = "libvfile-support.so"
+   ></alias>
+   <alias
+        name = "crittbl.deos"
+        library = "libvfile-support.so"
+   ></alias>
+   <alias
+        name = "videobuf"
+        library = "libvfile-support.so"
+   ></alias>
+   <alias
+        name = "vm"
+        library = "libvfile-support.so"
+   ></alias>
+   <alias
+        name = "zero"
+        library = "libvfile-support.so"
+   ></alias>
+   <inode
+        pathName = "/deostest/crittbl.deos"
+   ></inode>
+   <inode
+        pathName = "/dev/zero"
+   ></inode>
+   <inode
+        pathName = "/proc/kernel"
+   ></inode>
+   <inode
+        pathName = "/proc/kernel/crittbl"
+   ></inode>
+   <inode
+        pathName = "/proc/videobuf"
+   ></inode>
+   <inode
+        pathName = "/proc/vm"
+   ></inode>
+</vfileConfig>

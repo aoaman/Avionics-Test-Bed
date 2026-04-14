@@ -1,0 +1,59 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<vfileConfig
+     validityKey = "-1025039353"
+     toolVersion = "1.13.0"
+     comment = ""
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/vfileconfig-1.13.xsd"
+   >
+   <quotas
+        fileDescriptors = "50"
+        characterDeviceDrivers = "0"
+        characterDevices = "0"
+   ></quotas>
+   <maximums
+        pathComponentMaxLength = "65"
+        pathMaxLength = "512"
+        pathMaxDepth = "10"
+        asynchronousIOQueueDepth = "10"
+   ></maximums>
+   <inode
+        pathName = "/"
+   ></inode>
+   <inode
+        pathName = "/deostest"
+   ></inode>
+   <inode
+        pathName = "/dev"
+   ></inode>
+   <inode
+        pathName = "/dev/null"
+   ></inode>
+   <inode
+        pathName = "/etc"
+   ></inode>
+   <inode
+        pathName = "/mount"
+   ></inode>
+   <inode
+        pathName = "/proc"
+   ></inode>
+   <inode
+        pathName = "/proc/files"
+   ></inode>
+   <inode
+        pathName = "/proc/res"
+   ></inode>
+   <inode
+        pathName = "/sys"
+   ></inode>
+   <inode
+        pathName = "/sys/dev"
+   ></inode>
+   <inode
+        pathName = "/sys/vfile"
+   ></inode>
+   <inode
+        pathName = "/sys/vfile/debug-level"
+   ></inode>
+</vfileConfig>

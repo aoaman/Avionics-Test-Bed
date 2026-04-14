@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns="http://www.ddci.com/DEOS_EXEoptions" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ddci.com/DEOS_EXEoptions ddci:/xsd/DEOS_EXE.xsd">
+  <version>31</version>
+  <targetArch>ppc</targetArch>
+  <variant>diagnostic</variant>
+  <copyToAppbin>$(BINARY)</copyToAppbin>
+  <kernelFile>$(PROJECT_NAME).exe</kernelFile>
+  <copyToEtc>config/mailbox-transport.config</copyToEtc>
+  <kernelFile>mailbox-transport.config</kernelFile>
+  <copyToAppbin>$(BINARY).dbg</copyToAppbin>
+  <depend>kernel</depend>
+  <depend>video</depend>
+  <depend>sal</depend>
+  <depend>mtl</depend>
+  <depend>ansi</depend>
+  <targetArch>aarch64</targetArch>
+  <fpuType>none</fpuType>
+  <targetArch>x86_64</targetArch>
+  <targetArch>arm</targetArch>
+</project>

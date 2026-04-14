@@ -1,0 +1,19 @@
+Feature Provider Validation Report (tool version 3.66.1)
+XML File Name Being Validated : ./vfile/libvfile-usage.fp.xml
+
+--------------------------------------------------------------------------------
+For every process template that explicitly uses this Feature Set (vfile-usage), the following actions will be invoked exactly one time:
+
+Adjust pool, field pagesNeeded, by 48 using this scope clause: processTemplate = ^usingProcessTemplate^ and initialPool = ^yes^.
+
+Adjust processTemplate, field attachedResourceQuota, by 1 using this scope clause: name = ^usingProcessTemplate^.
+
+Add to ownedUnmappedResource (name=^vfile-master^) (processTemplate=^usingProcessTemplate^) (processInstance=^ProcessInstanceName^) (accessRights=^rw^) .
+
+--------------------------------------------------------------------------------
+For every Process Template or Feature Set that uses the (vfile-usage) feature, the following actions will be invoked:
+
+
+Summary:
+  Errors          : 0
+  Warnings        : 0

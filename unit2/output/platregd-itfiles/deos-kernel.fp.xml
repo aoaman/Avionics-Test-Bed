@@ -1,0 +1,43 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<featureSet
+     name = "deos-kernel"
+     versionNumber = "11.8.1"
+     validityKey = "-670272295"
+     comment = "Registry properties of the installed Deos Kernel version."
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/fp.xsd"
+   >
+   <feature
+        name = "oncePerPlatform"
+        description = "Set the platform registry schema version and interface module path."
+      >
+      <action
+           name = "schema"
+           method = "add"
+         >
+         <methodParameter
+              parameterName = "schema"
+              value = "51"
+         ></methodParameter>
+      </action>
+      <action
+           name = "IntegrationToolInterfaceModule"
+           method = "set"
+         >
+         <methodParameter
+              parameterName = "name"
+              value = "^dbg/deos_kernel_info_if^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "platformAttributes"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "additionalKernelStackBytes"
+              value = "3072"
+         ></methodParameter>
+      </action>
+   </feature>
+</featureSet>

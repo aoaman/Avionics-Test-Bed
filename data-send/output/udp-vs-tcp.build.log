@@ -1,0 +1,27 @@
+building: udp-vs-tcp. Mon Apr 13 17:19:52 UTC 2026
+
+/bin/python3
+/desk/desk-environment.py
+make
+--warn-undefined-variables
+install
+make --directory output/powerpc-motorola-elf/diagnostic install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/udp-vs-tcp/output/powerpc-motorola-elf/diagnostic'
+rsync -l ../../../output/udp-vs-tcp.cd.xml ../../../output/desk/etc/udp-vs-tcp.cd.xml
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/udp-vs-tcp/output/powerpc-motorola-elf/diagnostic'
+make --directory output/aarch64-elf/diagnostic install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/udp-vs-tcp/output/aarch64-elf/diagnostic'
+rsync -l ../../../output/udp-vs-tcp.cd.xml ../../../output/desk/etc/udp-vs-tcp.cd.xml
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/udp-vs-tcp/output/aarch64-elf/diagnostic'
+make --directory output/x86_64-elf/diagnostic install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/udp-vs-tcp/output/x86_64-elf/diagnostic'
+rsync -l ../../../output/udp-vs-tcp.cd.xml ../../../output/desk/etc/udp-vs-tcp.cd.xml
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/udp-vs-tcp/output/x86_64-elf/diagnostic'
+make --directory output/arm-eabi/diagnostic install
+make[1]: Entering directory '/home/carl/OpenArbor/Avionics-Test-Bed/udp-vs-tcp/output/arm-eabi/diagnostic'
+rsync -l ../../../output/udp-vs-tcp.cd.xml ../../../output/desk/etc/udp-vs-tcp.cd.xml
+make[1]: Leaving directory '/home/carl/OpenArbor/Avionics-Test-Bed/udp-vs-tcp/output/arm-eabi/diagnostic'
+Command executed successfully on Monday, April 13, 2026, 5:19:52 PM Coordinated Universal Time.
+----------------------------------------------------------------------------------------------------------------
+
+Finished building: udp-vs-tcp. Mon Apr 13 17:19:52 UTC 2026

@@ -1,0 +1,87 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<featureSet
+     name = "libkfs"
+     versionNumber = "1.0.0"
+     validityKey = "-1468519187"
+     comment = "libkfs features (including sizes and resource ownership)"
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/fp.xsd"
+   >
+   <feature
+        name = "init"
+        description = "libkfs usage required by each Deos process"
+      >
+      <featureParameter
+           name = "_accessRights"
+           description = "The access rights to the FLASH to grant the process. Should only be rw in downloadMode"
+      ></featureParameter>
+      <featureParameter
+           name = "_processInstance"
+           description = "The instance of the process to add resource ownership"
+      ></featureParameter>
+      <action
+           name = "pool"
+           method = "adjust"
+         >
+<!-- 10 libkfs.so (9 code, 1 data),
+              8 PVA (max size allocated in procmem.h),
+             10 (simulated RAM for up to 8MiB file put),
+             32 (page tables for 64MiB FLASH platform attach. -->
+         <methodParameter
+              parameterName = "pagesNeeded"
+              value = "60"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "processTemplate = ^usingProcessTemplate^ and initialPool = ^yes^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "attachedResourceQuota"
+              value = "1"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "ownedMemoryMappedResource"
+           method = "add"
+         >
+         <methodParameter
+              parameterName = "processTemplate"
+              value = "^usingProcessTemplate^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "processInstance"
+              value = "^_processInstance^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "name"
+              value = "^DEOS_FLASH^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "accessRights"
+              value = "^_accessRights^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "useResourceConstraints"
+              value = "^no^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "minimumSizeInBytes"
+              value = "0"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "maximumSizeInBytes"
+              value = "0"
+         ></methodParameter>
+      </action>
+   </feature>
+</featureSet>

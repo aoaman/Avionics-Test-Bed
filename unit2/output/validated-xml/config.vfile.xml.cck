@@ -1,0 +1,38 @@
+vfile Validation Report (tool version 1.13.0)
+XML File Name Being Validated : CFFS.VFILE.XML CONFIG.VFILE.XML KFS.VFILE.XML VFILE-SUPPORT.VFILE.XML
+
+
+Aliases:
+[vfile-support.vfile.xml] crittbl -> libvfile-support.so
+[vfile-support.vfile.xml] crittbl.deos -> libvfile-support.so
+[vfile-support.vfile.xml] videobuf -> libvfile-support.so
+[vfile-support.vfile.xml] vm -> libvfile-support.so
+[vfile-support.vfile.xml] zero -> libvfile-support.so
+
+Inodes:
+[       config.vfile.xml] /
+[         cffs.vfile.xml] /cffs
+[       config.vfile.xml] /deostest
+[vfile-support.vfile.xml] /deostest/crittbl.deos
+[       config.vfile.xml] /dev
+[         cffs.vfile.xml] /dev/cffs
+[       config.vfile.xml] /dev/null
+[vfile-support.vfile.xml] /dev/zero
+[       config.vfile.xml] /etc
+[          kfs.vfile.xml] /kfs
+[       config.vfile.xml] /mount
+[       config.vfile.xml] /proc
+[       config.vfile.xml] /proc/files
+[vfile-support.vfile.xml] /proc/kernel
+[vfile-support.vfile.xml] /proc/kernel/crittbl
+[       config.vfile.xml] /proc/res
+[vfile-support.vfile.xml] /proc/videobuf
+[vfile-support.vfile.xml] /proc/vm
+[       config.vfile.xml] /sys
+[       config.vfile.xml] /sys/dev
+[       config.vfile.xml] /sys/vfile
+[       config.vfile.xml] /sys/vfile/debug-level
+
+Summary:
+  Errors          : 0
+  Warnings        : 0

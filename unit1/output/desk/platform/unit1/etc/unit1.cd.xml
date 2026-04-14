@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<componentDescriptor xmlns="http://www.ddci.com/options" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ddci.com/options ddci:/xsd/componentDescriptor.xsd">
+  <selectedVariant component="lwip">diagnostic</selectedVariant>
+  <depend registry="platreg">zlib-uncompress</depend>
+  <depend>standard-apps</depend>
+  <depend>pal-ext-stub</depend>
+  <itPiaFile>basecon.pia.xml</itPiaFile>
+  <selectedVariant component="kernel">diagnostic</selectedVariant>
+  <depend registry="platreg">zlib-compress</depend>
+  <targetArch>aarch64</targetArch>
+  <registry>platreg</registry>
+  <itPiaFile>basecon-resources.pia.xml</itPiaFile>
+  <parentPlatformName>kria-kv260-aarch64</parentPlatformName>
+  <depend>bsp-common</depend>
+  <makebootProtocol>2</makebootProtocol>
+  <registry>platregd</registry>
+  <version>31</version>
+  <platformName>unit1</platformName>
+  <kernelFile>lwip.config,lwip.config</kernelFile>
+</componentDescriptor>

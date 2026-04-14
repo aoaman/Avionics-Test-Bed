@@ -1,0 +1,415 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<platform
+     name = "zcu102-aarch64"
+     validityKey = "0"
+     comment = ""
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pi.xsd"
+   >
+   <platformAttributes
+        systemTickUsec = "12500"
+        debugServicesPassword = "DEOS"
+        coldstartThresholdMs = "200"
+        forceAllExeRAM = "no"
+        debugServicesHonored = "no"
+        pageSizeBytes = "4096"
+        kernelModeInterruptUsec = "0"
+        architecture = "aarch64"
+        fpuConfiguration = ""
+        numberOfCores = "4"
+        defaultWindowActivationTableName = "default-wat"
+        additionalKernelStackBytes = "0"
+   ></platformAttributes>
+   <kernelAttributes
+        timerOffTimeUsec = "10"
+        stackTagIntervalInBytes = "40"
+        kernelStackTagIntervalInBytes = "0"
+        processLogBytes = "480"
+        schedulingLogBytes = "96000"
+        exceptionLogBytes = "160"
+        contextSwitchInUsec = "32"
+        cacheBonusUsec = "70"
+        requiredPadUsec = "38"
+        executeFromRAM = "no"
+        downloadModeRegistry = "no"
+        regConfigWord0 = "40"
+        regConfigWord1 = "0"
+        longestNonWindowSwitchCriticalUsec = "3"
+        raiseWindowTimerTimeUsec = "2"
+        windowSwitchHandlerTimeUsec = "4"
+        WATStartOverheadUsec = "0"
+   ></kernelAttributes>
+   <platformMemoryPools>
+      <platformMemoryPool
+           id = "0"
+           aliases = "system-memory-pool"
+         >
+         <platformMemoryPoolRange
+              startingPhysicalAddress = "0x0000000012040000"
+              sizeInPages = "0x00000080"
+              blockSizeInPages = "0x1"
+              gapSizeInPages = "0x0"
+              offsetSizeInPages = "0x0"
+              range0 = "yes"
+         ></platformMemoryPoolRange>
+         <platformMemoryPoolRange
+              startingPhysicalAddress = "0x00000000120c0000"
+              sizeInPages = "0x0006dddb"
+              blockSizeInPages = "0x1"
+              gapSizeInPages = "0x0"
+              offsetSizeInPages = "0x0"
+              range0 = "no"
+         ></platformMemoryPoolRange>
+      </platformMemoryPool>
+   </platformMemoryPools>
+   <resources>
+      <interrupts>
+         <interrupt
+              name = "THREAD_TIMER"
+              interruptType = "systemReserved"
+              schedulingPriority = "0"
+              platformInterruptNumber = "27"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "WINDOW_TIMER"
+              interruptType = "systemReserved"
+              schedulingPriority = "0"
+              platformInterruptNumber = "30"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth0"
+              interruptType = "userOwnable"
+              schedulingPriority = "1"
+              platformInterruptNumber = "57"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth0_wakeup"
+              interruptType = "userOwnable"
+              schedulingPriority = "0"
+              platformInterruptNumber = "58"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth1"
+              interruptType = "userOwnable"
+              schedulingPriority = "1"
+              platformInterruptNumber = "59"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth1_wakeup"
+              interruptType = "userOwnable"
+              schedulingPriority = "0"
+              platformInterruptNumber = "60"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth2"
+              interruptType = "userOwnable"
+              schedulingPriority = "1"
+              platformInterruptNumber = "61"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth2_wakeup"
+              interruptType = "userOwnable"
+              schedulingPriority = "0"
+              platformInterruptNumber = "62"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth3"
+              interruptType = "userOwnable"
+              schedulingPriority = "1"
+              platformInterruptNumber = "63"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth3_wakeup"
+              interruptType = "userOwnable"
+              schedulingPriority = "0"
+              platformInterruptNumber = "64"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+      </interrupts>
+      <memoryMappedResources>
+<!-- NOTE: Per hypstart.htm, the alignment must be to flashEraseBlockNumPages, 
+              which defaults to 32 pages. This can be modified per the platform. 
+              The priority must be first to meet the BSP restriction BOOT_ARCHIVE_PRIORITY_1 -->
+         <memoryMappedResource
+              name = "extClockShift"
+              startAddress = "0x0000000000000000"
+              lengthInBytes = "0x00000000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+            <memoryMappedResourceDriverAccess
+                 driverLibraryName = "libpal.so"
+                 registrationFunctionName = "registrationFunctionExtClockSync"
+                 driverData = "0x0"
+                 accessRights = "rw"
+            ></memoryMappedResourceDriverAccess>
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "Exceptions"
+              startAddress = "0x0000000000000000"
+              lengthInBytes = "0x00001000"
+              accessRights = "none"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "SCATHitmap"
+              startAddress = "0x0000000000004000"
+              lengthInBytes = "0x00010000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "TestResults"
+              startAddress = "0x0000000000014000"
+              lengthInBytes = "0x00004000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "VideoBuffer"
+              startAddress = "0x0000000000018000"
+              lengthInBytes = "0x00001000"
+              accessRights = "r"
+              allowMultipleOwners = "yes"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "bootRAM"
+              startAddress = "0x000000000001b000"
+              lengthInBytes = "0x00010000"
+              accessRights = "none"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "BOOT_ARCHIVE"
+              startAddress = "0x000000000002b000"
+              lengthInBytes = "0x10000000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "no"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "DEOS_FLASH"
+              startAddress = "0x0000000010040000"
+              lengthInBytes = "0x02000000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "DEOS_RAM_p0r0"
+              startAddress = "0x0000000012040000"
+              lengthInBytes = "0x00080000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "DEOS_RAM"
+              startAddress = "0x00000000120c0000"
+              lengthInBytes = "0x6dddb000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "UNALLOCATED_RAM"
+              startAddress = "0x000000007fe9b000"
+              lengthInBytes = "0x00000000"
+              accessRights = "none"
+              allowMultipleOwners = "no"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "TIME"
+              startAddress = "0x000000007fe9b000"
+              lengthInBytes = "0x00001000"
+              accessRights = "r"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = "TIME_CONTROL"
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "TIME_CONTROL"
+              startAddress = "0x000000007fe9b000"
+              lengthInBytes = "0x00001000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = "TIME"
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "NetworkBuffers"
+              startAddress = "0x000000007fe9c000"
+              lengthInBytes = "0x00100000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDescriptorMemory3"
+              startAddress = "0x000000007ff9c000"
+              lengthInBytes = "0x00019000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "writeThru"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDescriptorMemory2"
+              startAddress = "0x000000007ffb5000"
+              lengthInBytes = "0x00019000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "writeThru"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDescriptorMemory1"
+              startAddress = "0x000000007ffce000"
+              lengthInBytes = "0x00019000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "writeThru"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDescriptorMemory0"
+              startAddress = "0x000000007ffe7000"
+              lengthInBytes = "0x00019000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "writeThru"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDevice0"
+              startAddress = "0x00000000ff0b0000"
+              lengthInBytes = "0x00001000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDevice1"
+              startAddress = "0x00000000ff0c0000"
+              lengthInBytes = "0x00001000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDevice2"
+              startAddress = "0x00000000ff0d0000"
+              lengthInBytes = "0x00001000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDevice3"
+              startAddress = "0x00000000ff0e0000"
+              lengthInBytes = "0x00001000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+      </memoryMappedResources>
+      <unmappedResources>
+         <unmappedResource
+              name = "vfile-master"
+              startAddress = "0"
+              length = "0"
+              driverLibraryName = "libvfile-prl.so"
+              registrationFunctionName = "vfileMasterRegistrationFunction"
+              driverData = "0x0"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+         ></unmappedResource>
+      </unmappedResources>
+   </resources>
+</platform>

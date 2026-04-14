@@ -1,0 +1,12 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<vfileConfig
+     validityKey = "-582362626"
+     toolVersion = "1.13.0"
+     comment = ""
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/vfileconfig-1.13.xsd"
+   >
+   <inode
+        pathName = "/kfs"
+   ></inode>
+</vfileConfig>

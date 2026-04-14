@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns="http://www.ddci.com/DEOS_PLATFORM_COREoptions" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ddci.com/DEOS_PLATFORM_COREoptions ddci:/xsd/DEOS_PLATFORM_CORE.xsd">
+  <selectedVariant component="lwip">diagnostic</selectedVariant>
+  <makebootProtocol>2</makebootProtocol>
+  <itPiaFile>basecon.pia.xml</itPiaFile>
+  <selectedVariant component="kernel">diagnostic</selectedVariant>
+  <version>31</version>
+  <targetArch>aarch64</targetArch>
+  <platformName>unit1</platformName>
+  <itPiaFile>basecon-resources.pia.xml</itPiaFile>
+  <parentPlatformName>kria-kv260-aarch64</parentPlatformName>
+  <depend>standard-apps</depend>
+  <depend>pal-ext-stub</depend>
+  <depend>bsp-common</depend>
+  <depend registry="platreg">zlib-compress</depend>
+  <depend registry="platreg">zlib-uncompress</depend>
+  <registry>platreg</registry>
+  <registry>platregd</registry>
+  <generateBootImage>true</generateBootImage>
+  <executeBifdump>true</executeBifdump>
+  <copyToEtc>config/lwip.config</copyToEtc>
+  <kernelFile>lwip.config,lwip.config</kernelFile>
+</project>

@@ -1,0 +1,286 @@
+Platform Integrator Validation Report (tool version 3.66.1)
+XML File Name Being Validated : ./platreg.pi.xml
+
+-------------------------------------------------------------------------------------------------------------
+| Normalized System Blocking Time                                                |              80 |   0.64 |
+| Interrupt Cache Invalidation Time (cacheBonusUsec)                             |              70 |   0.56 |
+| Kernel Mode Interrupt (KMI) Handler Time (kernelModeInterruptUsec)             |               0 |   0.00 |
+| CSPD (contextSwitchInUsec + timerOffTimeUsec + requiredPadUsec)                |              80 |   0.64 |
+| Longest non-window critical section (longestNonWindowSwitchCriticalUsec)       |               3 |   0.02 |
+| Window Overhead (window switch overhead + window interrupt bonus)              |             252 |   2.02 |
+| Window Switch Overhead (window latency + window switch handler time +          |              51 |   0.41 |
+|   contextSwitchInUsec + timerOffTimeUsec)                                      |                 |        |
+| Window Latency (longestNonWindowSwitchCriticalUsec + raiseWindowTimerTimeUsec) |               5 |   0.04 |
+| Window Switch Handler Time (windowSwitchHandlerTimeUsec)                       |               4 |   0.03 |
+| Window Interrupt Bonus (cspd + window switch overhead + cacheBonusUsec)        |             201 |   1.61 |
+-------------------------------------------------------------------------------------------------------------
+
+
+
+------------------------------------------------------------------------------------------
+|Auto-created process and the child processes created from each                          |
+------------------------------------------------------------------------------------------
++ Network (Process Template 'lwIP'), (uid: default, gid: default)
+
++ deosidle (Process Template 'deosidle'), (uid: default, gid: default)
+
++ gdbserver (Process Template 'gdbserver'), (uid: default, gid: default)
+
++ zlib-compress (Process Template 'zlib-compress'), (uid: default, gid: default)
+
++ zlib-uncompress (Process Template 'zlib-uncompress'), (uid: default, gid: default)
+
+
+
+------------------------------------------------------------------------------------------
+|CPU and RAM Utilization by auto-created processes                                       |
+|Each process template lists its thread template CPU utilization                         |
+------------------------------------------------------------------------------------------
++ Network: [CPU By Core: (0=4.08%) (1=0.0%) (2=0.0%) (3=0.0%) , Total RAM Pages: 1183, POM Pages:  116, ProcessTemplate Name lwIP]
+  - ISR                               1.839%, scheduler default-core-0 on core 0
+  - mainThreadTemplate                0.64%, scheduler default-core-0 on core 0
+  - tcpip_thread                      0.64%, scheduler default-core-0 on core 0
+  - userServiceThread                 0.96%, scheduler default-core-0 on core 0
+
++ deosidle: [CPU By Core: (0=0.0%) (1=0.0%) (2=0.0%) (3=0.0%) , Total RAM Pages:   12, POM Pages:    0, ProcessTemplate Name deosidle]
+  - default-core-1-idle               0.0%, scheduler default-core-1 on core 1
+  - default-core-2-idle               0.0%, scheduler default-core-2 on core 2
+  - default-core-3-idle               0.0%, scheduler default-core-3 on core 3
+  - mainThreadTemplate                0.0%, scheduler default-core-0 on core 0
+
++ gdbserver: [CPU By Core: (0=0.08%) (1=0.0%) (2=0.0%) (3=0.0%) , Total RAM Pages:  814, POM Pages:    7, ProcessTemplate Name gdbserver]
+  - mainThreadTemplate                0.08%, scheduler default-core-0 on core 0
+
++ zlib-compress: [CPU By Core: (0=7.6%) (1=0.0%) (2=0.0%) (3=0.0%) , Total RAM Pages:  951, POM Pages:    6, ProcessTemplate Name zlib-compress]
+  - mainThreadTemplate                7.6%, scheduler default-core-0 on core 0
+
++ zlib-uncompress: [CPU By Core: (0=7.6%) (1=0.0%) (2=0.0%) (3=0.0%) , Total RAM Pages:  951, POM Pages:    6, ProcessTemplate Name zlib-uncompress]
+  - mainThreadTemplate                7.6%, scheduler default-core-0 on core 0
+
+
+
+------------------------------------------------------------------------------------------
+|All predefined processes and the platform resources owned by each                       |
+------------------------------------------------------------------------------------------
++ Network:
+   + Memory Mapped Resources:
+        GigabitEthDescriptorMemory3              [0x000000007ff9c000-0x000000007ffb4fff] User Access (rw)    Kernel Access (none)
+        GigabitEthDevice3                        [0x00000000ff0e0000-0x00000000ff0e0fff] User Access (rw)    Kernel Access (none)
+        NetworkBuffers                           [0x000000007fe9c000-0x000000007ff9bfff] User Access (rw)    Kernel Access (none)
+        TIME                                     [0x000000007fe9b000-0x000000007fe9bfff] User Access (r)     Kernel Access (none)
+   + Unmapped Resources:
+        vfile-master                             User Access (none)  Kernel Access (rw)  
++ deosidle:
++ gdbserver:
++ zlib-compress:
++ zlib-uncompress:
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|Auto-created memory objects                                                                                                                  |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|Memory Object Name              |Owning Process                  |Initialized     |Access Rights   |Size In Pages   |Platform Memory Pool    |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|DEBUG_GROUP                     |gdbserver                       |yes             |rw              |1               |0                       |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------
+|Platform Interrupt Definition                                                                                                                   |
+--------------------------------------------------------------------------------------------------------------------------------------------------
+|Platform Interrupt Number             |     Type     | Scheduling Priority |Owning Process Instance Name|Assigned Schedulers                    |
+|--------------------------------------|--------------|---------------------|----------------------------|---------------------------------------|
+|0 :pi_defaulted_interrupt_0           |unused        |0                    |                            |                                       |
+|1 :pi_defaulted_interrupt_1           |unused        |0                    |                            |                                       |
+|2 :pi_defaulted_interrupt_2           |unused        |0                    |                            |                                       |
+|3 :pi_defaulted_interrupt_3           |unused        |0                    |                            |                                       |
+|4 :pi_defaulted_interrupt_4           |unused        |0                    |                            |                                       |
+|5 :pi_defaulted_interrupt_5           |unused        |0                    |                            |                                       |
+|6 :pi_defaulted_interrupt_6           |unused        |0                    |                            |                                       |
+|7 :pi_defaulted_interrupt_7           |unused        |0                    |                            |                                       |
+|8 :pi_defaulted_interrupt_8           |unused        |0                    |                            |                                       |
+|9 :pi_defaulted_interrupt_9           |unused        |0                    |                            |                                       |
+|10:pi_defaulted_interrupt_10          |unused        |0                    |                            |                                       |
+|11:pi_defaulted_interrupt_11          |unused        |0                    |                            |                                       |
+|12:pi_defaulted_interrupt_12          |unused        |0                    |                            |                                       |
+|13:pi_defaulted_interrupt_13          |unused        |0                    |                            |                                       |
+|14:pi_defaulted_interrupt_14          |unused        |0                    |                            |                                       |
+|15:pi_defaulted_interrupt_15          |unused        |0                    |                            |                                       |
+|16:pi_defaulted_interrupt_16          |unused        |0                    |                            |                                       |
+|17:pi_defaulted_interrupt_17          |unused        |0                    |                            |                                       |
+|18:pi_defaulted_interrupt_18          |unused        |0                    |                            |                                       |
+|19:pi_defaulted_interrupt_19          |unused        |0                    |                            |                                       |
+|20:pi_defaulted_interrupt_20          |unused        |0                    |                            |                                       |
+|21:pi_defaulted_interrupt_21          |unused        |0                    |                            |                                       |
+|22:pi_defaulted_interrupt_22          |unused        |0                    |                            |                                       |
+|23:pi_defaulted_interrupt_23          |unused        |0                    |                            |                                       |
+|24:pi_defaulted_interrupt_24          |unused        |0                    |                            |                                       |
+|25:pi_defaulted_interrupt_25          |unused        |0                    |                            |                                       |
+|26:pi_defaulted_interrupt_26          |unused        |0                    |                            |                                       |
+|27:THREAD_TIMER                       |systemReserved|0                    |                            |                                       |
+|28:pi_defaulted_interrupt_28          |unused        |0                    |                            |                                       |
+|29:pi_defaulted_interrupt_29          |unused        |0                    |                            |                                       |
+|30:WINDOW_TIMER                       |systemReserved|0                    |                            |                                       |
+|31:pi_defaulted_interrupt_31          |unused        |0                    |                            |                                       |
+|32:pi_defaulted_interrupt_32          |unused        |0                    |                            |                                       |
+|33:pi_defaulted_interrupt_33          |unused        |0                    |                            |                                       |
+|34:pi_defaulted_interrupt_34          |unused        |0                    |                            |                                       |
+|35:pi_defaulted_interrupt_35          |unused        |0                    |                            |                                       |
+|36:pi_defaulted_interrupt_36          |unused        |0                    |                            |                                       |
+|37:pi_defaulted_interrupt_37          |unused        |0                    |                            |                                       |
+|38:pi_defaulted_interrupt_38          |unused        |0                    |                            |                                       |
+|39:pi_defaulted_interrupt_39          |unused        |0                    |                            |                                       |
+|40:pi_defaulted_interrupt_40          |unused        |0                    |                            |                                       |
+|41:pi_defaulted_interrupt_41          |unused        |0                    |                            |                                       |
+|42:pi_defaulted_interrupt_42          |unused        |0                    |                            |                                       |
+|43:pi_defaulted_interrupt_43          |unused        |0                    |                            |                                       |
+|44:pi_defaulted_interrupt_44          |unused        |0                    |                            |                                       |
+|45:pi_defaulted_interrupt_45          |unused        |0                    |                            |                                       |
+|46:pi_defaulted_interrupt_46          |unused        |0                    |                            |                                       |
+|47:pi_defaulted_interrupt_47          |unused        |0                    |                            |                                       |
+|48:pi_defaulted_interrupt_48          |unused        |0                    |                            |                                       |
+|49:pi_defaulted_interrupt_49          |unused        |0                    |                            |                                       |
+|50:pi_defaulted_interrupt_50          |unused        |0                    |                            |                                       |
+|51:pi_defaulted_interrupt_51          |unused        |0                    |                            |                                       |
+|52:pi_defaulted_interrupt_52          |unused        |0                    |                            |                                       |
+|53:pi_defaulted_interrupt_53          |unused        |0                    |                            |                                       |
+|54:pi_defaulted_interrupt_54          |unused        |0                    |                            |                                       |
+|55:pi_defaulted_interrupt_55          |unused        |0                    |                            |                                       |
+|56:pi_defaulted_interrupt_56          |unused        |0                    |                            |                                       |
+|57:GigabitEth0                        |userOwnable   |1                    |                            |                                       |
+|58:GigabitEth0_wakeup                 |userOwnable   |0                    |                            |                                       |
+|59:GigabitEth1                        |userOwnable   |1                    |                            |                                       |
+|60:GigabitEth1_wakeup                 |userOwnable   |0                    |                            |                                       |
+|61:GigabitEth2                        |userOwnable   |1                    |                            |                                       |
+|62:GigabitEth2_wakeup                 |userOwnable   |0                    |                            |                                       |
+|63:GigabitEth3                        |userOwnable   |1                    |Network                     |                                       |
+|64:GigabitEth3_wakeup                 |userOwnable   |0                    |                            |                                       |
+|--------------------------------------|--------------|---------------------|----------------------------|---------------------------------------|
+
+|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|Memory Mapped Resources                                                                                                                                     |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|Name                                                |Starting          |Size              |Offset In |Block Size|Gap Size  |Pages In  |Cache     |Owners    |
+|                                                    |Address           |                  |Pages     |In Pages  |In Pages  |Resource  |Mode      |          |
+|----------------------------------------------------|------------------|------------------|----------|----------|----------|----------|----------|----------|
+|extClockShift                                       |0x0000000000000000|0x0000000000000000|          |          |          |          |off       |0         |
+|Exceptions                                          |0x0000000000000000|0x0000000000001000|          |          |          |          |writeBack |0         |
+|SCATHitmap                                          |0x0000000000004000|0x0000000000010000|          |          |          |          |writeBack |0         |
+|TestResults                                         |0x0000000000014000|0x0000000000004000|          |          |          |          |writeBack |0         |
+|VideoBuffer                                         |0x0000000000018000|0x0000000000001000|          |          |          |          |off       |0         |
+|bootRAM                                             |0x000000000001b000|0x0000000000010000|          |          |          |          |writeBack |0         |
+|BOOT_ARCHIVE                                        |0x000000000002b000|0x0000000010000000|          |          |          |          |writeBack |0         |
+|DEOS_FLASH                                          |0x0000000010040000|0x0000000002000000|          |          |          |          |writeBack |0         |
+|DEOS_RAM_p0r0                                       |0x0000000012040000|0x0000000000080000|          |          |          |          |writeBack |0         |
+|DEOS_RAM                                            |0x00000000120c0000|0x000000006dddb000|          |          |          |          |writeBack |0         |
+|UNALLOCATED_RAM                                     |0x000000007fe9b000|0x0000000000000000|          |          |          |          |writeBack |0         |
+|TIME                                                |0x000000007fe9b000|0x0000000000001000|          |          |          |          |writeBack |1         |
+|TIME_CONTROL                                        |0x000000007fe9b000|0x0000000000001000|          |          |          |          |writeBack |0         |
+|NetworkBuffers                                      |0x000000007fe9c000|0x0000000000100000|          |          |          |          |off       |1         |
+|GigabitEthDescriptorMemory3                         |0x000000007ff9c000|0x0000000000019000|          |          |          |          |writeThru |1         |
+|GigabitEthDescriptorMemory2                         |0x000000007ffb5000|0x0000000000019000|          |          |          |          |writeThru |0         |
+|GigabitEthDescriptorMemory1                         |0x000000007ffce000|0x0000000000019000|          |          |          |          |writeThru |0         |
+|GigabitEthDescriptorMemory0                         |0x000000007ffe7000|0x0000000000019000|          |          |          |          |writeThru |0         |
+|GigabitEthDevice0                                   |0x00000000ff0b0000|0x0000000000001000|          |          |          |          |off       |0         |
+|GigabitEthDevice1                                   |0x00000000ff0c0000|0x0000000000001000|          |          |          |          |off       |0         |
+|GigabitEthDevice2                                   |0x00000000ff0d0000|0x0000000000001000|          |          |          |          |off       |0         |
+|GigabitEthDevice3                                   |0x00000000ff0e0000|0x0000000000001000|          |          |          |          |off       |1         |
+|----------------------------------------------------|------------------|------------------|----------|----------|----------|----------|----------|----------|
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|Schedule-Before Relationships                                                                                                                                                                       |
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Period (uSec)|Scheduler                       |Before Process Name                     |Before Thread Name              |After Process Name                      |After Thread Name               |
+|---------------|--------------------------------|----------------------------------------|--------------------------------|----------------------------------------|--------------------------------|
+
+
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|Platform Memory Pools                                                                                                                                                          |
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|Pool ID   |Pool Alias                         |Starting          |Ending            |Offset In |Block Size|Gap Size  |Pages     |Pages     |Using Process Template             |
+|          |                                   |Address           |Address           |Pages     |In Pages  |In Pages  |In Pool   |Used *    |                                   |
+|----------|-----------------------------------|------------------|------------------|----------|----------|----------|----------|----------|-----------------------------------|
+|    0     |system-memory-pool                 |0x0000000012040000|0x00000000120bffff|0x00000000|0x00000001|0x00000000|0x0006de5b|0x00000f48|gdbserver                          |
+|          |                                   |0x00000000120c0000|0x000000007fe9afff|0x00000000|0x00000001|0x00000000|          |          |lwIP                               |
+|          |                                   |                  |                  |          |          |          |          |          |zlib-compress                      |
+|          |                                   |                  |                  |          |          |          |          |          |zlib-uncompress                    |
+|          |                                   |                  |                  |          |          |          |          |          |deosidle                           |
+|----------|-----------------------------------|------------------|------------------|----------|----------|----------|----------|----------|-----------------------------------|
+* This includes RAM used by auto created memory objects
+
+
+---------------------------------------------------------------------------------------------------------------------
+|Process Template Logical Memory Pool To Platform Memory Pool Mapping                                               |
+---------------------------------------------------------------------------------------------------------------------
+|Process Template                   |Logical   |Logical                            |Pages     |Pages With|Platform  |
+|                                   |Pool ID   |Pool Name                          |Needed    |Children  |Pool ID   |
+|-----------------------------------|----------|-----------------------------------|----------|----------|----------|
+|deosidle                           |0         |                                   |12        |12        |0         |
+|-----------------------------------|----------|-----------------------------------|----------|----------|----------|
+|gdbserver                          |0         |                                   |814       |814       |0         |
+|-----------------------------------|----------|-----------------------------------|----------|----------|----------|
+|lwIP                               |0         |                                   |1183      |1183      |0         |
+|-----------------------------------|----------|-----------------------------------|----------|----------|----------|
+|zlib-compress                      |0         |                                   |951       |951       |0         |
+|-----------------------------------|----------|-----------------------------------|----------|----------|----------|
+|zlib-uncompress                    |0         |                                   |951       |951       |0         |
+|-----------------------------------|----------|-----------------------------------|----------|----------|----------|
+
+================================================================================================================================================
+|File Accessibility                                                                                                                            |
+================================================================================================================================================
+|File Name                                                      |username                 |access  |groupname                |access  |other   |
+================================================================================================================================================
+|all other files (default)                                      |nobody                   |rx      |nogroup                  |rx      |rx      |
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+[*] usernames/groupnames marked with this symbol indicate the username/groupname of the setuid/setgid.
+
+------------------------------------------------------------------
+|Kernel Mode Library (KML) load order                            |
+------------------------------------------------------------------
+|libpal.so                                                       |
+|libvfile-prl.so                                                 |
+------------------------------------------------------------------
+
+Window Activation Table          : default-wat
+Table length in uSec             : 100000 
+Number of windows                : 8 
+XML Window Pattern Length uSecs  : 12500 
+Scheduler overheads
+  default-core-0                       : Scheduler overhead [80  uSec], Per window overhead [252 uSec]
+  default-core-1                       : Scheduler overhead [80  uSec], Per window overhead [252 uSec]
+  default-core-2                       : Scheduler overhead [80  uSec], Per window overhead [252 uSec]
+  default-core-3                       : Scheduler overhead [80  uSec], Per window overhead [252 uSec]
+
+Note: This table is visually truncated to the XML defined windows.  The actual table may
+      repeat the pattern shown below throughout the duration of the WAT.
+Note: Scheduler budget is reduced by overheads above (values above must be summed appropriately).
+Note: Scheduler overhead = system blocking time + the scheduler.requiredPadPoolPerTickUsec + kernelAttributes.WATStartOverheadUsec + platformAttributes.kernelModeInterruptUsec
+      The kernelAttributes.WATStartOverheadUsec is only applied if a scheduler is assigned to the last window in a WAT
+Note: The scheduler budget shown below is that schedulers' shortest amount of time in any of the schedulers' fastest-period in any WAT.
+
+-----------------------------------------------------------------
+| Window Number                                         | 0     |
+| Start Time In Usec                                    | 0     |
+| Duration In Usec                                      | 12500 |
+| CPU %                                                 | 100.00|
+| MayStartEarly                                         | False |
+| MayFinishEarly                                        | False |
+| MayUseSlack                                           | False |
+|                                                       |       |
+| Schedulers                                            |       |
+| ------------------------------------------------------|       |
+| Core|Scheduler Name                    |Budget |Util  |       |
+| ------------------------------------------------------|       |
+|    0|default-core-0                    |97.34  |19.36 | x     |
+|    1|default-core-1                    |97.34  |0.00  | x     |
+|    2|default-core-2                    |97.34  |0.00  | x     |
+|    3|default-core-3                    |97.34  |0.00  | x     |
+-----------------------------------------------------------------
+Summary:
+  Errors          : 0
+  Warnings        : 0

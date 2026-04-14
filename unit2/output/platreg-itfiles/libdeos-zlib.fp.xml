@@ -1,0 +1,115 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<featureSet
+     name = "deos-zlib"
+     versionNumber = "1.3.0"
+     validityKey = "-1560810537"
+     comment = "deos-zlib features (including sizes)"
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/fp.xsd"
+   >
+   <feature
+        name = "oncePerUsingProcessTemplate"
+        description = "libdeos-zlib.so usage required by each Deos process"
+      >
+      <action
+           name = "pool"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "pagesNeeded"
+              value = "69 + 69"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "processTemplate = ^usingProcessTemplate^ and initialPool = ^yes^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "memoryObjectQuota"
+              value = "1"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "attachedMemoryObjectQuota"
+              value = "1"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "argumentQuota"
+              value = "20"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "addlRamPagesForExecuteOutOfRam"
+              value = "13"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+      <usedFeatureSetAction
+           featureSetName = "libansi"
+           featureName = "oncePerUsingProcessTemplate"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "^usingProcessTemplate^"
+      ></usedFeatureSetAction>
+      <usedFeatureSetAction
+           featureSetName = "libgcc-so"
+           featureName = "oncePerUsingProcessTemplate"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "^usingProcessTemplate^"
+      ></usedFeatureSetAction>
+   </feature>
+   <feature
+        name = "deos-zlib"
+        description = "Add deos-zlib to process instance."
+      >
+      <featureParameter
+           name = "ProcessInstanceName"
+           description = "Name of Process Instance to apply this feature to."
+      ></featureParameter>
+      <action
+           name = "processInstance"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "argvCommandLineParameters"
+              value = "^ MALLOC_PAGES=69^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^ProcessInstanceName^"
+         ></methodParameter>
+      </action>
+   </feature>
+</featureSet>

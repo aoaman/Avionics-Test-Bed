@@ -1,0 +1,204 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<featureSet
+     name = "libtime"
+     versionNumber = "4.1.3"
+     validityKey = "-1347566604"
+     comment = "libtime features (including sizes)"
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/fp.xsd"
+   >
+   <feature
+        name = "oncePerUsingProcessTemplate"
+        description = "libtime.so usage requirement for mapping the time library"
+      >
+      <action
+           name = "pool"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "pagesNeeded"
+              value = "1"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "processTemplate = ^usingProcessTemplate^ and initialPool = ^yes^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "addlRamPagesForExecuteOutOfRam"
+              value = "4"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "semaphoreQuota"
+              value = "1"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "processAliasQuota"
+              value = "1"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+<!-- TLS allocation for time bias sequence and time bias of 3 64-bit values. -->
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "tlsSpaceInBytes"
+              value = "32"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+      <usedFeatureSetAction
+           featureSetName = "libansi"
+           featureName = "oncePerUsingProcessTemplate"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "^usingProcessTemplate^"
+      ></usedFeatureSetAction>
+      <usedFeatureSetAction
+           featureSetName = "libgcc-so"
+           featureName = "oncePerUsingProcessTemplate"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "^usingProcessTemplate^"
+      ></usedFeatureSetAction>
+   </feature>
+   <feature
+        name = "time-control"
+        description = "For READ/WRITE access to the TIME functions"
+      >
+      <featureParameter
+           name = "processInstanceName"
+           description = "The name of the process instance that needs read/write access to the time functions"
+      ></featureParameter>
+      <action
+           name = "ownedMemoryMappedResource"
+           method = "add"
+         >
+         <methodParameter
+              parameterName = "processTemplate"
+              value = "^usingProcessTemplate^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "processInstance"
+              value = "^processInstanceName^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "name"
+              value = "^TIME_CONTROL^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "accessRights"
+              value = "^rw^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "useResourceConstraints"
+              value = "^no^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "minimumSizeInBytes"
+              value = "0"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "maximumSizeInBytes"
+              value = "0"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "attachedResourceQuota"
+              value = "1"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+   </feature>
+   <feature
+        name = "time"
+        description = "For READ access to the TIME functions"
+      >
+      <featureParameter
+           name = "processInstanceName"
+           description = "The name of the process instance that needs read access to the time functions"
+      ></featureParameter>
+      <action
+           name = "ownedMemoryMappedResource"
+           method = "add"
+         >
+         <methodParameter
+              parameterName = "processTemplate"
+              value = "^usingProcessTemplate^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "processInstance"
+              value = "^processInstanceName^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "name"
+              value = "^TIME^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "accessRights"
+              value = "^r^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "useResourceConstraints"
+              value = "^no^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "minimumSizeInBytes"
+              value = "0"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "maximumSizeInBytes"
+              value = "0"
+         ></methodParameter>
+      </action>
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "attachedResourceQuota"
+              value = "1"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^usingProcessTemplate^"
+         ></methodParameter>
+      </action>
+   </feature>
+</featureSet>

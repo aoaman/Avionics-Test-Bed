@@ -1,0 +1,43 @@
+Integrity    Size  User Defined    Kernel File   Host File
+44792CA7h    97879          0h     1.can          /home/carl/OpenArbor/Avionics-Test-Bed/zlib-compress/output/desk/etc/1.can
+3A6E7224h   304430          0h     1.in           /home/carl/OpenArbor/Avionics-Test-Bed/zlib-compress/output/desk/etc/1.in
+BD00B51Dh     1460          0h     2.can          /home/carl/OpenArbor/Avionics-Test-Bed/zlib-compress/output/desk/etc/2.can
+FA0FAC0Ch     3602          0h     2.in           /home/carl/OpenArbor/Avionics-Test-Bed/zlib-compress/output/desk/etc/2.in
+3F4DB476h    18498          0h     3.can          /home/carl/OpenArbor/Avionics-Test-Bed/zlib-compress/output/desk/etc/3.can
+7FA52BD2h    76720          0h     3.in           /home/carl/OpenArbor/Avionics-Test-Bed/zlib-compress/output/desk/etc/3.in
+65D7D17Fh     1051          0h     4.can          /home/carl/OpenArbor/Avionics-Test-Bed/zlib-compress/output/desk/etc/4.can
+A738EA1Ch  1048576          0h     4.in           /home/carl/OpenArbor/Avionics-Test-Bed/zlib-compress/output/desk/etc/4.in
+3FFE4256h     4482          0h     config.vfile.bcfg vfile/config.vfile.bcfg
+62C3072Eh    54900          0h     ftpserv.exe    /desk/aarch64/appbin/ftpserv.exe
+A588D436h   299732          0h     gdbserver.exe  /desk/aarch64/appbin/gdbserver.exe
+FF25C159h    13540          0h     libansi-core.so /desk/aarch64/appbin/libansi-core.so
+DDFDD361h    36311          0h     libansi.so     /desk/aarch64/appbin/libansi.so
+34C01634h    16719          0h     libcffs.so     /desk/aarch64/appbin/libcffs.so
+639B5A8Bh    11016          0h     libdebuggerkernelsupport.so /desk/aarch64/appbin/libdebuggerkernelsupport.so
+29F49EE7h    45067          0h     libdeos-zlib.so /desk/aarch64/appbin/libdeos-zlib.so
+42B29AC4h     8643          0h     libdeosname.so /desk/aarch64/appbin/libdeosname.so
+40696E88h    15294          0h     libgcc-so.so   /desk/aarch64/appbin/libgcc-so.so
+8AA8F69Ah   292791          0h     libkernel.so   /desk/aarch64/appbin/dbg/libkernel.so
+6FADBA5Bh    35710          0h     libkfs.so      /desk/aarch64/appbin/libkfs.so
+945530D4h     3158          0h     libpal-ext.so  /desk/aarch64/appbin/libpal-ext.so
+C3ACC7BBh    14208          0h     libpal.so      /desk/platform/zcu102-aarch64/appbin/libpal.so
+24FB3AF0h    17435          0h     libtime.so     /desk/aarch64/appbin/libtime.so
+348F1CCEh     6543          0h     libvfile-prl.so /desk/aarch64/appbin/libvfile-prl.so
+35A9FD28h    12351          0h     libvfile-support.so /desk/aarch64/appbin/libvfile-support.so
+3FBBC522h    45671          0h     libvfile.so    /desk/aarch64/appbin/libvfile.so
+B5B1B95Dh    29932          0h     libxilinx-gem.so /desk/aarch64/appbin/libxilinx-gem.so
+6E5FA2D6h      147          0h     lwip.config    /home/carl/OpenArbor/Avionics-Test-Bed/unit2/config/lwip.config
+21B14AF2h   327229          0h     lwip.exe       /desk/aarch64/appbin/dbg/lwip.exe
+2D8F4F95h     2148          0h     names.dat      ./names.dat
+2E8D7F97h    23764          0h     platreg.bin    platreg-itfiles/platreg.bin
+B37E4DD5h    21868          0h     platregd.bin   platregd-itfiles/platregd.bin
+3CA0445Bh   105401          0h     sm.exe         /desk/aarch64/appbin/sm.exe
+E7B3C3D3h      177          0h     standard-apps.config /desk/etc/standard-apps.config
+DCB2A2DCh      675          0h     sysvstrm.config /desk/etc/sysvstrm.config
+A060183Ah    50021          0h     sysvstrm.exe   /desk/aarch64/appbin/sysvstrm.exe
+12B2FCE8h    13528          0h     zlib-compress.exe /home/carl/OpenArbor/Avionics-Test-Bed/zlib-compress/output/desk/aarch64/appbin/dbg/zlib-compress.exe
+ 2CECD7Dh    13304          0h     zlib-uncompress.exe /home/carl/OpenArbor/Avionics-Test-Bed/zlib-uncompress/output/desk/aarch64/appbin/dbg/zlib-uncompress.exe
+Kernel uses 64-bit page table entries.
+Num DEOS FLASH pages: (total, free (used), dirty)  = 0x2000 0x1c75 (0x38b) 0x1 
+Integrity key: E71C1670h written at offset: 38AFFCh
+Wrote 3715072 bytes to image file 'hypstart.dkfs'

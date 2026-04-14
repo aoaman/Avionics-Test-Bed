@@ -1,0 +1,114 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<featureSet
+     name = "standard-apps"
+     versionNumber = "1.0.0"
+     validityKey = "2097158842"
+     comment = "Give lwIP filesystem access rights needed for the FTP and StatMo threads, necessary TLS for libansi, and configure CFFS."
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/fp.xsd"
+   >
+   <feature
+        name = "oncePerPlatform"
+        description = ""
+      >
+<!-- Give lwIP filesystem access rights for the FTP thread -->
+      <action
+           name = "processTemplate"
+           method = "set"
+         >
+         <methodParameter
+              parameterName = "capabilities"
+              value = "^filesystemAccess, kernelAttributeAccess, interprocessInterrogationServices^"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^lwIP^"
+         ></methodParameter>
+      </action>
+<!-- Give lwIP more RAM for executing out of RAM -->
+      <action
+           name = "processTemplate"
+           method = "adjust"
+         >
+         <methodParameter
+              parameterName = "addlRamPagesForExecuteOutOfRam"
+              value = "0x20"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "scope"
+              value = "name = ^lwIP^"
+         ></methodParameter>
+      </action>
+<!-- Configure the FTP Server CFFS resources, if CFFS has been installed.
+           enable-cffs-in-ftp-server will configure resources when FTPServer is a separate app,
+           but cannot configure for both FTPServer and Network when FTPServer is real process name.
+           When this file is used FTPServer will not be an actual process integrated and therefore only this usage
+           will result in the resources being added, and they will be part of the proper process (Network). -->
+      <usedFeatureSetAction
+           featureSetName = "enable-cffs-in-ftp-server"
+           featureName = "configure-ftpserver"
+           featureSetUndefinedAction = "ignore"
+           usingProcessTemplate = "lwIP"
+         >
+         <methodParameter
+              parameterName = "processName"
+              value = "Network"
+         ></methodParameter>
+         <methodParameter
+              parameterName = "DiagnosticVideoMemoryObjectName"
+              value = "cffsapi-lwip.exe"
+         ></methodParameter>
+      </usedFeatureSetAction>
+<!-- Many apps use ANSI -->
+      <usedFeatureSetAction
+           featureSetName = "libansi"
+           featureName = "oncePerUsingProcessTemplate"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "lwIP"
+      ></usedFeatureSetAction>
+<!-- Many apps use gnu-language (gcc-so) thanks to usage of ANSI -->
+      <usedFeatureSetAction
+           featureSetName = "libgcc-so"
+           featureName = "oncePerUsingProcessTemplate"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "lwIP"
+      ></usedFeatureSetAction>
+<!-- lwIP uses vfile -->
+      <usedFeatureSetAction
+           featureSetName = "vfile"
+           featureName = "oncePerUsingProcessTemplate"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "lwIP"
+      ></usedFeatureSetAction>
+      <usedFeatureSetAction
+           featureSetName = "vfile"
+           featureName = "vfile"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "lwIP"
+         >
+         <methodParameter
+              parameterName = "ProcessInstanceName"
+              value = "Network"
+         ></methodParameter>
+      </usedFeatureSetAction>
+<!-- ftpserver uses libtime -->
+      <usedFeatureSetAction
+           featureSetName = "libtime"
+           featureName = "oncePerUsingProcessTemplate"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "lwIP"
+      ></usedFeatureSetAction>
+      <usedFeatureSetAction
+           featureSetName = "libtime"
+           featureName = "time"
+           featureSetUndefinedAction = "error"
+           usingProcessTemplate = "lwIP"
+         >
+         <methodParameter
+              parameterName = "processInstanceName"
+              value = "Network"
+         ></methodParameter>
+      </usedFeatureSetAction>
+   </feature>
+</featureSet>

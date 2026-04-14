@@ -1,0 +1,22 @@
+vfile Validation Report (tool version 1.13.0)
+XML File Name Being Validated : VFILE-SUPPORT.VFILE.XML
+
+
+Aliases:
+[vfile-support.vfile.xml] crittbl -> libvfile-support.so
+[vfile-support.vfile.xml] crittbl.deos -> libvfile-support.so
+[vfile-support.vfile.xml] videobuf -> libvfile-support.so
+[vfile-support.vfile.xml] vm -> libvfile-support.so
+[vfile-support.vfile.xml] zero -> libvfile-support.so
+
+Inodes:
+[vfile-support.vfile.xml] /deostest/crittbl.deos
+[vfile-support.vfile.xml] /dev/zero
+[vfile-support.vfile.xml] /proc/kernel
+[vfile-support.vfile.xml] /proc/kernel/crittbl
+[vfile-support.vfile.xml] /proc/videobuf
+[vfile-support.vfile.xml] /proc/vm
+
+Summary:
+  Errors          : 0
+  Warnings        : 0

@@ -1,0 +1,611 @@
+Archive member included to satisfy reference by file (symbol)
+
+/desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+                              data-recv.o (ViewPort::Cursor::newline())
+/desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+                              /desk/aarch64/lib/gcc/libvideo.a(videobuf.o) (viewPortClear_EOL)
+/desk/aarch64/lib/gcc/libgcc.a(gcc.o)
+                              /desk/aarch64/lib/gcc/crtbegin.o (gcc_invoke_dtors)
+/desk/aarch64/lib/gcc/libgcc.a(gcc2.o)
+                              /desk/aarch64/lib/gcc/crtbegin.o (gcc_invoke_fini_array)
+/desk/aarch64/lib/gcc/libgcc.a(gcc-exe.o)
+                              /desk/aarch64/lib/gcc/dcrt0.o (gcc_start)
+
+Discarded input sections
+
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0x8 data-recv.o
+ .group         0x0000000000000000        0x8 data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0x8 data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+ .group         0x0000000000000000        0xc data-recv.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD /desk/aarch64/lib/gcc/dcrt0.o
+LOAD /desk/aarch64/lib/gcc/crtbegin.o
+LOAD /desk/aarch64/lib/libkernel.so
+Address of section .text-segment set to 0x0
+LOAD data-recv.o
+LOAD /desk/aarch64/lib/libkernel.so
+LOAD /desk/aarch64/lib/gcc/libvideo.a
+LOAD /desk/aarch64/appbin/libsal.so
+LOAD /desk/aarch64/appbin/libmtl.so
+LOAD /desk/aarch64/appbin/libansi.so
+LOAD /desk/aarch64/lib/gcc/libgcc.a
+LOAD /desk/aarch64/lib/gcc/crtend.o
+                0x00000000000000e8                . = (SEGMENT_START ("text-segment", 0x0) + SIZEOF_HEADERS)
+
+.note.gnu.build-id
+ *(.note.gnu.build-id)
+
+.hash           0x00000000000000e8      0x1a8
+ *(.hash)
+ .hash          0x00000000000000e8      0x1a8 /desk/aarch64/lib/gcc/dcrt0.o
+
+.gnu.hash
+ *(.gnu.hash)
+
+.dynsym         0x0000000000000290      0x648
+ *(.dynsym)
+ .dynsym        0x0000000000000290      0x648 /desk/aarch64/lib/gcc/dcrt0.o
+
+.dynstr         0x00000000000008d8      0x4dc
+ *(.dynstr)
+ .dynstr        0x00000000000008d8      0x4dc /desk/aarch64/lib/gcc/dcrt0.o
+
+.gnu.version    0x0000000000000db4        0x0
+ *(.gnu.version)
+ .gnu.version   0x0000000000000db4        0x0 /desk/aarch64/lib/gcc/dcrt0.o
+
+.gnu.version_d  0x0000000000000db8        0x0
+ *(.gnu.version_d)
+ .gnu.version_d
+                0x0000000000000db8        0x0 /desk/aarch64/lib/gcc/dcrt0.o
+
+.gnu.version_r  0x0000000000000db8        0x0
+ *(.gnu.version_r)
+ .gnu.version_r
+                0x0000000000000db8        0x0 /desk/aarch64/lib/gcc/dcrt0.o
+
+.rela.dyn       0x0000000000000db8       0xc0
+ *(.rela.init)
+ *(.rela.text .rela.text.* .rela.gnu.linkonce.t.*)
+ *(.rela.fini)
+ *(.rela.rodata .rela.rodata.* .rela.gnu.linkonce.r.*)
+ *(.rela.data .rela.data.* .rela.gnu.linkonce.d.*)
+ .rela.data.rel.ro.local
+                0x0000000000000db8       0x18 /desk/aarch64/lib/gcc/dcrt0.o
+ *(.rela.tdata .rela.tdata.* .rela.gnu.linkonce.td.*)
+ *(.rela.tbss .rela.tbss.* .rela.gnu.linkonce.tb.*)
+ *(.rela.ctors)
+ *(.rela.dtors)
+ *(.rela.got)
+ .rela.got      0x0000000000000dd0       0xa8 /desk/aarch64/lib/gcc/dcrt0.o
+ *(.rela.bss .rela.bss.* .rela.gnu.linkonce.b.*)
+ *(.rela.ifunc)
+ .rela.ifunc    0x0000000000000e78        0x0 /desk/aarch64/lib/gcc/dcrt0.o
+
+.rela.plt       0x0000000000000e78      0x420
+ *(.rela.plt)
+ .rela.plt      0x0000000000000e78      0x420 /desk/aarch64/lib/gcc/dcrt0.o
+ *(.rela.iplt)
+
+.init           0x00000000000012a0       0x44
+ *(SORT_NONE(.init))
+ .init          0x00000000000012a0       0x44 /desk/aarch64/lib/gcc/crtend.o
+                0x00000000000012a0                _init
+
+.plt            0x00000000000012e4      0x2e0
+ *(.plt)
+ .plt           0x00000000000012e4      0x2e0 /desk/aarch64/lib/gcc/dcrt0.o
+ *(.iplt)
+
+.text           0x00000000000015d0     0x1254
+ *(.text.unlikely .text.*_unlikely .text.unlikely.*)
+ *(.text.exit .text.exit.*)
+ *(.text.startup .text.startup.*)
+ *(.text.hot .text.hot.*)
+ *(SORT_BY_NAME(.text.sorted.*))
+ *(.text .stub .text.* .gnu.linkonce.t.*)
+ .text          0x00000000000015d0       0x24 /desk/aarch64/lib/gcc/dcrt0.o
+                0x00000000000015d0                _start
+                0x00000000000015f0                _exit
+ .text          0x00000000000015f4        0x0 /desk/aarch64/lib/gcc/crtbegin.o
+ .text          0x00000000000015f4      0x614 data-recv.o
+                0x00000000000015f4                goToSleep()
+                0x0000000000001604                setupTransport(handleStructure*&, char*)
+                0x00000000000018bc                TCPserver(unsigned long)
+                0x0000000000001b40                main
+ .text._ZN8ViewPortC2EjjjjjPvj
+                0x0000000000001c08       0x58 data-recv.o
+                0x0000000000001c08                ViewPort::ViewPort(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void*, unsigned int)
+                0x0000000000001c08                ViewPort::ViewPort(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void*, unsigned int)
+ .text._ZN8ViewPortD2Ev
+                0x0000000000001c60       0x14 data-recv.o
+                0x0000000000001c60                ViewPort::~ViewPort()
+                0x0000000000001c60                ViewPort::~ViewPort()
+ .text._ZN8ViewPort6cursorEv
+                0x0000000000001c74       0x18 data-recv.o
+                0x0000000000001c74                ViewPort::cursor()
+ .text._ZN11VideoStream4putsEPKc
+                0x0000000000001c8c       0x28 data-recv.o
+                0x0000000000001c8c                VideoStream::puts(char const*)
+ .text._ZN11VideoStream7newlineEv
+                0x0000000000001cb4       0x24 data-recv.o
+                0x0000000000001cb4                VideoStream::newline()
+ .text._ZN11VideoStreamlsEPFRS_S0_E
+                0x0000000000001cd8       0x24 data-recv.o
+                0x0000000000001cd8                VideoStream::operator<<(VideoStream& (*)(VideoStream&))
+ .text._ZN11VideoStreamlsEPKc
+                0x0000000000001cfc       0x28 data-recv.o
+                0x0000000000001cfc                VideoStream::operator<<(char const*)
+ .text._ZN11VideoStreamlsEi
+                0x0000000000001d24       0x2c data-recv.o
+                0x0000000000001d24                VideoStream::operator<<(int)
+ .text._ZN11VideoStreamlsEj
+                0x0000000000001d50       0x2c data-recv.o
+                0x0000000000001d50                VideoStream::operator<<(unsigned int)
+ .text._ZN11VideoStreamC2EjjjjjPvj
+                0x0000000000001d7c       0x68 data-recv.o
+                0x0000000000001d7c                VideoStream::VideoStream(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void*, unsigned int)
+                0x0000000000001d7c                VideoStream::VideoStream(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void*, unsigned int)
+ .text._Z4endlR11VideoStream
+                0x0000000000001de4       0x20 data-recv.o
+                0x0000000000001de4                endl(VideoStream&)
+ .text._ZN11VideoStreamD2Ev
+                0x0000000000001e04       0x20 data-recv.o
+                0x0000000000001e04                VideoStream::~VideoStream()
+                0x0000000000001e04                VideoStream::~VideoStream()
+ *fill*         0x0000000000001e24        0xc 1f2003d5
+ .text          0x0000000000001e30      0x274 /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+                0x0000000000001f60                ViewPort::Cursor::down()
+                0x0000000000001fa0                ViewPort::Cursor::newline()
+                0x0000000000001fb0                ViewPort::clear_EOL()
+                0x0000000000001fb4                VideoStream::putNum(unsigned long)
+                0x0000000000001ff4                VideoStream::putNum(unsigned long long)
+                0x0000000000002034                VideoStream::puti(int, int)
+                0x0000000000002064                VideoStream::puti(long long, int)
+ *fill*         0x00000000000020a4        0xc 1f2003d5
+ .text          0x00000000000020b0      0x580 /desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+                0x0000000000002104                registerViewPortFrameBufferDriver
+                0x0000000000002130                viewPortSetAttrib
+                0x0000000000002140                viewPortClear_EOL
+                0x00000000000021f4                viewPortScroll
+                0x00000000000022c4                viewPortNewline
+                0x0000000000002360                viewPortPutCh
+                0x0000000000002404                viewPortClear
+                0x0000000000002480                viewPortPutStr
+                0x00000000000024c0                viewPortSetXY
+                0x00000000000024e4                viewPortInitialize
+                0x0000000000002584                viewPortSetOptions
+                0x0000000000002590                initializeVideoMemory
+ .text          0x0000000000002630       0x98 /desk/aarch64/lib/gcc/libgcc.a(gcc.o)
+                0x0000000000002630                gcc_invoke_ctors
+                0x0000000000002680                gcc_invoke_dtors
+ *fill*         0x00000000000026c8        0x8 1f2003d5
+ .text          0x00000000000026d0       0xa0 /desk/aarch64/lib/gcc/libgcc.a(gcc2.o)
+                0x00000000000026d0                gcc_invoke_init_array
+                0x0000000000002720                gcc_invoke_fini_array
+ .text          0x0000000000002770       0xb4 /desk/aarch64/lib/gcc/libgcc.a(gcc-exe.o)
+                0x0000000000002770                gcc_start
+                0x0000000000002810                gcc_exit
+ .text          0x0000000000002824        0x0 /desk/aarch64/lib/gcc/crtend.o
+ *(.gnu.warning)
+
+.fini           0x0000000000002830       0x44
+ *(SORT_NONE(.fini))
+ .fini          0x0000000000002830       0x44 /desk/aarch64/lib/gcc/crtbegin.o
+                0x0000000000002830                _fini
+                [!provide]                        PROVIDE (__etext = .)
+                [!provide]                        PROVIDE (_etext = .)
+                [!provide]                        PROVIDE (etext = .)
+
+.rodata         0x0000000000002878      0x27d
+ *(.rodata .rodata.* .gnu.linkonce.r.*)
+ .rodata        0x0000000000002878      0x1fc data-recv.o
+ *fill*         0x0000000000002a74        0x4 
+ .rodata.str1.8
+                0x0000000000002a78       0x3a /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+ *fill*         0x0000000000002ab2        0x6 
+ .rodata        0x0000000000002ab8       0x3d /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+
+.rodata1
+ *(.rodata1)
+
+.eh_frame_hdr
+ *(.eh_frame_hdr)
+ *(.eh_frame_entry .eh_frame_entry.*)
+
+.eh_frame
+ *(.eh_frame)
+ *(.eh_frame.*)
+
+.gcc_except_table
+ *(.gcc_except_table .gcc_except_table.*)
+
+.gnu_extab
+ *(.gnu_extab*)
+
+.exception_ranges
+ *(.exception_ranges*)
+                0x0000000000003000                . = DATA_SEGMENT_ALIGN (CONSTANT (MAXPAGESIZE), CONSTANT (COMMONPAGESIZE))
+
+.eh_frame
+ *(.eh_frame)
+ *(.eh_frame.*)
+
+.gnu_extab
+ *(.gnu_extab)
+
+.gcc_except_table
+ *(.gcc_except_table .gcc_except_table.*)
+
+.exception_ranges
+ *(.exception_ranges*)
+
+.tdata
+ *(.tdata .tdata.* .gnu.linkonce.td.*)
+
+.tbss
+ *(.tbss .tbss.* .gnu.linkonce.tb.*)
+ *(.tcommon)
+
+.preinit_array
+ *(.preinit_array)
+
+.init_array     0x0000000000003000       0x10
+ *(SORT_BY_INIT_PRIORITY(.init_array.*) SORT_BY_INIT_PRIORITY(.ctors.*))
+ .init_array.   0x0000000000003000        0x8 /desk/aarch64/lib/gcc/crtbegin.o
+                0x0000000000003000                __init_array_start
+ *(.init_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .ctors)
+ .init_array    0x0000000000003008        0x8 /desk/aarch64/lib/gcc/crtend.o
+                0x0000000000003008                __init_array_end
+
+.fini_array     0x0000000000003010       0x10
+ *(SORT_BY_INIT_PRIORITY(.fini_array.*) SORT_BY_INIT_PRIORITY(.dtors.*))
+ .fini_array.   0x0000000000003010        0x8 /desk/aarch64/lib/gcc/crtbegin.o
+                0x0000000000003010                __fini_array_start
+ *(.fini_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .dtors)
+ .fini_array    0x0000000000003018        0x8 /desk/aarch64/lib/gcc/crtend.o
+                0x0000000000003018                __fini_array_end
+
+.ctors          0x0000000000003020       0x10
+ *crtbegin.o(.ctors)
+ .ctors         0x0000000000003020        0x8 /desk/aarch64/lib/gcc/crtbegin.o
+ *crtbegin?.o(.ctors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .ctors)
+ *(SORT_BY_NAME(.ctors.*))
+ *(.ctors)
+ .ctors         0x0000000000003028        0x8 /desk/aarch64/lib/gcc/crtend.o
+
+.dtors          0x0000000000003030       0x10
+ *crtbegin.o(.dtors)
+ .dtors         0x0000000000003030        0x8 /desk/aarch64/lib/gcc/crtbegin.o
+ *crtbegin?.o(.dtors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .dtors)
+ *(SORT_BY_NAME(.dtors.*))
+ *(.dtors)
+ .dtors         0x0000000000003038        0x8 /desk/aarch64/lib/gcc/crtend.o
+
+.jcr
+ *(.jcr)
+
+.data.rel.ro    0x0000000000003040        0x8
+ *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
+ .data.rel.ro.local
+                0x0000000000003040        0x8 /desk/aarch64/lib/gcc/crtbegin.o
+                0x0000000000003040                __dso_handle
+ *(.data.rel.ro .data.rel.ro.* .gnu.linkonce.d.rel.ro.*)
+ .data.rel.ro   0x0000000000003048        0x0 /desk/aarch64/lib/gcc/dcrt0.o
+
+.dynamic        0x0000000000003048      0x1c0
+ *(.dynamic)
+ .dynamic       0x0000000000003048      0x1c0 /desk/aarch64/lib/gcc/dcrt0.o
+                0x0000000000003048                _DYNAMIC
+
+.got            0x0000000000003208       0x40
+ *(.got)
+ .got           0x0000000000003208       0x40 /desk/aarch64/lib/gcc/dcrt0.o
+                0x0000000000003208                _GLOBAL_OFFSET_TABLE_
+ *(.igot)
+                0x0000000000003248                . = DATA_SEGMENT_RELRO_END (., 0x18)
+
+.got.plt        0x0000000000003248      0x178
+ *(.got.plt)
+ .got.plt       0x0000000000003248      0x178 /desk/aarch64/lib/gcc/dcrt0.o
+ *(.igot.plt)
+
+.data           0x00000000000033c0        0x0
+                [!provide]                        PROVIDE (__data_start = .)
+ *(.data .data.* .gnu.linkonce.d.*)
+ .data          0x00000000000033c0        0x0 /desk/aarch64/lib/gcc/dcrt0.o
+ .data          0x00000000000033c0        0x0 /desk/aarch64/lib/gcc/crtbegin.o
+ .data          0x00000000000033c0        0x0 data-recv.o
+ .data          0x00000000000033c0        0x0 /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+ .data          0x00000000000033c0        0x0 /desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+ .data          0x00000000000033c0        0x0 /desk/aarch64/lib/gcc/libgcc.a(gcc.o)
+ .data          0x00000000000033c0        0x0 /desk/aarch64/lib/gcc/libgcc.a(gcc2.o)
+ .data          0x00000000000033c0        0x0 /desk/aarch64/lib/gcc/libgcc.a(gcc-exe.o)
+ .data          0x00000000000033c0        0x0 /desk/aarch64/lib/gcc/crtend.o
+
+.data1
+ *(.data1)
+                [!provide]                        PROVIDE (_edata = .)
+                [!provide]                        PROVIDE (edata = .)
+                0x00000000000033c0                . = .
+                [!provide]                        PROVIDE (__bss_start = .)
+                [!provide]                        PROVIDE (__bss_start__ = .)
+
+.bss            0x00000000000033c0    0x10208
+ *(.dynbss)
+ .dynbss        0x00000000000033c0        0x0 /desk/aarch64/lib/gcc/dcrt0.o
+ *(.bss .bss.* .gnu.linkonce.b.*)
+ .bss           0x00000000000033c0        0x0 /desk/aarch64/lib/gcc/dcrt0.o
+ .bss           0x00000000000033c0        0x0 /desk/aarch64/lib/gcc/crtbegin.o
+ .bss           0x00000000000033c0    0x10207 data-recv.o
+                0x00000000000033c0                dataBuffer
+                0x00000000000035c0                dIdx
+                0x00000000000035c4                dIdxW
+                0x00000000000035c8                receiveBuffer
+ .bss           0x00000000000135c7        0x0 /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+ .bss           0x00000000000135c7        0x0 /desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+ .bss           0x00000000000135c7        0x0 /desk/aarch64/lib/gcc/libgcc.a(gcc.o)
+ .bss           0x00000000000135c7        0x0 /desk/aarch64/lib/gcc/libgcc.a(gcc2.o)
+ .bss           0x00000000000135c7        0x0 /desk/aarch64/lib/gcc/libgcc.a(gcc-exe.o)
+ .bss           0x00000000000135c7        0x0 /desk/aarch64/lib/gcc/crtend.o
+ *(COMMON)
+                0x00000000000135c8                . = ALIGN ((. != 0x0)?0x8:0x1)
+ *fill*         0x00000000000135c7        0x1 
+                [!provide]                        PROVIDE (_bss_end__ = .)
+                [!provide]                        PROVIDE (__bss_end__ = .)
+                0x00000000000135c8                . = ALIGN (0x8)
+                0x00000000000135c8                . = SEGMENT_START ("ldata-segment", .)
+                0x00000000000135c8                . = ALIGN (0x8)
+                [!provide]                        PROVIDE (__end__ = .)
+                [!provide]                        PROVIDE (_end = .)
+                [!provide]                        PROVIDE (end = .)
+                0x00000000000135c8                . = DATA_SEGMENT_END (.)
+
+.stack          0x0000000000080000        0x0
+                0x0000000000080000                _stack = .
+ *(.stack)
+
+.stab
+ *(.stab)
+
+.stabstr
+ *(.stabstr)
+
+.stab.excl
+ *(.stab.excl)
+
+.stab.exclstr
+ *(.stab.exclstr)
+
+.stab.index
+ *(.stab.index)
+
+.stab.indexstr
+ *(.stab.indexstr)
+
+.comment        0x0000000000000000       0x38
+ *(.comment)
+ .comment       0x0000000000000000       0x1c /desk/aarch64/lib/gcc/dcrt0.o
+                                         0x1d (size before relaxing)
+ .comment       0x000000000000001c       0x1d /desk/aarch64/lib/gcc/crtbegin.o
+ .comment       0x000000000000001c       0x1c data-recv.o
+                                         0x1d (size before relaxing)
+ .comment       0x0000000000000038       0x1d /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+ .comment       0x0000000000000038       0x1d /desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+ .comment       0x0000000000000038       0x1d /desk/aarch64/lib/gcc/libgcc.a(gcc.o)
+ .comment       0x0000000000000038       0x1d /desk/aarch64/lib/gcc/libgcc.a(gcc2.o)
+ .comment       0x0000000000000038       0x1d /desk/aarch64/lib/gcc/libgcc.a(gcc-exe.o)
+ .comment       0x0000000000000038       0x1d /desk/aarch64/lib/gcc/crtend.o
+
+.gnu.build.attributes
+ *(.gnu.build.attributes .gnu.build.attributes.*)
+
+.debug
+ *(.debug)
+
+.line
+ *(.line)
+
+.debug_srcinfo
+ *(.debug_srcinfo)
+
+.debug_sfnames
+ *(.debug_sfnames)
+
+.debug_aranges  0x0000000000000000      0x270
+ *(.debug_aranges)
+ .debug_aranges
+                0x0000000000000000       0x30 /desk/aarch64/lib/gcc/dcrt0.o
+ .debug_aranges
+                0x0000000000000030       0x30 /desk/aarch64/lib/gcc/crtbegin.o
+ .debug_aranges
+                0x0000000000000060       0xf0 data-recv.o
+ .debug_aranges
+                0x0000000000000150       0x30 /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+ .debug_aranges
+                0x0000000000000180       0x30 /desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+ .debug_aranges
+                0x00000000000001b0       0x30 /desk/aarch64/lib/gcc/libgcc.a(gcc.o)
+ .debug_aranges
+                0x00000000000001e0       0x30 /desk/aarch64/lib/gcc/libgcc.a(gcc2.o)
+ .debug_aranges
+                0x0000000000000210       0x30 /desk/aarch64/lib/gcc/libgcc.a(gcc-exe.o)
+ .debug_aranges
+                0x0000000000000240       0x30 /desk/aarch64/lib/gcc/crtend.o
+
+.debug_pubnames
+ *(.debug_pubnames)
+
+.debug_info     0x0000000000000000     0x4a03
+ *(.debug_info .gnu.linkonce.wi.*)
+ .debug_info    0x0000000000000000      0x17c /desk/aarch64/lib/gcc/dcrt0.o
+ .debug_info    0x000000000000017c      0x1c5 /desk/aarch64/lib/gcc/crtbegin.o
+ .debug_info    0x0000000000000341     0x1ecf data-recv.o
+ .debug_info    0x0000000000002210     0x1436 /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+ .debug_info    0x0000000000003646      0xbbd /desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+ .debug_info    0x0000000000004203       0xf0 /desk/aarch64/lib/gcc/libgcc.a(gcc.o)
+ .debug_info    0x00000000000042f3      0x139 /desk/aarch64/lib/gcc/libgcc.a(gcc2.o)
+ .debug_info    0x000000000000442c      0x448 /desk/aarch64/lib/gcc/libgcc.a(gcc-exe.o)
+ .debug_info    0x0000000000004874      0x18f /desk/aarch64/lib/gcc/crtend.o
+
+.debug_abbrev   0x0000000000000000     0x133c
+ *(.debug_abbrev)
+ .debug_abbrev  0x0000000000000000      0x118 /desk/aarch64/lib/gcc/dcrt0.o
+ .debug_abbrev  0x0000000000000118      0x135 /desk/aarch64/lib/gcc/crtbegin.o
+ .debug_abbrev  0x000000000000024d      0x4b4 data-recv.o
+ .debug_abbrev  0x0000000000000701      0x489 /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+ .debug_abbrev  0x0000000000000b8a      0x3b4 /desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+ .debug_abbrev  0x0000000000000f3e       0xa7 /desk/aarch64/lib/gcc/libgcc.a(gcc.o)
+ .debug_abbrev  0x0000000000000fe5       0x9b /desk/aarch64/lib/gcc/libgcc.a(gcc2.o)
+ .debug_abbrev  0x0000000000001080      0x1a1 /desk/aarch64/lib/gcc/libgcc.a(gcc-exe.o)
+ .debug_abbrev  0x0000000000001221      0x11b /desk/aarch64/lib/gcc/crtend.o
+
+.debug_line     0x0000000000000000     0x10bc
+ *(.debug_line .debug_line.* .debug_line_end)
+ .debug_line    0x0000000000000000       0x61 /desk/aarch64/lib/gcc/dcrt0.o
+ .debug_line    0x0000000000000061       0x90 /desk/aarch64/lib/gcc/crtbegin.o
+ .debug_line    0x00000000000000f1      0x3d4 data-recv.o
+ .debug_line    0x00000000000004c5      0x2f7 /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+ .debug_line    0x00000000000007bc      0x5d5 /desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+ .debug_line    0x0000000000000d91       0xc2 /desk/aarch64/lib/gcc/libgcc.a(gcc.o)
+ .debug_line    0x0000000000000e53       0xcf /desk/aarch64/lib/gcc/libgcc.a(gcc2.o)
+ .debug_line    0x0000000000000f22      0x107 /desk/aarch64/lib/gcc/libgcc.a(gcc-exe.o)
+ .debug_line    0x0000000000001029       0x93 /desk/aarch64/lib/gcc/crtend.o
+
+.debug_frame    0x0000000000000000      0x810
+ *(.debug_frame)
+ .debug_frame   0x0000000000000000       0x40 /desk/aarch64/lib/gcc/dcrt0.o
+ .debug_frame   0x0000000000000040       0x38 /desk/aarch64/lib/gcc/crtbegin.o
+ .debug_frame   0x0000000000000078      0x278 data-recv.o
+ .debug_frame   0x00000000000002f0      0x138 /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+ .debug_frame   0x0000000000000428      0x270 /desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+ .debug_frame   0x0000000000000698       0x60 /desk/aarch64/lib/gcc/libgcc.a(gcc.o)
+ .debug_frame   0x00000000000006f8       0x70 /desk/aarch64/lib/gcc/libgcc.a(gcc2.o)
+ .debug_frame   0x0000000000000768       0x70 /desk/aarch64/lib/gcc/libgcc.a(gcc-exe.o)
+ .debug_frame   0x00000000000007d8       0x38 /desk/aarch64/lib/gcc/crtend.o
+
+.debug_str      0x0000000000000000     0x2d7d
+ *(.debug_str)
+ .debug_str     0x0000000000000000      0x1d5 /desk/aarch64/lib/gcc/dcrt0.o
+                                        0x1e7 (size before relaxing)
+ .debug_str     0x00000000000001d5       0xa0 /desk/aarch64/lib/gcc/crtbegin.o
+                                        0x24b (size before relaxing)
+ .debug_str     0x0000000000000275     0x2344 data-recv.o
+                                       0x24b6 (size before relaxing)
+ .debug_str     0x00000000000025b9      0x2b8 /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+                                        0xe4b (size before relaxing)
+ .debug_str     0x0000000000002871      0x338 /desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+                                        0x532 (size before relaxing)
+ .debug_str     0x0000000000002ba9       0x4a /desk/aarch64/lib/gcc/libgcc.a(gcc.o)
+                                        0x1ee (size before relaxing)
+ .debug_str     0x0000000000002bf3       0x75 /desk/aarch64/lib/gcc/libgcc.a(gcc2.o)
+                                        0x21e (size before relaxing)
+ .debug_str     0x0000000000002c68       0xd3 /desk/aarch64/lib/gcc/libgcc.a(gcc-exe.o)
+                                        0x8e8 (size before relaxing)
+ .debug_str     0x0000000000002d3b       0x42 /desk/aarch64/lib/gcc/crtend.o
+                                        0x238 (size before relaxing)
+
+.debug_loc      0x0000000000000000      0xcd1
+ *(.debug_loc)
+ .debug_loc     0x0000000000000000       0x3d /desk/aarch64/lib/gcc/dcrt0.o
+ .debug_loc     0x000000000000003d       0x4c /desk/aarch64/lib/gcc/crtbegin.o
+ .debug_loc     0x0000000000000089      0x49d data-recv.o
+ .debug_loc     0x0000000000000526      0x1da /desk/aarch64/lib/gcc/libgcc.a(gcc.o)
+ .debug_loc     0x0000000000000700      0x2d0 /desk/aarch64/lib/gcc/libgcc.a(gcc2.o)
+ .debug_loc     0x00000000000009d0      0x2b5 /desk/aarch64/lib/gcc/libgcc.a(gcc-exe.o)
+ .debug_loc     0x0000000000000c85       0x4c /desk/aarch64/lib/gcc/crtend.o
+
+.debug_macinfo
+ *(.debug_macinfo)
+
+.debug_weaknames
+ *(.debug_weaknames)
+
+.debug_funcnames
+ *(.debug_funcnames)
+
+.debug_typenames
+ *(.debug_typenames)
+
+.debug_varnames
+ *(.debug_varnames)
+
+.debug_pubtypes
+ *(.debug_pubtypes)
+
+.debug_ranges   0x0000000000000000      0x180
+ *(.debug_ranges)
+ .debug_ranges  0x0000000000000000       0x20 /desk/aarch64/lib/gcc/crtbegin.o
+ .debug_ranges  0x0000000000000020       0xe0 data-recv.o
+ .debug_ranges  0x0000000000000100       0x60 /desk/aarch64/lib/gcc/libgcc.a(gcc2.o)
+ .debug_ranges  0x0000000000000160       0x20 /desk/aarch64/lib/gcc/crtend.o
+
+.debug_addr
+ *(.debug_addr)
+
+.debug_line_str
+                0x0000000000000000       0xc5
+ *(.debug_line_str)
+ .debug_line_str
+                0x0000000000000000       0xa6 /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+                                        0x129 (size before relaxing)
+ .debug_line_str
+                0x00000000000000a6       0x1f /desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+                                        0x11f (size before relaxing)
+
+.debug_loclists
+                0x0000000000000000      0xa24
+ *(.debug_loclists)
+ .debug_loclists
+                0x0000000000000000      0x464 /desk/aarch64/lib/gcc/libvideo.a(videobuf.o)
+ .debug_loclists
+                0x0000000000000464      0x5c0 /desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+
+.debug_macro
+ *(.debug_macro)
+
+.debug_names
+ *(.debug_names)
+
+.debug_rnglists
+                0x0000000000000000       0x88
+ *(.debug_rnglists)
+ .debug_rnglists
+                0x0000000000000000       0x88 /desk/aarch64/lib/gcc/libvideo.a(videobuf_c.o)
+
+.debug_str_offsets
+ *(.debug_str_offsets)
+
+.debug_sup
+ *(.debug_sup)
+
+.ARM.attributes
+ *(.ARM.attributes)
+ *(.gnu.attributes)
+
+.note.gnu.arm.ident
+ *(.note.gnu.arm.ident)
+
+/DISCARD/
+ *(.note.GNU-stack)
+ *(.gnu_debuglink)
+ *(.gnu.lto_*)
+OUTPUT(data-recv.exe elf64-littleaarch64)
+LOAD linker stubs

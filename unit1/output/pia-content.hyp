@@ -1,0 +1,9 @@
+-DEOS_RAMStart=0x12040000
+-DEOS_numRAMPages=0x80    # 512 KiB
+-DEOS_FLASHStart=0x10040000
+-DEOS_numFLASHPages=0x2000    # 32 MiB
+-bootRAMStart=0x1b000
+-boot_numRAMPages=0x10    # 64 KiB
+-memBlockNumPages=0x1
+-memGapNumPages=0x0
+-memOffsetNumPages=0x0

@@ -1,0 +1,52 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<featureSet
+     name = "deos-kernel-download-mode"
+     versionNumber = "11.8.1"
+     validityKey = "1839858467"
+     comment = "When applied to a normal mode pi.xml file, make the kernel platform registry settings required to enable the Deos kernel to use libkfs to download files."
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/fp.xsd"
+   >
+   <feature
+        name = "oncePerPlatform"
+        description = ""
+      >
+      <action
+           name = "kernelAttributes"
+           method = "set"
+         >
+         <methodParameter
+              parameterName = "executeFromRAM"
+              value = "^yes^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "kernelAttributes"
+           method = "set"
+         >
+         <methodParameter
+              parameterName = "downloadModeRegistry"
+              value = "^yes^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "platformAttributes"
+           method = "set"
+         >
+         <methodParameter
+              parameterName = "forceAllExeRAM"
+              value = "^yes^"
+         ></methodParameter>
+      </action>
+      <action
+           name = "platformAttributes"
+           method = "set"
+         >
+         <methodParameter
+              parameterName = "debugServicesHonored"
+              value = "^yes^"
+         ></methodParameter>
+      </action>
+   </feature>
+</featureSet>

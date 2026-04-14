@@ -1,0 +1,26 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<pia
+     name = "ANY"
+     validityKey = "-40348378"
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pia.xsd"
+   >
+   <resources>
+      <memoryMappedResources>
+<!-- NOTE: Per hypstart.htm, the alignment must be to flashEraseBlockNumPages, 
+           which defaults to 32 pages. -->
+         <memoryMappedResource
+              name = "DEOS_FLASH"
+              startAddress = "allocate(direction=start, priority=first+10, aligned=0x20000)"
+              lengthInBytes = "0x02000000"
+              accessRights = "rw"
+              allowMultipleOwners = "yes"
+              cacheMode = "writeBack"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+      </memoryMappedResources>
+   </resources>
+</pia>

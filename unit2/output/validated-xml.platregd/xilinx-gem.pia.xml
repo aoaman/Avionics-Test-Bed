@@ -1,0 +1,176 @@
+<?xml version = "1.0" encoding="UTF-8"?>
+<pia
+     name = "ANY"
+     validityKey = "607049548"
+     toolVersion = "3.66.1"
+     xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation = "ddci:/xsd/pia.xsd"
+   >
+   <resources>
+      <interrupts>
+         <interrupt
+              name = "GigabitEth0"
+              interruptType = "userOwnable"
+              schedulingPriority = "1"
+              platformInterruptNumber = "57"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth0_wakeup"
+              interruptType = "userOwnable"
+              schedulingPriority = "0"
+              platformInterruptNumber = "58"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth1"
+              interruptType = "userOwnable"
+              schedulingPriority = "1"
+              platformInterruptNumber = "59"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth1_wakeup"
+              interruptType = "userOwnable"
+              schedulingPriority = "0"
+              platformInterruptNumber = "60"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth2"
+              interruptType = "userOwnable"
+              schedulingPriority = "1"
+              platformInterruptNumber = "61"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth2_wakeup"
+              interruptType = "userOwnable"
+              schedulingPriority = "0"
+              platformInterruptNumber = "62"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth3"
+              interruptType = "userOwnable"
+              schedulingPriority = "1"
+              platformInterruptNumber = "63"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+         <interrupt
+              name = "GigabitEth3_wakeup"
+              interruptType = "userOwnable"
+              schedulingPriority = "0"
+              platformInterruptNumber = "64"
+              schedulerName = ""
+              configWord0 = "0"
+         ></interrupt>
+      </interrupts>
+      <memoryMappedResources>
+         <memoryMappedResource
+              name = "GigabitEthDevice0"
+              startAddress = "0xFF0B0000"
+              lengthInBytes = "0x1000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDevice1"
+              startAddress = "0xFF0C0000"
+              lengthInBytes = "0x1000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDevice2"
+              startAddress = "0xFF0D0000"
+              lengthInBytes = "0x1000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDevice3"
+              startAddress = "0xFF0E0000"
+              lengthInBytes = "0x1000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "off"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+<!--  The GigabitEthDescriptorMemoryX buffers are used for DMA, which means the content is normal 
+memory (accesses do not have side effects).  However the gem DMA requires either uncached memory 
+or for the DMA to be configured to support cache coherency.  Configuring for cache coherency has been
+problematic, and using cache off (which Deos interprets as device memory) has a severe performance penalty.
+Ideally Deos would support what the ARM reference refers to as non-cached normal memory.  However,
+as of kernel version 11.5.1, Deos does not support non-cached normal memory.  Fortunately the currently 
+supported ARM processors do not implement write through cached memory, instead the processors 
+treat write through memory as if it was non-cached normal memory.  So that is what we use here.
+For a discussion of the various memory types see the description of the ARM32 MAIR0 register. -->
+         <memoryMappedResource
+              name = "GigabitEthDescriptorMemory0"
+              startAddress = "allocate()"
+              lengthInBytes = "0x19000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "writeThru"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDescriptorMemory1"
+              startAddress = "allocate()"
+              lengthInBytes = "0x19000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "writeThru"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDescriptorMemory2"
+              startAddress = "allocate()"
+              lengthInBytes = "0x19000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "writeThru"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+         <memoryMappedResource
+              name = "GigabitEthDescriptorMemory3"
+              startAddress = "allocate()"
+              lengthInBytes = "0x19000"
+              accessRights = "rw"
+              allowMultipleOwners = "no"
+              cacheMode = "writeThru"
+              resourceOverlapList = ""
+              proxyAccessPermitted = "yes"
+            >
+         </memoryMappedResource>
+      </memoryMappedResources>
+   </resources>
+</pia>
